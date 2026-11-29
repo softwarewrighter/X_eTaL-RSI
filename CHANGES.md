@@ -9,6 +9,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-11-29
+
+- 12:31 `build` X_eTaL pinned at bcdd3530 (from c925f582; step xetal-bump-bcdd353, the user: move the pins in the dependent repositories, re-test for regressions): the new built-ins `w_ithout` and `e_nlist`, empty text filled with spaces under `t_ake` and `r_eshape`, the ledger fix; X_eTaL-libraries stays at c7e812e. The gate passes unchanged: check-asks, the 6 libraries (22 baselines), 140 doc examples, the 7 experiments, shared/microscope and the three web apps (native tests, wasm32), spelling, markdown; no baseline reblessed. The lockfiles take X_eTaL's new crates (xetal-progression, xetal-range)
+
 ## 2026-11-27
 
 - 13:03 `plan` Saga 5 (memory) proposed: self-improving memory (SIM, arXiv 2611.18856) as data: a Memory library read by Evolve (the optimizer's record of attempts by problem, prediction before review, outcome after, never pruned), experiment 11 with the paper's arms (cold start, harness transfer, problems only, full SIM) across a change of work and of world, a fourth live page; SIM added to docs/related.md.
