@@ -1,0 +1,1 @@
+X_eTaL pinned at bcdd3530 (from c925f582). scripts/gate.sh passes unchanged (libraries, doc examples, experiments, web apps); lockfiles take xetal-progression and xetal-range; no rebless; no asks (none filed).

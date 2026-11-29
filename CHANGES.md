@@ -11,6 +11,7 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 
 ## 2026-11-29
 
+- 12:31 `chore` Step 7 (xetal-bump-bcdd353) added to the recursion saga and closed against the pin commit.
 - 12:31 `build` X_eTaL pinned at bcdd3530 (from c925f582; step xetal-bump-bcdd353, the user: move the pins in the dependent repositories, re-test for regressions): the new built-ins `w_ithout` and `e_nlist`, empty text filled with spaces under `t_ake` and `r_eshape`, the ledger fix; X_eTaL-libraries stays at c7e812e. The gate passes unchanged: check-asks, the 6 libraries (22 baselines), 140 doc examples, the 7 experiments, shared/microscope and the three web apps (native tests, wasm32), spelling, markdown; no baseline reblessed. The lockfiles take X_eTaL's new crates (xetal-progression, xetal-range)
 
 ## 2026-11-27
