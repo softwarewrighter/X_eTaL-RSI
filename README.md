@@ -77,6 +77,7 @@ whether the improver itself improves.
 | [Policy](libs/Policy/docs/README.md) | policies as op-code tables run by a fixed interpreter: episodes, tools, calls | done |
 | [Guardian](libs/Guardian/docs/README.md) | layered acceptance checks, versions and rollback | done |
 | [Evolve](libs/Evolve/docs/README.md) | the improvement loop: an optimizer vector that learns, reviews and swaps tools as work goes on | done |
+| [Memory](libs/Memory/docs/README.md) | the optimizer's record of its attempts by problem (self-improving memory, SIM) | done |
 
 ## Development
 

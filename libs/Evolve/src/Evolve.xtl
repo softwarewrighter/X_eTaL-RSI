@@ -36,6 +36,7 @@
 "po:" u_se< "Policy"
 "jr:" u_se< "Journal"
 "gd:" u_se< "Guardian"
+"mm:" u_se< "Memory"
 
 ### Journals
 
@@ -240,6 +241,122 @@ l:r_ecursive := { (g, R, M, read) (o0, (T0, b), batches) ->
     (h1, j1, o1, i + 1, acc c_at row c_at meta c_at o1)
   } p_ower (gd:b_egin (T0, b), jr:e_mpty @, o0, 1, 0 r_eshape 0)
   (h, j, (n c_at 12) r_eshape rows)
+}
+
+### Memory
+
+## Self-improving memory (SIM, arXiv 2611.18856; the Memory library): the
+## optimizer keeps a record of its attempts, each filed under the
+## problem it addressed, and reads it before proposing. A seventh
+## optimizer number, mode, says how (0 none, 1 problems only, 2 full, 3
+## full, blind to the context; the sixth, idle, is then needed). Before
+## a batch that is due, the problem is read from the journal's last task
+## (Memory's p_roblem) and the record offers a tool for it (r_ecall).
+## The offered tool is proposed instead of the freshly synthesized one
+## when it saved, the last time it ran, at least the calls a task that
+## the fresh one is predicted to save (in mode 1, which keeps no
+## outcomes, whenever one is offered); an offered tool is not written
+## again (its code is in the record). A candidate the record says was
+## rejected for this problem in this context is not proposed (verdict
+## -2) and costs no review. The whole record is read at every revision,
+## at read tokens an attempt. After the batch the attempt is added: its
+## problem, round, tool, context (the price of a schema), the calls it
+## was predicted to save on the recent work, those it saved in the
+## batch (0 if rejected) and the verdict. Only k = 1 optimizers (one
+## tool per candidate) are recorded faithfully: an attempt names the
+## candidate's first new tool.
+
+## The tool to propose and where it came from (0 fresh, 1 recalled).
+h:c_hoose := { (mode, (back, saved), fresh, fp, window, m, L) ->
+  back = 0 ? (fresh, 0)
+  mode = 1 ? (L mm:r_ow back, 1)
+  (saved * window) >= fp * m ? (L mm:r_ow back, 1)
+  (fresh, 0)
+}
+
+## The first tool's key, 0 for an empty table.
+h:f_irstKey := { T -> 0 = t_ally T ? 0; f_irst l:k_eys T }
+
+## One revision with memory: (history, verdict, write tokens, review
+## tokens, read tokens, source, attempt); source -1 nothing proposed, 0
+## fresh, 1 recalled, 2 skipped by the record; the attempt (empty if
+## none reviewed) still lacks what it saved.
+h:r_emind := { ((suite, allowed, most, call, per, write, upto), o, (h0, j0, M0), last, due, read, i) ->
+  due = 0 ? (h0, -1, 0, 0, 0, -1, 0 r_eshape 0)
+  mode := 7 s_elect o
+  (Ta, ba) := gd:a_ctive h0
+  L := 2 s_elect s_hape Ta
+  p := mm:p_roblem 1 l:r_ecent j0
+  win := (4 s_elect o) l:r_ecent j0
+  fresh := o l:c_andidate (j0, L)
+  (new, source) := h:c_hoose (mode, (mode, M0) mm:r_ecall (p, per), fresh, fresh mm:p_redict win, 4 s_elect o, t_ally last, L)
+  key := h:f_irstKey new
+  T := (6 s_elect o, most, j0) l:l_ibrary (new, Ta)
+  spent := (mode > 0) * read * mm:s_ize M0
+  (0 = t_ally T) | T m_atch Ta ? (h0, -1, 0, 0, spent, -1, 0 r_eshape 0)
+  (mode, M0) mm:r_ejected (p, per, key) ? (h0, -2, 0, 0, spent, 2, 0 r_eshape 0)
+  (verdict, cost) := (suite, last, last, allowed, most, call, per, upto) gd:r_eview ((T, ba), (Ta, ba))
+  written := (source = 0) * '+ r_/ 0 = (l:k_eys T) m_ember? l:k_eys Ta
+  attempt := p c_at i c_at key c_at per c_at (new mm:p_redict win) c_at 0 c_at verdict
+  (h0 gd:p_ropose ((T, ba), verdict), verdict, write * written, cost, spent, source, attempt)
+}
+
+## The record after a batch: the attempt, if any, with the calls its
+## tool saved in the batch's journal je (0 if it was rejected).
+h:n_ote := { (M0, attempt, L, je) ->
+  0 = t_ally attempt ? M0
+  saved := (0 = 7 s_elect attempt) * (L mm:r_ow 3 s_elect attempt) mm:o_bserved je
+  M0 mm:a_dd (5 t_ake attempt) c_at saved c_at 7 s_elect attempt
+}
+
+## One batch with memory: (history, journal, record, report row).
+h:b_atchM := { (g, o, batches, read) (h0, j0, M0, i) ->
+  (suite, allowed, most, call, per, write, upto) := g
+  last := ((i - 1) m_ax 1) s_elect batches
+  (h1, verdict, wrote, cost, spent, source, attempt) := h:r_emind (g, o, (h0, j0, M0), last, i l:d_ue 5 s_elect o, read, i)
+  work := i s_elect batches
+  (T, bb) := gd:a_ctive h1
+  (_, _, _, on) := h1
+  (d, je) := (work, T, on, call, per * t_ally T, 0) po:w_orkloadWith bb
+  (t, v, op, c, k) := je
+  jn := j0 jr:r_ecord (t + (i - 1) * t_ally work, v, op, c, k)
+  M1 := h:n_ote (M0, attempt, 2 s_elect s_hape T, je)
+  (h1, jn, M1, verdict c_at on c_at d c_at ('+ r_/ c) c_at wrote c_at cost c_at spent c_at source c_at mm:p_roblem je)
+}
+
+## `(g, read) r_emember (o, (T0, b), M0, batches)`: as e_volve, with the
+## optimizer reading and writing the record M0 (Memory's; mm:e_mpty @
+## to start without one) by its seventh number, mode, each revision
+## charged read tokens for every attempt in the record: (history,
+## journal, record, report). A report row is e_volve's six columns, then
+## the read tokens, where the candidate came from (-1 nothing proposed,
+## 0 synthesized, 1 recalled, 2 skipped) and the problem the batch's
+## last task posed: 9 columns. Mode 0 is e_volve. Below, the recipe
+## shifts to 2 wood at batch 3 and back at batch 4; before batch 5 the
+## record recalls the route it learned for one of each, unwritten.
+## >> "ev:" u_se< "Evolve"
+## >> "po:" u_se< "Policy"
+## >> "mm:" u_se< "Memory"
+## >> work := 5 2 3 r_eshape 2 1 1 3 1 1 2 1 1 3 1 1 2 2 1 3 2 1 2 1 1 3 1 1 2 1 1 3 1 1
+## >> g := (2 3 r_eshape 2 1 1 1 1 1, 1 2 3 4 5 6 7, 3, 500, 20, 1500, 6)
+## >> (h, j, M, rep) := (g, 10) ev:r_emember (2 8 1 2 1 0 2, (po:n_one 8, 60), mm:e_mpty @, work)
+## >> rep
+## -1 1 2 17000    0     0  0 -1 11
+##  0 2 2  4680 1500 25320  0  0 11
+## -1 2 2 20280    0     0 10 -1 21
+##  0 3 2 17680 1500 36400 10  0 11
+##  0 4 2  4680    0 26000 20  1 11
+## >> mm:r_ows M
+## 11 2 12345600 20 25 25 0
+## 21 4 12234560 20 30  0 0
+## 11 5 12345600 20 25 25 0
+l:r_emember := { (g, read) (o, (T0, b), M0, batches) ->
+  n := t_ally batches
+  (h, j, M, _, rows) := n '{ (h0, j0, m0, i, acc) ->
+    (h1, j1, m1, row) := (g, o, batches, read) h:b_atchM (h0, j0, m0, i)
+    (h1, j1, m1, i + 1, acc c_at row)
+  } p_ower (gd:b_egin (T0, b), jr:e_mpty @, M0, 1, 0 r_eshape 0)
+  (h, j, M, (n c_at 9) r_eshape rows)
 }
 
 ### Reading a report

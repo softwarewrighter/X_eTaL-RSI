@@ -9,6 +9,11 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-01
+
+- 12:13 `feat` Memory library (`mm:`, step 1 of Saga 5): self-improving memory (SIM, arXiv 2611.18856) as data: the optimizer's record of its attempts, seven Int columns (problem, round, tool key, context, predicted calls saved, observed, verdict), append-only; p_roblem (the route of the journal's last task), p_redict, o_bserved, r_ecall and r_ejected by mode (none, problems only, full, full blind to context). Evolve: r_emember, e_volve with a record read and written by a seventh optimizer number (recall a tool that saved at least the fresh one's prediction, skip a candidate rejected for the same problem and context, the record read at a price an attempt). Demo recall.xtl (a 6-task window on recurring recipes: 382300 tokens without memory, 335850 full, 282300 problems only); tests and types blessed after review (Evolve's baselines only gained lines).
+- 12:13 `chore` Saga 2 archived; Saga 5 (memory) started.
+
 ## 2026-11-27
 
 - 13:03 `plan` Saga 5 (memory) proposed: self-improving memory (SIM, arXiv 2611.18856) as data: a Memory library read by Evolve (the optimizer's record of attempts by problem, prediction before review, outcome after, never pruned), experiment 11 with the paper's arms (cold start, harness transfer, problems only, full SIM) across a change of work and of world, a fourth live page; SIM added to docs/related.md.

@@ -1,0 +1,26 @@
+#!/usr/bin/env xetal
+## Memory in use: a harness revising one tool from the last 6 tasks
+## before every batch, on twelve batches of three tasks whose recipe
+## goes from 1 wood and 1 ore a device to 2 wood and back again, four
+## batches each; without memory, with problems only, with the full
+## record and with the full record blind to context (the same here, as
+## the world never changes). Every revision reads the whole record, at
+## 10 tokens an attempt.
+
+"ev:" u_se< "Evolve"
+"po:" u_se< "Policy"
+"mm:" u_se< "Memory"
+
+qs := 2 3 1 4 2 3 3 1 2 2 4 3
+u:p_hase := { (w, r) -> 4 3 3 r_eshape r_avel o_\ 3 12 r_eshape qs c_at (12 r_eshape w) c_at 12 r_eshape r }
+work := (u:p_hase (1, 1)) c_at (u:p_hase (2, 1)) c_at u:p_hase (1, 1)
+g := (3 3 r_eshape 2 1 1 2 2 1 2 1 2, 1 2 3 4 5 6 7, 6, 500, 20, 1500, 6)
+u:r_un := { mode -> (g, 10) ev:r_emember (2 8 1 6 1 0 c_at mode, (po:n_one 8, 60), mm:e_mpty @, work) }
+"modes 0 to 3, tokens: production, writing, review, reading the record, all:"
+m_ix '{ mode -> (h, j, M, rep) := u:r_un mode; t := '+ r_/ 4 5 6 7 s_elect_2 rep; t c_at '+ r_/ t } m_ap 0 1 2 3
+(h, j, M, rep) := u:r_un 2
+"full memory: where each batch's candidate came from (-1 none, 0 synthesized, 1 recalled) and the version that ran it:"
+8 s_elect_2 rep
+2 s_elect_2 rep
+"its record (problem, round, tool, context, predicted, observed, verdict):"
+mm:r_ows M

@@ -139,6 +139,7 @@ work/                   gitignored: the X_eTaL clones, scratch
 | Policy | `po:` | policies as op-code programs: interpret, compose, define a tool (macro op), diff two versions |
 | Guardian | `gd:` | the layered acceptance checks, version history and rollback |
 | Evolve | `ev:` | the improvement loop: an optimizer vector interpreted by fixed code that learns, reviews and swaps tools |
+| Memory | `mm:` | the optimizer's record of its attempts by problem (self-improving memory) |
 
 ## The experiments (from the research, renumbered as built)
 
@@ -247,7 +248,7 @@ in the browser (WASM, the deterministic mode, clearly labeled a
 simulation), the policy timeline, each version's code, pause and
 replay; published as X_eTaL-ML's pages are.
 
-## Saga 5 -- memory  [PROPOSED]
+## Saga 5 -- memory  [IN PROGRESS]
 
 Self-improving memory (SIM; Yu, Xia, Pan et al., Google, "Self-Improvement
 Memory Enables Continual Recursive Self-Improvement",
@@ -260,7 +261,7 @@ point gain over continuing without it (9 of 10 paired coding runs),
 with no pruning, the whole record read every round, and the
 optimizer's own search fixed. Deterministic here, as data (A1):
 
-1. memory: a Memory library (`mm:`): the record as columns, a row per
+1. memory [DONE]: a Memory library (`mm:`): the record as columns, a row per
    attempt: problem (a deterministic diagnosis from the journal: the
    costliest repeated op sequence the running tools do not cover, as
    one number), round, candidate key (`ev:k_eys`), context (recipe and

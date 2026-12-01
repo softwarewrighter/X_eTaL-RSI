@@ -1,0 +1,13 @@
+modes 0 to 3, tokens: production, writing, review, reading the record, all:
+147360 7500 227440   0 382300
+145800 3000 133320 180 282300
+142680 4500 188440 230 335850
+142680 4500 188440 230 335850
+full memory: where each batch's candidate came from (-1 none, 0 synthesized, 1 recalled) and the version that ran it:
+-1 0 -1 -1 -1 0 0 -1 -1 1 -1 -1
+1 2 2 2 2 3 4 4 4 5 5 5
+its record (problem, round, tool, context, predicted, observed, verdict):
+11  2 12345600 20 30 45 0
+21  6 23456000 20 60 36 0
+21  7 12234560 20 90 36 0
+11 10 12345600 20 30 45 0

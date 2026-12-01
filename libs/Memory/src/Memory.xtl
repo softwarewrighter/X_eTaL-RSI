@@ -1,0 +1,168 @@
+## Memory: the optimizer's record of its attempts by problem (self-improving memory)
+## Import it with an alias of your choice: "mm:" u_se< "Memory".
+## Put libs/Memory/src on XETAL_PATH ("just path"); the reference is libs/Memory/docs.
+## Names with l: are exported; h: names are private to this file.
+##
+## Self-improving memory (SIM; Yu, Xia, Pan et al., "Self-Improvement
+## Memory Enables Continual Recursive Self-Improvement", arXiv
+## 2611.18856) gives a harness optimizer a record of its own work: every
+## edit filed under the recurring problem it addressed, with what it was
+## predicted to fix before it was evaluated, what it did fix after, and
+## the setting it was evaluated in. Here the record is data, as the
+## journal is (plan A1): seven Int columns of one length, a row per
+## attempt,
+##
+##   (problem, round, key, context, predicted, observed, verdict)
+##
+## the problem (p_roblem: the route a device took, as one number), the
+## round (the batch the attempt came before), the tool proposed (its
+## ops as one number, Evolve's k_eys), the context (the world it was
+## judged in: here a tool schema's price in tokens), the model calls it
+## was predicted to save on the recent work (p_redict, before the
+## review), the calls it saved in the batch it then ran (o_bserved; 0
+## if it was rejected), and the Guardian's verdict (0 accepted, else the
+## layer that failed). Attempts with equal problems are one problem's
+## attempts (the paper merges on equal root-cause text); nothing is ever
+## removed: a new record is the old one with a row after it.
+##
+## What an optimizer reads from it (r_ecall, r_ejected) depends on a
+## mode: 0 no memory; 1 problems only (which tools were tried for a
+## problem, not how they did); 2 full; 3 full, blind to the context.
+
+"jr:" u_se< "Journal"
+"po:" u_se< "Policy"
+
+### The record
+
+## `e_mpty @`: a record with no attempts.
+## >> "mm:" u_se< "Memory"
+## >> mm:s_ize mm:e_mpty @
+## 0
+l:e_mpty := { @ ->
+  z := 0 r_eshape 0
+  (z, z, z, z, z, z, z)
+}
+
+## `M a_dd row`: the record M with one attempt (seven Ints, in the
+## columns' order) after its others.
+## >> "mm:" u_se< "Memory"
+## >> (p, r, k, x, e, s, v) := (mm:e_mpty @) mm:a_dd 11 2 12345600 20 4 3 0
+## >> k
+## 12345600
+l:a_dd := { (p, r, k, x, e, s, v) row ->
+  (p c_at 1 s_elect row, r c_at 2 s_elect row, k c_at 3 s_elect row, x c_at 4 s_elect row, e c_at 5 s_elect row, s c_at 6 s_elect row, v c_at 7 s_elect row)
+}
+
+## `s_ize M`: the number of attempts.
+l:s_ize := { (p, r, k, x, e, s, v) -> t_ally p }
+
+## `r_ows M`: the record as a matrix, an attempt a row.
+## >> "mm:" u_se< "Memory"
+## >> mm:r_ows ((mm:e_mpty @) mm:a_dd 11 2 12345600 20 4 3 0) mm:a_dd 21 5 12300000 20 6 0 5
+## 11 2 12345600 20 4 3 0
+## 21 5 12300000 20 6 0 5
+l:r_ows := { (p, r, k, x, e, s, v) -> o_\ (7 c_at t_ally p) r_eshape p c_at r c_at k c_at x c_at e c_at s c_at v }
+
+### Diagnosis and measures
+
+## `p_roblem j`: the problem the work in journal j poses, read from its
+## last task: the route a device took there, as 10 * wood gathered per
+## device + ore gathered per device (11: one of each; 0 if nothing was
+## made). The deterministic stand-in for the paper's root-cause
+## hypothesis; equal numbers are the same problem.
+## >> "mm:" u_se< "Memory"
+## >> mm:p_roblem (1 2 2 2 2 2 2 2 2 2, 0 0 0 0 0 0 0 0 0 0, 2 1 2 2 3 4 5 6 7 8, 1 1 1 1 1 1 1 1 1 1, 1 1 1 1 1 1 1 1 1 1)
+## 21
+l:p_roblem := { (t, v, o, c, k) ->
+  0 = t_ally t ? 0
+  ops := (w_here (t = 'm_ax r_/ t) & k = 1) s_elect o
+  makes := '+ r_/ ops = 6
+  makes = 0 ? 0
+  (10 * ('+ r_/ ops = 2) d_iv makes) + ('+ r_/ ops = 4) d_iv makes
+}
+
+## `L r_ow key`: the tool of L ops whose key is key (Evolve's k_eys:
+## the ops as base-10 digits), as a table of one row.
+## >> "mm:" u_se< "Memory"
+## >> 8 mm:r_ow 12345600
+## 1 2 3 4 5 6 0 0
+l:r_ow := { L key -> (1 c_at L) r_eshape (L r_eshape 10) e_ncode key }
+
+## `T p_redict j`: the model calls the first tool of T would save on
+## the work in journal j, as the synthesizer counts them: each
+## occurrence of its ops within a task (overlapping) saves all its calls
+## but one. The prediction an attempt records before its review.
+## >> "mm:" u_se< "Memory"
+## >> (1 4 r_eshape 1 2 0 0) mm:p_redict (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 3 1 2 3, 1 1 1 1 1 1, 1 1 1 1 1 1)
+## 2
+l:p_redict := { T j ->
+  0 = t_ally T ? 0
+  row := r_avel 1 s_elect T
+  ops := (w_here row != 0) s_elect row
+  n := t_ally ops
+  (keys, count, cost, failed) := n jr:s_equences j
+  key := '+ r_/ ops * 100 ^ r_ev (r_ange n) - 1
+  (n - 1) * '+ r_/ count * keys = key
+}
+
+## `T o_bserved j`: the model calls the first tool of T saved in journal
+## j: the times it ran as one call (Policy's u_ses) times its ops but
+## one. The outcome an attempt records after its batch.
+## >> "mm:" u_se< "Memory"
+## >> (1 4 r_eshape 1 2 0 0) mm:o_bserved (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 3 1 2 3, 5 0 5 5 0 5, 1 1 1 1 1 1)
+## 2
+l:o_bserved := { T j ->
+  0 = t_ally T ? 0
+  row := r_avel 1 s_elect T
+  (('+ r_/ row != 0) - 1) * f_irst ((1 c_at t_ally row) r_eshape row) po:u_ses j
+}
+
+### Reading the record
+
+## The latest attempt's key and saving among those marked, (0, 0) if none.
+h:l_atest := { (mine, k, s) ->
+  0 = '+ r_/ mine ? (0, 0)
+  at := f_irst r_ev w_here mine
+  (at s_elect k, at s_elect s)
+}
+
+## `(mode, M) r_ecall (p, x)`: the tool the record offers for problem p
+## in context x, as (key, calls it saved), (0, 0) if none. Mode 1
+## (problems only) offers the latest tool tried for p, however it did;
+## mode 2 (full) the accepted tool for p, judged in context x, that
+## saved the most calls (the earliest on a tie), if it saved any; mode
+## 3 as 2 in any context; mode 0 nothing.
+## >> "mm:" u_se< "Memory"
+## >> M := ((mm:e_mpty @) mm:a_dd 11 2 12300000 20 4 2 0) mm:a_dd 11 3 12345600 20 8 6 0
+## >> (2, M) mm:r_ecall (11, 20)
+## (12345600, 6)
+## >> (2, M) mm:r_ecall (11, 200)
+## (0, 0)
+## >> (3, M) mm:r_ecall (11, 200)
+## (12345600, 6)
+l:r_ecall := { (mode, (p0, r0, k0, x0, e0, s0, v0)) (p, x) ->
+  mode = 0 ? (0, 0)
+  mine := p0 = p
+  mode = 1 ? h:l_atest (mine, k0, s0)
+  good := mine & (v0 = 0) & (s0 > 0) & (mode = 3) | x0 = x
+  0 = '+ r_/ good ? (0, 0)
+  w := w_here good
+  at := (f_irst g_rade n_eg w s_elect s0) s_elect w
+  (at s_elect k0, at s_elect s0)
+}
+
+## `(mode, M) r_ejected (p, x, key)`: 1 if the record says not to
+## propose tool key for problem p in context x again: it was rejected
+## for p there and never accepted (mode 3: in any context). Modes 0
+## and 1 never say so (problems only does not keep verdicts).
+## >> "mm:" u_se< "Memory"
+## >> M := (mm:e_mpty @) mm:a_dd 11 2 12300000 20 4 0 5
+## >> m_ix '{ m -> (m, M) mm:r_ejected (11, 20, 12300000) } m_ap 0 1 2 3
+## 0 0 1 1
+## >> (2, M) mm:r_ejected (11, 200, 12300000)
+## 0
+l:r_ejected := { (mode, (p0, r0, k0, x0, e0, s0, v0)) (p, x, key) ->
+  mode < 2 ? 0
+  here := (p0 = p) & (k0 = key) & (mode = 3) | x0 = x
+  (('+ r_/ here & v0 > 0) > 0) & 0 = '+ r_/ here & v0 = 0
+}

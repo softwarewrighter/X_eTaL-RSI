@@ -1,0 +1,41 @@
+#!/usr/bin/env xetal
+## Memory: the record, the diagnosis, the measures and the reading,
+## pinned.
+
+"mm:" u_se< "Memory"
+
+## A record of three attempts: a route for one of each accepted, one
+## for 2 wood rejected at layer 5, a better route for one of each.
+M := (((mm:e_mpty @) mm:a_dd 11 2 23456000 20 6 4 0) mm:a_dd 21 5 12234560 20 9 0 5) mm:a_dd 11 8 12345600 20 8 7 0
+mm:s_ize M
+mm:r_ows M
+## Recall in each mode, for one of each, at the price it was judged at
+## and another; then for a problem never seen.
+m_ix '{ m -> (k, s) := (m, M) mm:r_ecall (11, 20); k c_at s } m_ap 0 1 2 3
+m_ix '{ m -> (k, s) := (m, M) mm:r_ecall (11, 200); k c_at s } m_ap 0 1 2 3
+(k0, s0) := (2, M) mm:r_ecall (12, 20)
+k0 c_at s0
+## Rejected: the 2-wood route, by mode, here and at another price; an
+## accepted route is never rejected.
+m_ix '{ m -> (m, M) mm:r_ejected (21, 20, 12234560) } m_ap 0 1 2 3
+m_ix '{ m -> (m, M) mm:r_ejected (21, 200, 12234560) } m_ap 0 1 2 3
+(2, M) mm:r_ejected (11, 20, 23456000)
+## Problems: one of each, 2 wood, 2 ore, nothing made, no events.
+j := (1 1 1 1 1 1 1 1, 0 0 0 0 0 0 0 0, 1 2 3 4 5 6 7 8, 1 1 1 1 1 1 1 1, 1 1 1 1 1 1 1 1)
+mm:p_roblem j
+mm:p_roblem (1 1 1 1 1 1 1 1 1, 0 0 0 0 0 0 0 0 0, 1 2 2 3 4 5 6 7 8, 1 1 1 1 1 1 1 1 1, 1 1 1 1 1 1 1 1 1)
+mm:p_roblem (1 1 1 1 1 1 1 1 1, 0 0 0 0 0 0 0 0 0, 1 2 3 4 4 5 6 7 8, 1 1 1 1 1 1 1 1 1, 1 1 1 1 1 1 1 1 1)
+mm:p_roblem (1 1, 0 0, 1 2, 1 1, 1 1)
+mm:p_roblem (0 r_eshape 0, 0 r_eshape 0, 0 r_eshape 0, 0 r_eshape 0, 0 r_eshape 0)
+## A failed make does not count.
+mm:p_roblem (1 1 1 1 1 1 1 1 1, 0 0 0 0 0 0 0 0 0, 1 2 5 6 3 4 5 6 8, 1 1 1 1 1 1 1 1 1, 1 1 1 0 1 1 1 1 1)
+## Keys and rows.
+8 mm:r_ow 12345600
+4 mm:r_ow 3400
+## Predicted against observed: a two-op tool on a journal where its ops
+## occur three times but it ran as one call twice.
+T := 1 4 r_eshape 1 2 0 0
+T mm:p_redict (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 1 2 1 2, 1 1 1 1 1 1, 1 1 1 1 1 1)
+T mm:o_bserved (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 1 2 1 2, 5 0 5 0 5 5, 1 1 1 1 1 1)
+## An empty table predicts and saves nothing.
+(0 4 r_eshape 0) mm:p_redict (1 1, 0 0, 1 2, 1 1, 1 1)

@@ -9,7 +9,7 @@ learns, reviews and swaps a harness's tools as the work goes on.
 
 Put each library's `src/` directory on `XETAL_PATH` (`just path`
 prints them; see the [README](../../../README.md)); `ev:` is the
-recommended alias. It uses Policy, Journal and Guardian.
+recommended alias. It uses Policy, Journal, Guardian and Memory.
 
 Exo's executor rewrites its own harness as it works. Here the harness
 is a [Policy](../../Policy/docs/README.md) tool table and a call budget,
@@ -56,6 +56,7 @@ and the Guardian layers checked (1 is Exo's default, "it builds").
 | `i ev:d_ue period` | `Int -> Int -> a` | 1 if a revision comes before batch i |
 | `n ev:r_ecent j` | `a -> journal -> journal` | the events of the last n tasks |
 | `(g, R, M, read) ev:r_ecursive (o, (T0, b), batches)` | `(...) -> (Int, (Int, Int), c) -> (history, journal, Int)` | as e_volve, the optimizer retuned before every M-th batch by the fixed meta-level; 12 report columns |
+| `(g, read) ev:r_emember (o, (T0, b), M0, batches)` | `(...) -> (Int, (Int, Int), record, c) -> (history, journal, record, Int)` | as e_volve, the optimizer reading and writing a [Memory](../../Memory/docs/README.md) record by its seventh number, mode; 9 report columns |
 | `(idle, most, j) ev:l_ibrary (new, Ta)` | `(Int, Int, journal) -> (Int, Int) -> Int` | the candidate table: new alone (idle 0), or new then the running tools used in the last idle tasks, without repeats, at most most |
 | `ev:k_eys T` | `Int -> Int` | each tool's ops as one number |
 | `ev:n_eighbors o` | `a -> a` | o, then the optimizers one step from it, a row each |
@@ -83,6 +84,38 @@ batches, for each optimizer replayed. Its report adds two things to
 `e_volve`'s row: the meta-level's read tokens and the optimizer that
 ran the batch.
 
+## Memory
+
+Self-improving memory (SIM, arXiv 2611.18856; the
+[Memory](../../Memory/docs/README.md) library): `r_emember` is
+`e_volve` with the optimizer keeping a record of its attempts, each
+filed under the problem it addressed, and reading it before proposing.
+A seventh optimizer number, `mode`, says how: 0 none (it is then
+`e_volve`), 1 problems only, 2 full, 3 full and blind to the context
+(the sixth, `idle`, is then needed). Before a batch that is due:
+
+1. the problem is read from the journal's last task (Memory's
+   `p_roblem`) and the record offers a tool for it (`r_ecall`);
+2. the offered tool is proposed instead of the freshly synthesized one
+   when it saved, the last time it ran, at least the calls per task the
+   fresh one is predicted to save on the recent work (in mode 1, which
+   keeps no outcomes, whenever one is offered); a recalled tool is not
+   written again, its code being in the record;
+3. a candidate the record says was rejected for this problem in this
+   context is not proposed (verdict -2) and costs no review;
+4. the whole record is read, at `read` tokens an attempt.
+
+After the batch the attempt is added: its problem, round, tool,
+context (the price of a schema), the calls it was predicted to save,
+those it saved in the batch (0 if rejected) and the verdict. Only
+optimizers with `k` 1 (one tool a candidate) are recorded faithfully:
+an attempt names the candidate's first new tool.
+
+A report row adds three columns to `e_volve`'s six: the read tokens,
+where the candidate came from (-1 nothing proposed, 0 synthesized, 1
+recalled, 2 skipped by the record) and the problem the batch's last
+task posed.
+
 ## Examples
 
 From `../demos/adapt.xtl`: six batches of three tasks, the recipe
@@ -105,6 +138,8 @@ after the first batch of the new recipe and refined once more.
   shifted recipe, against the fixed harness.
 - [experiment 04](../../../experiments/04-recursive-optimizer/README.md):
   the meta-level against fixed optimizers.
+- [Memory's `demos/recall.xtl`](../../Memory/demos/recall.xtl): the
+  optimizer with and without a record of its attempts.
 
 ## Provenance
 
