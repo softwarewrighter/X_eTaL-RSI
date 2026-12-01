@@ -1,0 +1,1 @@
+Add experiment 11's results to docs/report.md (and the hypotheses it bears on), README rows, plan marked done; Saga 5 complete.

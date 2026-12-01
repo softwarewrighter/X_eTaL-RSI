@@ -1,0 +1,8 @@
+number = 1
+slug = "memory"
+status = "in-progress"
+description = "The Memory library (mm:): self-improving memory (SIM, arXiv 2611.18856) as da..."
+role = "production"
+context_files = []
+created_at = "2026-12-01T08:49:27"
+commits = []
