@@ -1,0 +1,1 @@
+Memory library (mm:): the SIM record as seven append-only Int columns, problem diagnosis, predict/observe, recall and skip by mode; Evolve r_emember (seventh optimizer number, mode 0 = e_volve); demo recall.xtl (full 335850 vs none 382300 vs problems-only 282300); tests, types, docs; gate ok.

@@ -1,8 +1,9 @@
 number = 1
 slug = "memory"
-status = "in-progress"
+status = "completed"
 description = "The Memory library (mm:): self-improving memory (SIM, arXiv 2611.18856) as da..."
 role = "production"
 context_files = []
 created_at = "2026-12-01T08:49:27"
-commits = []
+completed_at = "2026-12-01T12:16:11"
+commits = ["50fcdc43cf3ab317bfa0999cbd209aa293a0c02d"]
