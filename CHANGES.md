@@ -13,6 +13,12 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 
 - 12:13 `feat` Memory library (`mm:`, step 1 of Saga 5): self-improving memory (SIM, arXiv 2611.18856) as data: the optimizer's record of its attempts, seven Int columns (problem, round, tool key, context, predicted calls saved, observed, verdict), append-only; p_roblem (the route of the journal's last task), p_redict, o_bserved, r_ecall and r_ejected by mode (none, problems only, full, full blind to context). Evolve: r_emember, e_volve with a record read and written by a seventh optimizer number (recall a tool that saved at least the fresh one's prediction, skip a candidate rejected for the same problem and context, the record read at a price an attempt). Demo recall.xtl (a 6-task window on recurring recipes: 382300 tokens without memory, 335850 full, 282300 problems only); tests and types blessed after review (Evolve's baselines only gained lines).
 - 12:13 `chore` Saga 2 archived; Saga 5 (memory) started.
+- 12:20 `chore` Merged the X_eTaL pin move (bcdd3530) pushed meanwhile; its step record (007-xetal-bump-bcdd353, made in the recursion saga) moved unchanged into that saga's archive; the gate rerun at the new pin.
+
+## 2026-11-29
+
+- 12:31 `chore` Step 7 (xetal-bump-bcdd353) added to the recursion saga and closed against the pin commit.
+- 12:31 `build` X_eTaL pinned at bcdd3530 (from c925f582; step xetal-bump-bcdd353, the user: move the pins in the dependent repositories, re-test for regressions): the new built-ins `w_ithout` and `e_nlist`, empty text filled with spaces under `t_ake` and `r_eshape`, the ledger fix; X_eTaL-libraries stays at c7e812e. The gate passes unchanged: check-asks, the 6 libraries (22 baselines), 140 doc examples, the 7 experiments, shared/microscope and the three web apps (native tests, wasm32), spelling, markdown; no baseline reblessed. The lockfiles take X_eTaL's new crates (xetal-progression, xetal-range)
 
 ## 2026-11-27
 
