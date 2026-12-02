@@ -11,6 +11,7 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 
 ## 2026-12-02
 
+- 12:54 `docs` README: a link to the Deep Learning blog series (https://blog.softwarewrighter.com/series/#deep-learning), research papers reproduced and analyzed in X_eTaL (the user).
 - 12:40 `plan` The repository as a laboratory for RSI papers: docs/papers/ (an index with what belongs here, how a paper is added and experiments numbered by paper: 01 to 19 the harness papers, 20 to 29 Recursa, 40 to 49 comparisons; a page each for Exo, SIM and Recursa, arXiv 2611.04035); README leads with the papers and groups the experiments by paper (no path moves, live links unchanged); plan: Saga 3 decided (llama.cpp, Ouro 1.4B and 2.6B Thinking from the unmerged Ouro support with a stock Qwen3-1.7B control, recorded and replayed, the harness here), Saga 4's landing page by paper, Saga 6 (recursa: corpus, solver, bootstrap, learner, multi-learner, page and report; experiments 20 to 23, then 40 four-way), libraries Corpus, Knowledge, Learners planned, Q3 answered, Q4 added; related.md gains Recursa; CLAUDE.md (and AGENTS.md) point to docs/papers; the gate checks docs/papers markdown.
 
 ## 2026-12-01

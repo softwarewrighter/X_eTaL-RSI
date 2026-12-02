@@ -5,7 +5,9 @@
 
 <p align="center">
   <b><a href="https://softwarewrighter.github.io/X_eTaL-RSI/">The live experiments</a></b>
-  -- X_eTaL running in your browser (WebAssembly)
+  -- X_eTaL running in your browser (WebAssembly)<br>
+  <a href="https://blog.softwarewrighter.com/series/#deep-learning">The Deep Learning blog series</a>
+  -- research papers reproduced and analyzed in X_eTaL
 </p>
 
 Recursive self-improvement (RSI) in
