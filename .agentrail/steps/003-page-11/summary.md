@@ -1,0 +1,1 @@
+Page 11 live: experiment 11 in the browser (sliders: window, read price, source/target worlds; chart, totals, record with lit recalls, timeline, program); native tests pin CLI numbers; browser-check and check-live ok at e199bc0.

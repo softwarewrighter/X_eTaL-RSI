@@ -1,8 +1,9 @@
 number = 3
 slug = "page-11"
-status = "in-progress"
+status = "completed"
 description = "The fourth live page: experiment 11 in the browser (the record growing batch ..."
 role = "production"
 context_files = []
 created_at = "2026-12-01T08:49:27"
-commits = []
+completed_at = "2026-12-01T18:44:05"
+commits = ["e199bc0e979b6e646d36eef405420a661026c004"]
