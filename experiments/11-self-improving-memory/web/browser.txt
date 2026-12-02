@@ -1,0 +1,7 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.sh).
+Tokens over 16 target batches
+447400
+534360
+forest > wood > mine > ore > workshop > make
+The full arm, batch by batch
+Where this comes from

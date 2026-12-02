@@ -284,7 +284,7 @@ optimizer's own search fixed. Deterministic here, as data (A1):
    so its growth has a price; a capped-record ablation; and the
    paper's own negative, retained harm, tested by a reader that
    ignores the context column.
-3. page-11: the fourth live page: the record growing batch by batch,
+3. page-11 [DONE]: the fourth live page: the record growing batch by batch,
    each entry lit when it decides a proposal, the arms' totals.
 4. report: the results added to `docs/report.md`.
 

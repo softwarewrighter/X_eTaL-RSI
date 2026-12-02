@@ -1,0 +1,15 @@
+[package]
+name = "self-improving-memory-web"
+description = "Experiment 11 in the browser: an optimizer that keeps a record of its attempts (self-improving memory), carried to new work and a new world, computed by the Memory, Evolve, Guardian and Policy libraries in X_eTaL"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+microscope = { path = "../../../shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+web-sys = { version = "0.3", features = ["HtmlInputElement"] }
+console_error_panic_hook = "0.1"
+
+[workspace]

@@ -92,7 +92,15 @@ recurred but not what was tried for it has nothing to act on.
 just run-exp 11        # the experiment and its checked claims
 just show-exp 11       # each statement, then its output
 just test-exp 11       # check its baseline
+just pages 11          # build its page (web/) into pages/
 ```
+
+The page, [live](https://softwarewrighter.github.io/X_eTaL-RSI/11-self-improving-memory/),
+runs the source and five arms (fixed, cold, transfer, full, blind) in
+the browser with the same libraries. Its sliders set the window learned
+from, the price of reading an attempt and the source's and target's
+worlds; it shows the record, each inherited attempt lit where it
+decided a recall.
 
 ## Results
 

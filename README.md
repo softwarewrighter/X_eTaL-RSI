@@ -53,7 +53,7 @@ each one says so.
 | 05 | [specialization cost](experiments/05-specialization-cost/README.md): when improvement pays, and a bounded budget | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/05-specialization-cost/) |
 | 06 | [transfer](experiments/06-transfer/README.md): general tools transfer to near work, specific ones nowhere, nothing to a far family | done |
 | 07 | [guardian](experiments/07-guardian/README.md): defective revisions rejected or rolled back; what verifying costs | done |
-| 11 | [self-improving memory](experiments/11-self-improving-memory/README.md): an optimizer's record of its attempts, carried to new work and a new world; it pays on recurring work, mostly in reviews, and an entry's context cuts both ways | done |
+| 11 | [self-improving memory](experiments/11-self-improving-memory/README.md): an optimizer's record of its attempts, carried to new work and a new world; it pays on recurring work, mostly in reviews, and an entry's context cuts both ways | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/11-self-improving-memory/) |
 
 What the experiments show, hypothesis by hypothesis and with their
 negative results, is in [docs/report.md](docs/report.md). The full
