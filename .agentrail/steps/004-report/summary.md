@@ -1,0 +1,1 @@
+docs/report.md updated with experiment 11 (H1, H2, verification, memory economics, limits); Saga 5 (memory) complete.
