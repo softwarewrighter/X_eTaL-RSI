@@ -1,8 +1,9 @@
 number = 2
 slug = "sim"
-status = "in-progress"
+status = "completed"
 description = "Experiment 11, self-improving memory: the paper's arms on the Workshop (cold ..."
 role = "production"
 context_files = []
 created_at = "2026-12-01T08:49:27"
-commits = []
+completed_at = "2026-12-01T17:21:29"
+commits = ["3d01aea966259ad5633114c380568e2781a16d46"]
