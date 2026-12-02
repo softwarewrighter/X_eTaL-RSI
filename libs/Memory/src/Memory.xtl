@@ -88,13 +88,28 @@ l:p_roblem := { (t, v, o, c, k) ->
 ## 1 2 3 4 5 6 0 0
 l:r_ow := { L key -> (1 c_at L) r_eshape (L r_eshape 10) e_ncode key }
 
-## `T p_redict j`: the model calls the first tool of T would save on
-## the work in journal j, as the synthesizer counts them: each
-## occurrence of its ops within a task (overlapping) saves all its calls
-## but one. The prediction an attempt records before its review.
+## `d_evices j`: the devices made in journal j (makes that succeeded).
 ## >> "mm:" u_se< "Memory"
-## >> (1 4 r_eshape 1 2 0 0) mm:p_redict (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 3 1 2 3, 1 1 1 1 1 1, 1 1 1 1 1 1)
+## >> mm:d_evices (1 1 1 1, 0 0 0 0, 6 5 6 6, 1 1 1 1, 1 1 0 1)
 ## 2
+l:d_evices := { (t, v, o, c, k) -> '+ r_/ (o = 6) & k = 1 }
+
+## Calls per 100 devices made in j, 0 if none was made.
+h:r_ate := { (calls, j) ->
+  n := l:d_evices j
+  n = 0 ? 0
+  (100 * calls) d_iv n
+}
+
+## `T p_redict j`: the model calls the first tool of T would save on
+## the work in journal j, as the synthesizer counts them (each
+## occurrence of its ops within a task, overlapping, saves all its calls
+## but one), per 100 devices made there: the prediction an attempt
+## records before its review. Per device, so that work of any size
+## compares.
+## >> "mm:" u_se< "Memory"
+## >> (1 8 r_eshape 1 2 3 4 5 6 0 0) mm:p_redict (1 1 1 1 1 1 1 1, 0 0 0 0 0 0 0 0, 1 2 3 4 5 6 7 8, 1 1 1 1 1 1 1 1, 1 1 1 1 1 1 1 1)
+## 500
 l:p_redict := { T j ->
   0 = t_ally T ? 0
   row := r_avel 1 s_elect T
@@ -102,19 +117,20 @@ l:p_redict := { T j ->
   n := t_ally ops
   (keys, count, cost, failed) := n jr:s_equences j
   key := '+ r_/ ops * 100 ^ r_ev (r_ange n) - 1
-  (n - 1) * '+ r_/ count * keys = key
+  h:r_ate ((n - 1) * '+ r_/ count * keys = key, j)
 }
 
 ## `T o_bserved j`: the model calls the first tool of T saved in journal
-## j: the times it ran as one call (Policy's u_ses) times its ops but
-## one. The outcome an attempt records after its batch.
+## j (the times it ran as one call, Policy's u_ses, times its ops but
+## one), per 100 devices made there: the outcome an attempt records
+## after its batch.
 ## >> "mm:" u_se< "Memory"
-## >> (1 4 r_eshape 1 2 0 0) mm:o_bserved (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 3 1 2 3, 5 0 5 5 0 5, 1 1 1 1 1 1)
-## 2
+## >> (1 8 r_eshape 1 2 3 4 5 6 0 0) mm:o_bserved (1 1 1 1 1 1 1 1, 0 0 0 0 0 0 0 0, 1 2 3 4 5 6 7 8, 5 0 0 0 0 0 5 5, 1 1 1 1 1 1 1 1)
+## 500
 l:o_bserved := { T j ->
   0 = t_ally T ? 0
   row := r_avel 1 s_elect T
-  (('+ r_/ row != 0) - 1) * f_irst ((1 c_at t_ally row) r_eshape row) po:u_ses j
+  h:r_ate ((('+ r_/ row != 0) - 1) * f_irst ((1 c_at t_ally row) r_eshape row) po:u_ses j, j)
 }
 
 ### Reading the record
@@ -130,7 +146,8 @@ h:l_atest := { (mine, k, s) ->
 ## in context x, as (key, calls it saved), (0, 0) if none. Mode 1
 ## (problems only) offers the latest tool tried for p, however it did;
 ## mode 2 (full) the accepted tool for p, judged in context x, that
-## saved the most calls (the earliest on a tie), if it saved any; mode
+## saved the most calls a device (the latest on a tie), if it saved
+## any; mode
 ## 3 as 2 in any context; mode 0 nothing.
 ## >> "mm:" u_se< "Memory"
 ## >> M := ((mm:e_mpty @) mm:a_dd 11 2 12300000 20 4 2 0) mm:a_dd 11 3 12345600 20 8 6 0
@@ -146,7 +163,7 @@ l:r_ecall := { (mode, (p0, r0, k0, x0, e0, s0, v0)) (p, x) ->
   mode = 1 ? h:l_atest (mine, k0, s0)
   good := mine & (v0 = 0) & (s0 > 0) & (mode = 3) | x0 = x
   0 = '+ r_/ good ? (0, 0)
-  w := w_here good
+  w := r_ev w_here good
   at := (f_irst g_rade n_eg w s_elect s0) s_elect w
   (at s_elect k0, at s_elect s0)
 }

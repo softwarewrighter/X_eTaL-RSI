@@ -1,0 +1,137 @@
+#!/usr/bin/env xetal
+## 11 Self-improving memory: the optimizer's record of its attempts,
+## carried to new work and a new world.
+##
+## Run with "just run-exp 11". A deterministic simulation on the
+## Workshop world (the model is Workshop's expert), after SIM (Yu, Xia,
+## Pan et al., arXiv 2611.18856): continuing a harness optimizer when
+## the work or the world changes, with and without a record of what it
+## tried. Costs (tokens): a call 500, a tool's schema 20 in every prompt
+## (or 200, or 2000: the world), writing a tool 1500 (only tools not
+## already running), reading the record 100 an attempt at every
+## revision. Every arm revises one tool of 2 to 8 ops from the last 6
+## tasks before every batch, each candidate reviewed by all six Guardian
+## layers (Evolve's r_emember, optimizer 2 8 1 6 1 0 and a memory mode).
+##
+## Source: 12 batches of three tasks, devices of 1 wood and 1 ore, then
+## 2 wood, then 2 ore (four batches each), with full memory; it ends
+## with a harness (one tool) and a record. Target: 16 batches, 2 wood,
+## 1 of each, 2 wood and 2 ore (never seen), 2 ore. The arms on the
+## target:
+##   fixed      no tools, never revised
+##   cold       no tools, no record, revised
+##   transfer   the source's harness, no record
+##   problems   the harness and the record, mode 1: what was tried, not how it did
+##   full       mode 2: the full record, entries used in their own context
+##   blind      mode 3: the full record, any context
+##   capped     full, carrying only the record's last 2 attempts
+
+"ev:" u_se< "Evolve"
+"po:" u_se< "Policy"
+"mm:" u_se< "Memory"
+"gd:" u_se< "Guardian"
+"k:" u_se< "Check"
+
+### The work
+
+qs := 2 3 1 4 2 3 3 1 2 2 4 3
+u:p_hase := { (w, r) -> 4 3 3 r_eshape r_avel o_\ 3 12 r_eshape qs c_at (12 r_eshape w) c_at 12 r_eshape r }
+source := (u:p_hase (1, 1)) c_at (u:p_hase (2, 1)) c_at u:p_hase (1, 2)
+target := (u:p_hase (2, 1)) c_at (u:p_hase (1, 1)) c_at (u:p_hase (2, 2)) c_at u:p_hase (1, 2)
+suite := 3 3 r_eshape 2 1 1 2 2 1 2 1 2
+## The settings in a world where a tool's schema costs per tokens.
+u:s_ettings := { per -> (suite, 1 2 3 4 5 6 7, 6, 500, per, 1500, 6) }
+o := 2 8 1 6 1 0
+read := 100
+none := (po:n_one 8, 60)
+
+### The source
+
+## The source run in a world of price per: (harness, record, report).
+u:s_ource := { per ->
+  (h, j, M, rep) := ((u:s_ettings per), read) ev:r_emember (o c_at 2, none, mm:e_mpty @, source)
+  (gd:a_ctive h, M, rep)
+}
+(Hs, Ms, rs) := u:s_ource 20
+"the source (schemas at 20): its record (problem, round, tool, context, predicted, observed, verdict; calls a 100 devices):"
+mm:r_ows Ms
+"its tool at the end:"
+(Ts, bs) := Hs
+Ts
+
+### The arms
+
+## The last n attempts of a record.
+u:l_ast := { n (p, r, k, x, e, s, v) ->
+  m := n m_in t_ally p
+  (r_ev m t_ake r_ev p, r_ev m t_ake r_ev r, r_ev m t_ake r_ev k, r_ev m t_ake r_ev x, r_ev m t_ake r_ev e, r_ev m t_ake r_ev s, r_ev m t_ake r_ev v)
+}
+## An arm on the target in a world of price per: optimizer o1 (with its
+## mode), from policy P and record M: (tokens: production, writing,
+## review, reading, all; tasks done; report; record after).
+u:a_rm := { (per, o1, P, M) ->
+  (h, j, M1, rep) := ((u:s_ettings per), read) ev:r_emember (o1, P, M, target)
+  t := '+ r_/ 4 5 6 7 s_elect_2 rep
+  (t c_at '+ r_/ t, '+ r_/ 3 s_elect_2 rep, rep, M1)
+}
+## The arms in one world, from a source's harness and record.
+u:a_rms := { (per, H, M) ->
+  (fixed, d1, r1, m1) := u:a_rm (per, 2 8 1 6 0 0 0, none, mm:e_mpty @)
+  (cold, d2, r2, m2) := u:a_rm (per, o c_at 0, none, mm:e_mpty @)
+  (trans, d3, r3, m3) := u:a_rm (per, o c_at 0, H, mm:e_mpty @)
+  (probs, d4, r4, m4) := u:a_rm (per, o c_at 1, H, M)
+  (full, d5, r5, m5) := u:a_rm (per, o c_at 2, H, M)
+  (blind, d6, r6, m6) := u:a_rm (per, o c_at 3, H, M)
+  (capped, d7, r7, m7) := u:a_rm (per, o c_at 2, H, 2 u:l_ast M)
+  (7 5 r_eshape fixed c_at cold c_at trans c_at probs c_at full c_at blind c_at capped, d1 c_at d2 c_at d3 c_at d4 c_at d5 c_at d6 c_at d7, r5, m5)
+}
+"rows fixed, cold, transfer, problems, full, blind, capped; columns production, writing, review, reading the record, all tokens:"
+
+### A change of work
+
+"the target, schemas at 20 as in the source:"
+(w20, d20, rf, mf) := u:a_rms (20, Hs, Ms)
+w20
+"tasks done:"
+d20
+"full memory, each batch: where its candidate came from (-1 none proposed, 0 synthesized, 1 recalled), the version that ran it, the problem its last task posed:"
+o_\ 8 2 9 s_elect_2 rf
+"its record after the target:"
+mm:r_ows mf
+
+### A change of world
+
+"the same target with schemas at 200, from the source at 20:"
+(w200, d200, r200, m200) := u:a_rms (200, Hs, Ms)
+w200
+"the source in a world of schemas at 2000: every candidate rejected; its record:"
+(Hd, Md, rd) := u:s_ource 2000
+mm:r_ows Md
+"the target at 20 from that source (its harness has no tools):"
+(wd, dd, rdd, mdd) := u:a_rms (20, Hd, Md)
+wd
+
+### What reading the record may cost
+
+"full memory on the target at 20 with the record read at 100, 1000 and 3000 tokens an attempt, all tokens:"
+u:p_rice := { r -> (h, j, M1, rep) := ((u:s_ettings 20), r) ev:r_emember (o c_at 2, Hs, Ms, target); '+ r_/ '+ r_/ 4 5 6 7 s_elect_2 rep }
+prices := m_ix '{ r -> u:p_rice r } m_ap 100 1000 3000
+prices
+
+### The claims, checked
+
+all20 := 5 s_elect_2 w20
+all200 := 5 s_elect_2 w200
+alld := 5 s_elect_2 wd
+x1 := "every arm does every task, in every world" k:t_est (d20 c_at d200 c_at dd) k:i_s 21 r_eshape 48
+x2 := "with the full record, continuing spends less than starting cold or carrying the harness alone (by more than 10%)" k:t_est ((10 * 5 s_elect all20) < 9 * 2 3 s_elect all20) k:i_s 1 1
+x3 := "carrying the harness alone is no better than starting cold" k:t_est ((3 s_elect all20) >= 2 s_elect all20) k:i_s 1
+x4 := "reading the record costs under 3% of what the full arm spends" k:t_est ((100 * 4 s_elect 5 s_elect w20) < 3 * 5 s_elect all20) k:i_s 1
+x5 := "an entry judged in another world is not used: with schemas at 200, full memory spends more than starting cold, blind memory less" k:t_est (((5 s_elect all200) > 2 s_elect all200) c_at (6 s_elect all200) < 2 s_elect all200) k:i_s 1 1
+x6 := "retained harm: rejections judged at 2000 kept blindly cost more at 20 than the full record that keeps them in their context" k:t_est ((6 s_elect alld) > 5 s_elect alld) k:i_s 1
+x7 := "a capped record (the last 2 attempts) spends more than the whole record" k:t_est ((7 s_elect all20) > 5 s_elect all20) k:i_s 1
+x8 := "nothing is removed: the record after the target begins with the source's" k:t_est ((mm:r_ows Ms) m_atch (mm:s_ize Ms) t_ake mm:r_ows mf) k:i_s 1
+x9 := "at 3000 tokens an attempt, reading the record costs more than it saves" k:t_est ((3 s_elect prices) > 2 s_elect all20) k:i_s 1
+x10 := "only with a record does revising beat never revising: the record's arms spend less than the fixed harness, cold start and transfer more" k:t_est (((4 5 6 s_elect all20) < f_irst all20) c_at (2 3 s_elect all20) > f_irst all20) k:i_s 1 1 1 1 1
+x11 := "with schemas at 200, no arm that revises beats the fixed harness" k:t_est ((1 d_rop all200) > f_irst all200) k:i_s 1 1 1 1 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7 k:a_nd x8 k:a_nd x9 k:a_nd x10 k:a_nd x11

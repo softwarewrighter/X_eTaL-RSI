@@ -32,10 +32,14 @@ mm:p_roblem (1 1 1 1 1 1 1 1 1, 0 0 0 0 0 0 0 0 0, 1 2 5 6 3 4 5 6 8, 1 1 1 1 1 
 ## Keys and rows.
 8 mm:r_ow 12345600
 4 mm:r_ow 3400
-## Predicted against observed: a two-op tool on a journal where its ops
-## occur three times but it ran as one call twice.
-T := 1 4 r_eshape 1 2 0 0
-T mm:p_redict (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 1 2 1 2, 1 1 1 1 1 1, 1 1 1 1 1 1)
-T mm:o_bserved (1 1 1 1 1 1, 0 0 0 0 0 0, 1 2 1 2 1 2, 5 0 5 0 5 5, 1 1 1 1 1 1)
-## An empty table predicts and saves nothing.
-(0 4 r_eshape 0) mm:p_redict (1 1, 0 0, 1 2, 1 1, 1 1)
+## Predicted against observed, calls a 100 devices: a two-op tool on a
+## journal of three devices where its ops occur three times but it ran
+## as one call twice.
+T := 1 4 r_eshape 5 6 0 0
+j2 := (1 1 1 1 1 1 1, 0 0 0 0 0 0 0, 5 6 5 6 5 6 8, 1 1 1 1 1 1 1, 1 1 1 1 0 1 1)
+mm:d_evices j2
+T mm:p_redict j2
+T mm:o_bserved (1 1 1 1 1 1 1, 0 0 0 0 0 0 0, 5 6 5 6 5 6 8, 5 0 5 5 5 0 5, 1 1 1 1 0 1 1)
+## An empty table, or work that made nothing, predicts and saves nothing.
+(0 4 r_eshape 0) mm:p_redict j2
+T mm:p_redict (1 1, 0 0, 5 6, 1 1, 1 0)

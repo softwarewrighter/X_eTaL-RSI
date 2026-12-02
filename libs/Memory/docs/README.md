@@ -33,8 +33,8 @@ problem  round  key  context  predicted  observed  verdict
 | round | the batch the attempt came before |
 | key | the tool proposed, its ops as one number (Evolve's `k_eys`) |
 | context | the world it was judged in: here the price of a tool's schema in every prompt |
-| predicted | the model calls it was predicted to save on the recent work (`p_redict`), written before the review |
-| observed | the calls it saved in the batch it then ran (`o_bserved`); 0 if it was rejected |
+| predicted | the model calls it was predicted to save on the recent work, per 100 devices made there (`p_redict`), written before the review |
+| observed | the calls it saved in the batch it then ran, per 100 devices made (`o_bserved`); 0 if it was rejected |
 | verdict | the Guardian's: 0 accepted, else the layer that failed |
 
 A problem is a number read from the journal's last task: the route a
@@ -44,13 +44,16 @@ stand-in for the paper's root-cause hypothesis; attempts with equal
 problems are one problem's attempts, as the paper merges entries whose
 root-cause text is the same. Nothing is ever removed.
 
+Predicted and observed savings are per 100 devices made, so that
+batches of different sizes compare.
+
 What an optimizer reads depends on a mode:
 
 | Mode | Name | `r_ecall` offers | `r_ejected` |
 | ---- | ---- | ---------------- | ----------- |
 | 0 | none | nothing | never |
 | 1 | problems only | the latest tool tried for the problem, however it did | never (no verdicts kept) |
-| 2 | full | the accepted tool for the problem, judged in this context, that saved the most calls | rejected for the problem in this context, never accepted |
+| 2 | full | the accepted tool for the problem, judged in this context, that saved the most calls a device (the latest on a tie) | rejected for the problem in this context, never accepted |
 | 3 | full, blind to context | as 2, in any context | as 2, in any context |
 
 Mode 1 is the paper's "problem-only memory", mode 2 its "full SIM";
@@ -66,9 +69,10 @@ can mislead in another.
 | `mm:s_ize M` | `(...) -> Int` | the number of attempts |
 | `mm:r_ows M` | `(...) -> Int` | the record as a matrix, an attempt a row |
 | `mm:p_roblem j` | `journal -> Int` | the problem the journal's last task poses (0 if nothing was made) |
+| `mm:d_evices j` | `journal -> Int` | the devices made in journal j (makes that succeeded) |
 | `L mm:r_ow key` | `Int -> Int -> Int` | the tool of L ops with that key, a table of one row |
-| `T mm:p_redict j` | `Int -> journal -> Int` | the calls the first tool of T would save on journal j (each occurrence of its ops within a task, overlapping, saves all but one) |
-| `T mm:o_bserved j` | `Int -> journal -> Int` | the calls the first tool of T saved in journal j (Policy's `u_ses` times its ops but one) |
+| `T mm:p_redict j` | `Int -> journal -> Int` | the calls the first tool of T would save on journal j (each occurrence of its ops within a task, overlapping, saves all but one), per 100 devices made there |
+| `T mm:o_bserved j` | `Int -> journal -> Int` | the calls the first tool of T saved in journal j (Policy's `u_ses` times its ops but one), per 100 devices made there |
 | `(mode, M) mm:r_ecall (p, x)` | `(Int, (...)) -> (Int, Int) -> (Int, Int)` | the tool offered for problem p in context x and the calls it saved, `(0, 0)` if none |
 | `(mode, M) mm:r_ejected (p, x, key)` | `(Int, (...)) -> (Int, Int, Int) -> a` | 1 if the record says not to propose that tool for p in x again |
 
@@ -76,9 +80,10 @@ The exports' types are pinned in `../tests/types.rgt`.
 
 ## Examples
 
-From `../tests/basics.xtl`: a record of three attempts, a route for
-one of each accepted (it saved 4 calls), a route for two wood rejected
-at layer 5, a better route for one of each (it saved 7):
+From `../tests/basics.xtl`: a record of three attempts (savings as
+written by hand, not measured), a route for one of each accepted that
+saved 4, a route for two wood rejected at layer 5, a better route for
+one of each that saved 7:
 
 ```
       mm:r_ows M

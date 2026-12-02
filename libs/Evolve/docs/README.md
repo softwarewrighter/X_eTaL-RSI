@@ -97,7 +97,7 @@ A seventh optimizer number, `mode`, says how: 0 none (it is then
 1. the problem is read from the journal's last task (Memory's
    `p_roblem`) and the record offers a tool for it (`r_ecall`);
 2. the offered tool is proposed instead of the freshly synthesized one
-   when it saved, the last time it ran, at least the calls per task the
+   when it saved, the best time it ran, at least the calls a device the
    fresh one is predicted to save on the recent work (in mode 1, which
    keeps no outcomes, whenever one is offered); a recalled tool is not
    written again, its code being in the record;

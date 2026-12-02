@@ -4,7 +4,8 @@ l:s_ize : (Any b, Any c, Any d, Any e, Any f, Any g) => (a, b, c, d, e, f, g) ->
 l:r_ows : (a, a, a, a, a, a, a) -> a
 l:p_roblem : (Num a, Any b, Num c, Any d, Num e) => (a, b, c, d, e) -> Int
 l:r_ow : Int -> Int -> Int
+l:d_evices : (Any a, Any b, Num c, Any d, Num e) => (a, b, c, d, e) -> Int
 l:p_redict : (Eq a, Any b, Num c) => Int -> (a, b, Int, Int, c) -> Int
-l:o_bserved : (Eq a, Any b, Num c, Any d) => Int -> (a, b, Int, c, d) -> Int
+l:o_bserved : (Eq a, Any b, Num c, Num d) => Int -> (a, b, Int, c, d) -> Int
 l:r_ecall : (Num a, Eq b, Any c, Num d, Eq e, Any f, Num g, Num h) => (a, (b, c, d, e, f, g, h)) -> (b, e) -> (d, g)
 l:r_ejected : (Num a, Eq b, Any c, Eq d, Eq e, Any f, Any g, Num h) => (a, (b, c, d, e, f, g, h)) -> (b, e, d) -> Int

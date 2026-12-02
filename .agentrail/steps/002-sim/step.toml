@@ -1,6 +1,6 @@
 number = 2
 slug = "sim"
-status = "pending"
+status = "in-progress"
 description = "Experiment 11, self-improving memory: the paper's arms on the Workshop (cold ..."
 role = "production"
 context_files = []

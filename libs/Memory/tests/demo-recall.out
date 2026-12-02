@@ -7,7 +7,7 @@ full memory: where each batch's candidate came from (-1 none, 0 synthesized, 1 r
 -1 0 -1 -1 -1 0 0 -1 -1 1 -1 -1
 1 2 2 2 2 3 4 4 4 5 5 5
 its record (problem, round, tool, context, predicted, observed, verdict):
-11  2 12345600 20 30 45 0
-21  6 23456000 20 60 36 0
-21  7 12234560 20 90 36 0
-11 10 12345600 20 30 45 0
+11  2 12345600 20 500 500 0
+21  6 23456000 20 400 400 0
+21  7 12234560 20 600 600 0
+11 10 12345600 20 200 500 0

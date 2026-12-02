@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../11-self-improving-memory.xtl"
+exit_code = 0

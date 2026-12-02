@@ -1,0 +1,67 @@
+the source (schemas at 20): its record (problem, round, tool, context, predicted, observed, verdict; calls a 100 devices):
+11  2 12345600 20 500 500 0
+21  6 23456000 20 400 400 0
+21  7 12234560 20 600 600 0
+12 11 12344560 20 600 600 0
+its tool at the end:
+1 2 3 4 4 5 6 0
+rows fixed, cold, transfer, problems, full, blind, capped; columns production, writing, review, reading the record, all tokens:
+the target, schemas at 20 as in the source:
+468000    0      0    0 468000
+228360 9000 297000    0 534360
+229320 9000 297960    0 536280
+219960 1500 216840 9100 447400
+219960 1500 216840 9100 447400
+219960 1500 216840 9100 447400
+224640 4500 255840 7000 491980
+tasks done:
+48 48 48 48 48 48 48
+full memory, each batch: where its candidate came from (-1 none proposed, 0 synthesized, 1 recalled), the version that ran it, the problem its last task posed:
+-1  1 -1 -1 -1  1 -1 -1 -1 -1  0 -1 -1  1 -1 -1
+ 1  2  2  2  2  3  3  3  3  3  4  4  4  5  5  5
+21 21 21 21 11 11 11 11 22 22 22 22 12 12 12 12
+its record after the target:
+11  2 12345600 20 500 500 0
+21  6 23456000 20 400 400 0
+21  7 12234560 20 600 600 0
+12 11 12344560 20 600 600 0
+21  2 12234560 20 600 600 0
+11  6 12345600 20 200 500 0
+22 11 12234456 20 700 700 0
+12 14 12344560 20 240 600 0
+the same target with schemas at 200, from the source at 20:
+468000    0      0     0 468000
+299100 9000 391500     0 699600
+308700 9000 401100     0 718800
+296100 1500 291900  9100 598600
+308700 9000 401100 10100 728900
+296100 1500 291900  9100 598600
+308700 9000 401100  7100 725900
+the source in a world of schemas at 2000: every candidate rejected; its record:
+11  2 12345600 2000 500 0 5
+21  6 23456000 2000 400 0 5
+21  7 12234560 2000 600 0 5
+12 10 12234560 2000 360 0 5
+12 11 12344560 2000 600 0 5
+the target at 20 from that source (its harness has no tools):
+468000    0      0     0 468000
+228360 9000 297000     0 534360
+228360 9000 297000     0 534360
+219000 1500 215880 10600 446980
+228360 9000 297000 11600 545960
+314280 6000 246160  9800 576240
+228360 9000 297000  7100 541460
+full memory on the target at 20 with the record read at 100, 1000 and 3000 tokens an attempt, all tokens:
+447400 529300 711300
+ok: every arm does every task, in every world
+ok: with the full record, continuing spends less than starting cold or carrying the harness alone (by more than 10%)
+ok: carrying the harness alone is no better than starting cold
+ok: reading the record costs under 3% of what the full arm spends
+ok: an entry judged in another world is not used: with schemas at 200, full memory spends more than starting cold, blind memory less
+ok: retained harm: rejections judged at 2000 kept blindly cost more at 20 than the full record that keeps them in their context
+ok: a capped record (the last 2 attempts) spends more than the whole record
+ok: nothing is removed: the record after the target begins with the source's
+ok: at 3000 tokens an attempt, reading the record costs more than it saves
+ok: only with a record does revising beat never revising: the record's arms spend less than the fixed harness, cold start and transfer more
+ok: with schemas at 200, no arm that revises beats the fixed harness
+11 checks, all passed

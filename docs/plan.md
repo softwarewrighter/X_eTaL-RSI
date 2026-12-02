@@ -269,7 +269,7 @@ optimizer's own search fixed. Deterministic here, as data (A1):
    saved, verdict; problems merged on equal keys; nothing deleted.
    Evolve reads it through a seventh optimizer number, the memory mode:
    none, problems only, full.
-2. sim: experiment 11: the paper's arms on the Workshop: cold start
+2. sim [DONE]: experiment 11: the paper's arms on the Workshop: cold start
    (no harness, no memory), harness transfer (the tools, no memory),
    problems only, full SIM, across a change of work (06's families,
    recipes that come back as in 02) and a change of world (the price

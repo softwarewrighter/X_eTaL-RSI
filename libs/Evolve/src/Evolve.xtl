@@ -253,9 +253,9 @@ l:r_ecursive := { (g, R, M, read) (o0, (T0, b), batches) ->
 ## a batch that is due, the problem is read from the journal's last task
 ## (Memory's p_roblem) and the record offers a tool for it (r_ecall).
 ## The offered tool is proposed instead of the freshly synthesized one
-## when it saved, the last time it ran, at least the calls a task that
-## the fresh one is predicted to save (in mode 1, which keeps no
-## outcomes, whenever one is offered); an offered tool is not written
+## when it saved, the best time it ran, at least the calls a device
+## the fresh one is predicted to save on the recent work (in mode 1,
+## which keeps no outcomes, whenever one is offered); an offered tool is not written
 ## again (its code is in the record). A candidate the record says was
 ## rejected for this problem in this context is not proposed (verdict
 ## -2) and costs no review. The whole record is read at every revision,
@@ -267,10 +267,10 @@ l:r_ecursive := { (g, R, M, read) (o0, (T0, b), batches) ->
 ## candidate's first new tool.
 
 ## The tool to propose and where it came from (0 fresh, 1 recalled).
-h:c_hoose := { (mode, (back, saved), fresh, fp, window, m, L) ->
+h:c_hoose := { (mode, (back, saved), fresh, fp, L) ->
   back = 0 ? (fresh, 0)
   mode = 1 ? (L mm:r_ow back, 1)
-  (saved * window) >= fp * m ? (L mm:r_ow back, 1)
+  saved >= fp ? (L mm:r_ow back, 1)
   (fresh, 0)
 }
 
@@ -289,7 +289,7 @@ h:r_emind := { ((suite, allowed, most, call, per, write, upto), o, (h0, j0, M0),
   p := mm:p_roblem 1 l:r_ecent j0
   win := (4 s_elect o) l:r_ecent j0
   fresh := o l:c_andidate (j0, L)
-  (new, source) := h:c_hoose (mode, (mode, M0) mm:r_ecall (p, per), fresh, fresh mm:p_redict win, 4 s_elect o, t_ally last, L)
+  (new, source) := h:c_hoose (mode, (mode, M0) mm:r_ecall (p, per), fresh, fresh mm:p_redict win, L)
   key := h:f_irstKey new
   T := (6 s_elect o, most, j0) l:l_ibrary (new, Ta)
   spent := (mode > 0) * read * mm:s_ize M0
@@ -347,9 +347,9 @@ h:b_atchM := { (g, o, batches, read) (h0, j0, M0, i) ->
 ##  0 3 2 17680 1500 36400 10  0 11
 ##  0 4 2  4680    0 26000 20  1 11
 ## >> mm:r_ows M
-## 11 2 12345600 20 25 25 0
-## 21 4 12234560 20 30  0 0
-## 11 5 12345600 20 25 25 0
+## 11 2 12345600 20 500 500 0
+## 21 4 12234560 20 600   0 0
+## 11 5 12345600 20 500 500 0
 l:r_emember := { (g, read) (o, (T0, b), M0, batches) ->
   n := t_ally batches
   (h, j, M, _, rows) := n '{ (h0, j0, m0, i, acc) ->
