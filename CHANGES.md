@@ -9,6 +9,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-02
+
+- 12:40 `plan` The repository as a laboratory for RSI papers: docs/papers/ (an index with what belongs here, how a paper is added and experiments numbered by paper: 01 to 19 the harness papers, 20 to 29 Recursa, 40 to 49 comparisons; a page each for Exo, SIM and Recursa, arXiv 2611.04035); README leads with the papers and groups the experiments by paper (no path moves, live links unchanged); plan: Saga 3 decided (llama.cpp, Ouro 1.4B and 2.6B Thinking from the unmerged Ouro support with a stock Qwen3-1.7B control, recorded and replayed, the harness here), Saga 4's landing page by paper, Saga 6 (recursa: corpus, solver, bootstrap, learner, multi-learner, page and report; experiments 20 to 23, then 40 four-way), libraries Corpus, Knowledge, Learners planned, Q3 answered, Q4 added; related.md gains Recursa; CLAUDE.md (and AGENTS.md) point to docs/papers; the gate checks docs/papers markdown.
+
 ## 2026-12-01
 
 - 18:55 `docs` docs/report.md (step 4): experiment 11 added: H1 now holds once verification is paid only for an optimizer that remembers what it tried (447400 against the fixed harness's 468000); H2 extended to the optimizer's record (harness alone 0%, with the record -16%; across worlds only as far as verdicts do not depend on the world, retained harm otherwise); verification saved by recall (reviews -27%); memory's own economics (reading price, capping); the limit of an exact diagnosis. Saga 5 (memory) done.

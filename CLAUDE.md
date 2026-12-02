@@ -366,14 +366,18 @@ Recursive self-improvement (RSI) in X_eTaL (the eXperimental
 Extensible Typed Array Language, developed in `../X_eTaL`):
 deterministic, measured experiments in which a system improves its own
 harness, and then the procedure that improves it, without retraining a
-model. The first architecture studied is Exo (arXiv 2611.00463). Its
-process and scripts follow `../X_eTaL-ML` (experiments, the pin) and
-`../X_eTaL-libraries` (libraries).
+model. It is a laboratory for papers on RSI: Exo (arXiv 2611.00463),
+SIM (arXiv 2611.18856) and Recursa (arXiv 2611.04035), each with a page
+in `docs/papers/`, its own experiments numbered in its own range, and
+shared libraries. Its process and scripts follow `../X_eTaL-ML`
+(experiments, the pin) and `../X_eTaL-libraries` (libraries).
 
 Read before working:
 
-- `docs/plan.md` -- the paper, architecture decisions (A1-A8), the
+- `docs/plan.md` -- the papers, architecture decisions (A1-A8), the
   libraries, the experiments, the saga roadmap
+- `docs/papers/` -- a page for each paper, what belongs in this
+  repository, and how a paper and its experiments are added
 - `docs/xetal-asks.md` -- what the experiments and libraries need from
   X_eTaL
 - `docs/related.md` -- this repo beside ICL, ICRL, XSkill, RLM, Ralph,

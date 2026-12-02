@@ -33,6 +33,7 @@ Each approach is placed by six questions:
 | Continuous-learning agent | adapters (and memory) | adapter files, a memory | yes | retention, transfer, regression gates | no (human-designed loop) |
 | SIM | the optimizer's record of attempts, by problem | a JSON record per run, carried | yes | the selector, on evolve-set feedback only | no (fixed search; the record informs it) |
 | Exo | the harness: its code, tools, memory, prompts | versioned artifacts | yes | a guardian (by default: it builds) | yes |
+| Recursa | instructions, skills and learners' reflections, as text | a knowledge repository | yes | validation on failed and passed tasks; a parent's merge | partly (learners reflect on their own learning) |
 | This repository | a policy as an array program, and the optimizer's own parameters | versioned arrays, an append-only journal | yes | a layered guardian (plan A8) | yes (group E) |
 
 ## The time scales, and where Exo sits

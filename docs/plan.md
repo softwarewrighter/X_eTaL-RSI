@@ -4,9 +4,10 @@ Recursive self-improvement (RSI) in X_eTaL (the eXperimental
 Extensible Typed Array Language, developed in `../X_eTaL`): small,
 deterministic, measurable experiments in which a system improves the
 harness it runs in, and then the procedure by which it improves that
-harness, without changing a model's weights. The first architecture
-studied is Exo (below); the repository is named for the broader
-question so that later architectures fit.
+harness, without changing a model's weights. The repository is a
+laboratory for papers on that question: Exo (below; Sagas 1 to 4),
+SIM (Saga 5) and Recursa (Saga 6). `docs/papers/` has a page for each,
+what belongs here, and how experiments are numbered by paper.
 
 | Repo | Answers |
 | ---- | ------- |
@@ -125,7 +126,8 @@ libs/<Name>/            src/ tests/ docs/ demos/ README.md
 experiments/NN-slug/    README.md, NN-slug.xtl, reg/ baselines
 templates/              starting points for a library and an experiment
 scripts/                the tooling (just calls these)
-docs/                   plan.md, xetal-asks.md, research.pdf
+docs/                   plan.md, xetal-asks.md, research.pdf, report.md, related.md
+docs/papers/            a page for each paper studied, and the policy for adding one
 work/                   gitignored: the X_eTaL clones, scratch
 ```
 
@@ -140,6 +142,9 @@ work/                   gitignored: the X_eTaL clones, scratch
 | Guardian | `gd:` | the layered acceptance checks, version history and rollback |
 | Evolve | `ev:` | the improvement loop: an optimizer vector interpreted by fixed code that learns, reviews and swaps tools |
 | Memory | `mm:` | the optimizer's record of its attempts by problem (self-improving memory) |
+| Corpus | (Saga 6) | a deterministic domain of documents: a fictional firm's matters, documents, versions and terms, with tasks whose answers are computed from it |
+| Knowledge | (Saga 6) | a knowledge repository as columns: entries (term mappings, inclusion rules, an index) with source, version and status |
+| Learners | (Saga 6) | solve, diagnose, edit, validate; split, merge, reflect: the learning procedures as fixed code over Knowledge |
 
 ## The experiments (from the research, renumbered as built)
 
@@ -156,6 +161,14 @@ work/                   gitignored: the X_eTaL clones, scratch
 | 09 | coding harness | checks and context learned from compiler and test failures | high |
 | 10 | small models | a capability threshold, with constrained policies | high |
 | 11 | self-improving memory | the optimizer keeps a record of its attempts by problem (SIM); carried across a change of work or of world | medium |
+| 20 | harness (Recursa) | composed programs against one call per operation: tokens entering the context | low |
+| 21 | bootstrap (Recursa) | a navigation index learned from the corpus: search cost and accuracy | medium |
+| 22 | single learner (Recursa) | solve, diagnose, edit, validate: held-out success and the price of validation | medium |
+| 23 | multi-learner (Recursa) | split learners against one; how to split; merge conflicts, stalls and rework | high |
+| 40 | four-way (comparison) | fixed, Exo, Recursa and both on one workload: additive, redundant or in conflict | high |
+
+Numbers by paper (`docs/papers/README.md`): 01 to 19 the harness
+papers (Exo, SIM), 20 to 29 Recursa, 40 to 49 comparisons and hybrids.
 
 Hypotheses (from the research): H1 harness evolution cuts cost
 without cutting correctness; H2 learned policies transfer; H3 editable
@@ -233,20 +246,30 @@ included.
 6. report [DONE]: `docs/report.md`: what the experiments show, hypothesis by
    hypothesis, negative results and limits included.
 
-## Saga 3 -- models  [PROPOSED]
+## Saga 3 -- models  [NEXT]
 
-A host harness (Rust, protected) that asks a local model (llama.cpp or
-Ollama) for candidate tools and policies as X_eTaL text, checks them
-with the guardian (A2), and records the trajectories; experiment 10
-across model sizes on the user's GPUs; the native parts belong in
-`../X_eTaL-extensions`.
+Real local models propose the tools, recorded once and replayed
+(A3): a host harness (Rust, in this repository) asks a model served by
+llama.cpp for a tool from the Workshop's recent work, records the
+prompt, the answer, its tokens and the model's settings, and parses the
+answer into op codes; experiment 10 replays the recorded proposals
+through Evolve's loop and the Guardian, deterministically, beside the
+scripted synthesizer, the fixed harness and the cold start. Models
+(the user's choice): ByteDance's Ouro (1.4B and 2.6B Thinking, looped:
+its layers run 4 times per token, a count set at load time, so the
+loop count is a compute dial), served by a llama.cpp built from the
+unmerged Ouro support (ggml-org/llama.cpp PR 29823), and a stock
+Qwen3-1.7B as the control. The native parts of a live (not replayed)
+harness belong in `../X_eTaL-extensions`.
 
 ## Saga 4 -- explorer  [PROPOSED]
 
 The RSI Explorer page: a fixed and a self-improving agent side by side
 in the browser (WASM, the deterministic mode, clearly labeled a
 simulation), the policy timeline, each version's code, pause and
-replay; published as X_eTaL-ML's pages are.
+replay; published as X_eTaL-ML's pages are. The site's landing page
+becomes the laboratory's: a section per paper (Exo, SIM, Recursa),
+then the comparisons, each page marked simulation or replay.
 
 ## Saga 5 -- memory  [DONE 2026-12-01]
 
@@ -292,11 +315,52 @@ A model-written variant (the proposer names the problem in words and
 decides which entry a diagnosis matches, as in the paper) belongs to
 Saga 3's host harness.
 
+## Saga 6 -- recursa  [PROPOSED]
+
+Recursa (Zhu, Lin, Shi, Lin, Zhou, Alibaba, "Recursa: Toward
+Recursively Self-Improving Foundation Model Systems",
+[arXiv 2611.04035](https://arxiv.org/abs/2611.04035)): a knowledge
+repository (instructions, skills, memory) bootstrapped from a domain's
+materials and refined by recursive learners that split, merge and
+reflect; held-out all-pass 30% to 55% (DeepSeek-V4.1-Flash) and 35% to
+46% (Qwen3.8-Flash) on Harvey LAB, a single learner well below split
+learners. `docs/papers/recursa.md` has the summary and the mapping.
+Deterministic first, as data (A1); no existing path moves:
+
+1. corpus: a Corpus library: a fictional firm as columns (matters,
+   practice groups, documents with type, date, version and the
+   version each supersedes, concepts under several terms) and tasks
+   with exact answer sets computed from it, split into training,
+   validation and held-out tasks.
+2. solver: a Knowledge library (entries as columns with source,
+   version and status) and a scripted solver whose search and
+   inclusion depend on it, its turns and the tokens entering its
+   context counted; experiment 20, one call per operation against a
+   composed program.
+3. bootstrap: a navigation index and practice tasks from the corpus;
+   experiment 21 (the paper: search cost falls, accuracy barely
+   moves).
+4. learner: a Learners library: the leaf loop (solve, diagnose from
+   the trace, edit, validate on the failed tasks and a sample of the
+   passed, keep only edits without regressions), a diagnosis budget a
+   round; experiment 22, training against held-out.
+5. multi: split (topic, failure, random), merge with conflicts
+   detected, reflection into memory; experiment 23, single against
+   split learners; stalls and rework counted.
+6. page and report: a live page and the results in `docs/report.md`.
+
+Experiment 40 (four-way, with Exo) and a model-backed Recursa (Saga
+3's recorded harness) follow as their own saga.
+
 ## Open questions
 
 - Q1 The cost units: model calls and a token proxy per call; whether
   to weigh oracle calls by context size (experiment 02 needs it).
 - Q2 Whether the Workshop should be shared with X_eTaL-games (a game
   world the user may already have) or stay a minimal world here.
-- Q3 Saga 3's model host: which local models, and where the harness
-  lives (here, or X_eTaL-extensions).
+- Q3 Saga 3's model host: decided 2026-12-02: llama.cpp with Ouro
+  (patched) and a stock Qwen3-1.7B control on the M1 Max; the recording
+  harness lives here, a live one's native parts in X_eTaL-extensions.
+- Q4 Saga 6's domain: a generated fictional firm first (exact answers,
+  no knowledge the model already has); COR24 or X_eTaL's own
+  documentation later.

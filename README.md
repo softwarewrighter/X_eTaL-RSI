@@ -14,9 +14,25 @@ Extensible Typed Array Language: small, deterministic experiments in
 which a system improves the harness it runs in, and then the procedure
 by which it improves that harness, without changing a model's weights.
 
+## The papers
+
+This is a laboratory for papers on RSI: each gets its own page, its
+own experiments and its own part of the live site, on shared libraries,
+so that papers can be compared on the same workloads and combined.
+
+| Paper | What improves | Experiments |
+| ----- | ------------- | ----------- |
+| [Exo](docs/papers/exo.md) (arXiv 2611.00463) | the harness: tools, policies, and the optimizer that revises them | 01 to 07, 10 |
+| [SIM](docs/papers/sim.md) (arXiv 2611.18856) | the optimizer's record of what it tried, carried to new work | 11 |
+| [Recursa](docs/papers/recursa.md) (arXiv 2611.04035) | the knowledge repository: instructions, skills, memory, learned by recursive learners | 20 to 29, planned |
+
+Comparisons and hybrids are experiments 40 to 49.
+[docs/papers](docs/papers/README.md) says what belongs here and how a
+paper is added.
+
 ## The idea
 
-The first architecture studied is Exo ("Exo: An Architecture for
+The first architecture studied was Exo ("Exo: An Architecture for
 Self-Improving Systems at Runtime", arXiv 2611.00463). A frozen model
 drives an agent harness whose code, memory, tools and prompts are data
 the agent may rewrite, and so is the policy that decides what to
@@ -44,6 +60,9 @@ recursive), on deterministic simulated workloads. Simulations show
 the mechanics of RSI; they are not evidence that a model learns, and
 each one says so.
 
+**Exo and SIM:** a harness that improves itself, and an optimizer that
+remembers what it tried.
+
 | # | Experiment | Status |
 | - | ---------- | ------ |
 | 01 | [tool synthesis](experiments/01-tool-synthesis/README.md): repeated action sequences become tools; tools beat hints, short tools transfer | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/01-tool-synthesis/) |
@@ -54,6 +73,19 @@ each one says so.
 | 06 | [transfer](experiments/06-transfer/README.md): general tools transfer to near work, specific ones nowhere, nothing to a far family | done |
 | 07 | [guardian](experiments/07-guardian/README.md): defective revisions rejected or rolled back; what verifying costs | done |
 | 11 | [self-improving memory](experiments/11-self-improving-memory/README.md): an optimizer's record of its attempts, carried to new work and a new world; it pays on recurring work, mostly in reviews, and an entry's context cuts both ways | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/11-self-improving-memory/) |
+| 10 | small models: local models (Ouro, looped; a Qwen3 control) propose the tools, recorded and replayed | in progress |
+
+**Recursa:** a system that learns what it knows, bootstrapped from a
+domain's documents and refined by learners that split, merge and
+reflect (planned: a fictional firm's documents, with exact answers).
+
+| # | Experiment | Status |
+| - | ---------- | ------ |
+| 20 | harness: composed programs against one call per operation | planned |
+| 21 | bootstrap: a navigation index learned from the corpus | planned |
+| 22 | single learner: solve, diagnose, edit, validate | planned |
+| 23 | multi-learner: split learners, merging, learning waste | planned |
+| 40 | four-way: fixed, Exo, Recursa and both on one workload | planned |
 
 What the experiments show, hypothesis by hypothesis and with their
 negative results, is in [docs/report.md](docs/report.md). The full
