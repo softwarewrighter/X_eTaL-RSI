@@ -439,8 +439,11 @@ Read before working:
 10. American spellings, ASCII-only markdown (`sw-markdown-checker`).
     User-facing docs say what and how; saga/step talk lives only in
     `docs/plan.md`.
-11. `CHANGES.md` gets a line for every commit (newest first, grouped by
-    day, Pacific time, a category), as in `../X_eTaL`.
+11. `CHANGES.md` gets a line for every commit, newest first, grouped
+    by day (Pacific), each line beginning with its time and a category
+    (`- 14:05 \`feat\` ...`), the categories those its `Categories:`
+    paragraph lists; the gate checks the form (`scripts/check-changes.py`,
+    the same file in every X_eTaL repository; `just check-changes`).
 12. `just` is the entry point (recipes call `scripts/*.sh`). New tasks
     get a recipe. NEVER run `sw-install` unless the user explicitly
     asks.

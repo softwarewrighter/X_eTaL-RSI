@@ -16,6 +16,11 @@ check-spelling:
     scripts/py scripts/check-spelling.py --self-test
     scripts/py scripts/check-spelling.py
 
+# CHANGES.md in the common form (the checker checks itself first)
+check-changes:
+    scripts/py scripts/check-changes.py --self-test
+    scripts/py scripts/check-changes.py
+
 # Get and build xetal at the known-good commit in XETAL_COMMIT (clone in work/xetal, binary bin/xetal), and the libraries used from X_eTaL-libraries
 xetal:
     @scripts/xetal.sh

@@ -1,7 +1,9 @@
 # Changes
 
-Every commit, newest first, grouped by day. Times are Pacific
-(UTC-08:00), as committed.
+Every commit, newest first, grouped by day in Pacific time, as
+committed. Each line begins with the commit's time and a category
+(`14:05` then `feat`, as below); `scripts/check-changes.py`, in the
+gate, checks the form.
 
 Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `refactor` structure without behavior change, `test` tests only,
@@ -11,6 +13,7 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 
 ## 2026-12-02
 
+- 13:01 `build` CHANGES.md in the common form (the user: every repository keeps it the same way): untimed entries given their commit's Pacific time (from git blame) and moved to its day, each day's entries newest first, the header's wording shared; scripts/check-changes.py, the same file in every X_eTaL repository, in the gate and `just check-changes`; CLAUDE.md's rule says so
 - 12:54 `docs` README: a link to the Deep Learning blog series (https://blog.softwarewrighter.com/series/#deep-learning), research papers reproduced and analyzed in X_eTaL (the user).
 - 12:40 `plan` The repository as a laboratory for RSI papers: docs/papers/ (an index with what belongs here, how a paper is added and experiments numbered by paper: 01 to 19 the harness papers, 20 to 29 Recursa, 40 to 49 comparisons; a page each for Exo, SIM and Recursa, arXiv 2611.04035); README leads with the papers and groups the experiments by paper (no path moves, live links unchanged); plan: Saga 3 decided (llama.cpp, Ouro 1.4B and 2.6B Thinking from the unmerged Ouro support with a stock Qwen3-1.7B control, recorded and replayed, the harness here), Saga 4's landing page by paper, Saga 6 (recursa: corpus, solver, bootstrap, learner, multi-learner, page and report; experiments 20 to 23, then 40 four-way), libraries Corpus, Knowledge, Learners planned, Q3 answered, Q4 added; related.md gains Recursa; CLAUDE.md (and AGENTS.md) point to docs/papers; the gate checks docs/papers markdown.
 
@@ -20,9 +23,9 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 - 17:44 `feat` Page 11 (step 3), the fourth live page: experiment 11 in the browser (Yew/WASM via shared/microscope): sliders for the window, the price of reading an attempt and the source's and target's worlds; cumulative tokens of fixed, cold, transfer, full and blind arms over 16 target batches; totals; the full arm's record with inherited attempts lit where they decided a recall; the batch timeline; native tests pin the command-line numbers (447400, 534360; the 200 and 2000 worlds); browser-checked.
 - 17:19 `exp` Experiment 11, self-improving memory (step 2): SIM's arms on the Workshop, a source stream (1-1, 2-1, 1-2) evolved with full memory, a target (2-1, 1-1, 2-2 new, 1-2) continued by fixed, cold, transfer, problems-only, full, blind and capped arms. Same world: the full record 447400 tokens against 534360 cold and 536280 harness transfer (-16%; reviews -27%); only the record's arms beat never revising (468000). World change 20 to 200: full (entries kept to their context) uses nothing and loses to cold, blind saves 14%; 2000 to 20: blind keeps price-dependent rejections and spends 6% more than full (retained harm). Capped record +10%; reading at 3000 tokens an attempt costs more than it saves. 11 claims checked.
 - 17:19 `fix` Memory: predicted and observed savings per 100 devices made (d_evices), so batches of different sizes compare; recall takes the latest attempt on a tie. Reblessed after review (Memory basics, demo and types; Evolve basics: only the record's two columns changed scale, no token total changed).
+- 12:20 `chore` Merged the X_eTaL pin move (bcdd3530) pushed meanwhile; its step record (007-xetal-bump-bcdd353, made in the recursion saga) moved unchanged into that saga's archive; the gate rerun at the new pin.
 - 12:13 `feat` Memory library (`mm:`, step 1 of Saga 5): self-improving memory (SIM, arXiv 2611.18856) as data: the optimizer's record of its attempts, seven Int columns (problem, round, tool key, context, predicted calls saved, observed, verdict), append-only; p_roblem (the route of the journal's last task), p_redict, o_bserved, r_ecall and r_ejected by mode (none, problems only, full, full blind to context). Evolve: r_emember, e_volve with a record read and written by a seventh optimizer number (recall a tool that saved at least the fresh one's prediction, skip a candidate rejected for the same problem and context, the record read at a price an attempt). Demo recall.xtl (a 6-task window on recurring recipes: 382300 tokens without memory, 335850 full, 282300 problems only); tests and types blessed after review (Evolve's baselines only gained lines).
 - 12:13 `chore` Saga 2 archived; Saga 5 (memory) started.
-- 12:20 `chore` Merged the X_eTaL pin move (bcdd3530) pushed meanwhile; its step record (007-xetal-bump-bcdd353, made in the recursion saga) moved unchanged into that saga's archive; the gate rerun at the new pin.
 
 ## 2026-11-29
 
@@ -58,34 +61,34 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 
 ## 2026-11-24
 
+- 23:50 `chore` Step 11 (guardian) closed.
+- 23:20 `chore` Step 10 (tool-synthesis) closed.
+- 22:15 `chore` Step 9 (explain-05) closed.
 - 22:11 `docs` The second page is live (check-live: the catalog at f2f6061, both pages run X_eTaL there); the plan's step list matches the saga's numbering; Saga 1 done.
 - 22:02 `feat` The second live page (step 12, the user): experiment 01 in the browser, the longest tool, tools learned, a hint's cost and how often hints are ignored on sliders, the tools learned by name, groups A, B, C on both held-out sets with token bars, the background (Exo, XSkill, agentrail-rs, docs/related.md) and the program; four page tests against the command-line experiment; the browser check waits up to 20 s of virtual time.
-- 23:50 `chore` Step 11 (guardian) closed.
+- 21:30 `chore` Step 8 (workshop) closed.
+- 21:05 `chore` Step 7 (journal) closed.
 - 20:36 `exp` Experiment 07, the guardian (step 11): eight candidates, each with one defect, under Exo's default (it builds), the same with a circuit breaker, the layered guardian and the layered one judging regressions on recent work; the layers stop each defect at its own layer, the default lets through 3 unsupervised deliveries and a failed task, the breaker rolls back only after it, a fixed held-out set rejects the adaptation to drifted work while a recent one accepts it; reviews cost 35k to 40k tokens a candidate; 7 claims checked.
 - 20:36 `feat` The Guardian library (step 11): r_eview (formed, capable, context, correct, regression, shadow; stops at the first failure, reports its tokens; upto 1 is Exo's default), f_ormed, c_apable, the append-only history (b_egin, p_ropose, a_ctive, r_ollback); 25 doc examples, basics, the review demo.
-- 23:20 `chore` Step 10 (tool-synthesis) closed.
 - 20:19 `exp` Experiment 01, tool synthesis (step 10): groups A, B (hints in the prompt), C (tools) and C-short on the Workshop, tools learned from the fixed harness's journal; on held-out tasks of the training recipe tools cut calls 98 to 44 with the same ops, hints match the calls at 21% more tokens; on shifted recipes the long route never fits and its schema costs 12% (hints 36%), while tools of at most 3 ops still cut calls 24%; 8 claim checks.
 - 20:19 `feat` Policy gains e_pisodeWith and w_orkloadWith (a per-call context cost, a table ignored every k-th call) and s_ynthesize (the k sequences worth most calls saved, from a journal, as a tool table); 30 doc examples; the existing baselines unchanged, types reblessed after review (three new exports).
-- 22:15 `chore` Step 9 (explain-05) closed.
 - 20:07 `docs` Experiment 05 explains where its rules come from (step 9, the user asked): a page panel and a README Background section on the Exo paper (arXiv 2611.00463), the ablation groups, D-ski as group D with the ski-rental rent-or-buy rule and its 2x bound (Karlin, Manasse, Rudolph and Sleator 1988), and the hindsight yardstick; republished.
-- 21:30 `chore` Step 8 (workshop) closed.
 - 20:06 `feat` The Workshop world and the Policy interpreter (step 8): nine op codes over four places, pure s_tep with preconditions, d_one, the e_xpert that stands in for a model's choice, n_ame; tool tables as data (plan A1) run by po:e_pisode and po:w_orkload, one charged and journaled call per primitive op or per fitting tool (longest by lookahead), a step budget; 32 doc examples, basics, 14 checks (the expert's op counts, tools change calls but never outcomes or ops, 5 calls saved per device, a never-fitting tool is inert, the budget stops an episode); the fixed harness on six tasks: 120 calls, 55 with the route as a tool.
-- 21:05 `chore` Step 7 (journal) closed.
-- 19:57 `feat` The Journal library (step 7): an agent's history as five columns (task, version, op, cost, ok), append-only (e_mpty, r_ecord, l_ength, t_otal, v_ersion); n-grams of ops within a task as base-100 keys (k_eys, d_ecode) and each one's count, cost and failures ordered by calls a tool would save (s_equences); 21 doc examples, basics, seven checks against brute force, the repeats demo.
 - 20:00 `chore` Step 6 (pages) closed.
+- 19:57 `feat` The Journal library (step 7): an agent's history as five columns (task, version, op, cost, ok), append-only (e_mpty, r_ecord, l_ength, t_otal, v_ersion); n-grams of ops within a task as base-100 keys (k_eys, d_ecode) and each one's count, cost and failures ordered by calls a tool would save (s_equences); 21 doc examples, basics, seven checks against brute force, the repeats demo.
 - 19:53 `docs` The site is live (GitHub Pages from gh-pages, enabled by the user): just check-live finds the catalog at 761b797 and experiment 05's page running X_eTaL in headless Chrome (4 checks).
 - 19:43 `feat` The first live page (step 6, the user): experiment 05 in the browser, the investment, baseline, saving and tasks on sliders, the three harnesses' cumulative curves with the break-even, the repetition table and the X_eTaL program that computed them (Econ, the pinned X_eTaL in WebAssembly); shared/microscope (the core of X_eTaL-ML's page shell on this repo's pin); build-pages, catalog, serve, browser-check (headless Chrome), publish to gh-pages (browser-checked first), check-live; the gate runs the pages' native tests and wasm32 check; four page tests against the command-line experiment and the formulas.
-- 18:35 `chore` Step 5 (related) closed.
 - 19:21 `docs` docs/related.md (step 5, the user): this repository and Exo beside ICL, ICRL, XSkill, RLM, the Ralph loop, agentrail-rs, all-together-now, the continuous-learning agent and the local-model plan-execute-review loop, by six questions (what changes, where kept, persists, checked by, does the improver improve, what is taken here), with links to the author's blog posts; linked from the README, the plan and CLAUDE.md; in the gate's markdown check.
-- 17:45 `chore` Step 4 (econ) closed.
 - 18:57 `exp` Experiment 05, specialization cost (step 4): repetition swept over 40 tasks and four workload shapes for the fixed harness, always improving, the cost-aware ski-rental rule, hindsight and a budget; always improving costs 3.45 times the fixed harness on one-off work, ski rental stays within 1.5 times hindsight, a budget with known reuse reaches it.
 - 18:57 `feat` The Econ library (step 4): a_fter, f_ixed, e_ager, h_indsight, b_reakEven, s_kiRental, r_atio, a_llocate, n_et; 18 doc examples, basics, eight property checks, the break-even demo.
 - 18:57 `plan` A pages step (5) inserted after econ: the first live page on GitHub Pages, pulled forward at the user's request.
-- 17:20 `chore` Step 3 (layout) closed.
+- 18:35 `chore` Step 5 (related) closed.
 - 18:06 `build` Layout (step 3): libs/<Name>/ as in X_eTaL-libraries (templates/Library, libs.py, test-libs.sh, new-lib.sh, run-lib.sh, doc-test.sh) and experiments/NN-slug/ (templates/Experiment, experiments.sh, test-experiments.sh, run-experiment.sh, new-experiment.sh), reg-rs baselines, FAIL lines fail; just test, new-lib, new-exp, run-exp, show-exp, test-lib, test-exp, bless-lib, bless-exp, doc-test; the gate runs them all; xetal.sh keeps cargo's warnings for a failed build.
+- 17:45 `chore` Step 4 (econ) closed.
+- 17:20 `chore` Step 3 (layout) closed.
 - 17:00 `chore` Step 2 (xetal-pin) closed.
 - 16:54 `build` The pinned X_eTaL (step 2): XETAL_COMMIT c925f58 and XETAL_LIBRARIES_COMMIT c7e812e, cloned into work/ and built by scripts/xetal.sh (just xetal, xetal-pin, libs-pin, xetal-version); Check, Parsing, Lists, Strings, Format and Statistics from X_eTaL-libraries; scripts/xt (just eval) with every library on XETAL_PATH; check-xetal and check-asks (asks R1.. against X_eTaL's ledger) in the gate.
 - 16:49 `plan` The manipulator arms dropped from the Workshop (the user: a request meant for another project); the Workshop is again the research's resource and manufacturing world.
-- 16:22 `chore` Step 1 (scaffold) closed.
 - 16:47 `build` Scaffold (step 1): the agentrail saga foundation (8 steps), CLAUDE.md with the repo rules and AGENTS.md a symlink to it, the README (the idea, experiments, libraries, copyright, license), docs/plan.md (the Exo paper, decisions A1-A8, the Workshop's manipulator arms, libraries, experiments, sagas), docs/xetal-asks.md, .gitignore, justfile and the gate (spelling, markdown).
+- 16:22 `chore` Step 1 (scaffold) closed.
 - 15:27 `chore` The first commit: an empty README.

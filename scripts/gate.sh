@@ -29,6 +29,8 @@ done
 step "spelling"
 scripts/py scripts/check-spelling.py --self-test
 scripts/py scripts/check-spelling.py
+scripts/py scripts/check-changes.py --self-test
+scripts/py scripts/check-changes.py
 step "markdown"
 md=(README.md CHANGES.md docs/plan.md docs/xetal-asks.md docs/related.md docs/report.md shared/microscope/README.md)
 for f in docs/papers/*.md libs/*/README.md libs/*/docs/README.md experiments/*/README.md; do [ -e "$f" ] && md+=("$f"); done
