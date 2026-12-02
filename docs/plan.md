@@ -248,7 +248,7 @@ in the browser (WASM, the deterministic mode, clearly labeled a
 simulation), the policy timeline, each version's code, pause and
 replay; published as X_eTaL-ML's pages are.
 
-## Saga 5 -- memory  [IN PROGRESS]
+## Saga 5 -- memory  [DONE 2026-12-01]
 
 Self-improving memory (SIM; Yu, Xia, Pan et al., Google, "Self-Improvement
 Memory Enables Continual Recursive Self-Improvement",
@@ -286,7 +286,7 @@ optimizer's own search fixed. Deterministic here, as data (A1):
    ignores the context column.
 3. page-11 [DONE]: the fourth live page: the record growing batch by batch,
    each entry lit when it decides a proposal, the arms' totals.
-4. report: the results added to `docs/report.md`.
+4. report [DONE]: the results added to `docs/report.md`.
 
 A model-written variant (the proposer names the problem in words and
 decides which entry a diagnosis matches, as in the paper) belongs to
