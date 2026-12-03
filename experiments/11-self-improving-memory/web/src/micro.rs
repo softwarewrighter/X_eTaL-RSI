@@ -181,7 +181,7 @@ pub fn recalled(r: &Results) -> Vec<usize> {
     let mut lit = Vec::new();
     for a in &r.record[r.inherited..] {
         let b = a[1] as usize;
-        if b >= 1 && b <= N && r.from[b - 1] == 1 {
+        if (1..=N).contains(&b) && r.from[b - 1] == 1 {
             if let Some(i) = r.record.iter().position(|e| e[0] == a[0] && e[2] == a[2] && e[6] == 0) {
                 lit.push(i);
             }
