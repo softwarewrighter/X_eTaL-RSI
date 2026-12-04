@@ -1,9 +1,8 @@
 number = 4
 slug = "report"
-status = "completed"
-description = "Add experiment 11's results to docs/report.md (and the hypotheses it bears on..."
+status = "pending"
+description = "Saga 3 step 4: docs/report.md, the papers pages and README updated with exper..."
 role = "production"
 context_files = []
-created_at = "2026-12-01T08:49:27"
-completed_at = "2026-12-01T18:58:48"
-commits = ["f0461adab2b9d2ce879bfc6a38fe89a1d52e5d1b"]
+created_at = "2026-12-04T12:23:15"
+commits = []

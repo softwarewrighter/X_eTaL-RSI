@@ -1,0 +1,1 @@
+Saga 3 step 2: experiment 10, small models: the recorded proposals replayed through Evolve and the Guardian beside the fixed harness and the scripted synthesizer; well-formed and accepted proposals, tokens all told, the model's own tokens and time, loop count as a compute dial; checked claims, baselines, README, docs/report.md (H7, H8).

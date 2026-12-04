@@ -1,1 +1,1 @@
-Add experiment 11's results to docs/report.md (and the hypotheses it bears on), README rows, plan marked done; Saga 5 complete.
+Saga 3 step 4: docs/report.md, the papers pages and README updated with experiment 10; Saga 3 done.
