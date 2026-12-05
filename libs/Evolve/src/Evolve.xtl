@@ -95,13 +95,23 @@ l:l_ibrary := { (idle, most, j) (new, Ta) ->
   ((most m_in t_ally firsts) t_ake firsts) s_elect all
 }
 
+## The candidate before batch i: the synthesizer's, or row i of the
+## proposals P (a tool of up to L ops, zeros after it; a row of zeros
+## proposes nothing) when P has rows.
+h:p_roposal := { (o, j0, L, P, i) ->
+  0 = t_ally P ? o l:c_andidate (j0, L)
+  row := L t_ake i s_elect P
+  0 = '+ r_/ row ? (0 c_at L) r_eshape 0
+  (1 c_at L) r_eshape row
+}
+
 ## One revision: (history, verdict, write tokens, review tokens), the
 ## verdict -1 when nothing was proposed. Only tools not already running
 ## are written (and charged).
-h:r_evise := { ((suite, allowed, most, call, per, write, upto), o, h0, j0, last, due) ->
+h:r_evise := { ((suite, allowed, most, call, per, write, upto), o, h0, j0, last, due, P, i) ->
   due = 0 ? (h0, -1, 0, 0)
   (Ta, ba) := gd:a_ctive h0
-  new := o l:c_andidate (j0, 2 s_elect s_hape Ta)
+  new := h:p_roposal (o, j0, 2 s_elect s_hape Ta, P, i)
   T := (f_irst (5 d_rop o) c_at 0, most, j0) l:l_ibrary (new, Ta)
   (0 = t_ally T) | T m_atch Ta ? (h0, -1, 0, 0)
   (verdict, cost) := (suite, last, last, allowed, most, call, per, upto) gd:r_eview ((T, ba), (Ta, ba))
@@ -113,10 +123,10 @@ h:r_evise := { ((suite, allowed, most, call, per, write, upto), o, h0, j0, last,
 
 ## One batch, i: the revision due before it, then the batch run by the
 ## policy then running: (history, journal, report row).
-h:b_atch := { (g, o, batches) (h0, j0, i) ->
+h:b_atch := { (g, o, batches, P) (h0, j0, i) ->
   (suite, allowed, most, call, per, write, upto) := g
   last := ((i - 1) m_ax 1) s_elect batches
-  (h1, verdict, wrote, cost) := h:r_evise (g, o, h0, j0, last, i l:d_ue 5 s_elect o)
+  (h1, verdict, wrote, cost) := h:r_evise (g, o, h0, j0, last, i l:d_ue 5 s_elect o, P, i)
   work := i s_elect batches
   (T, bb) := gd:a_ctive h1
   (_, _, _, on) := h1
@@ -147,10 +157,31 @@ h:b_atch := { (g, o, batches) (h0, j0, i) ->
 ## -1 1 2 17000    0     0
 ##  0 2 2  8400 4500 31000
 ## -1 2 2  8400    0     0
-l:e_volve := { g (o, (T0, b), batches) ->
+l:e_volve := { g (o, P0, batches) -> g l:r_eplay (o, P0, batches, 0 8 r_eshape 0) }
+
+## `g r_eplay (o, (T0, b), batches, P)`: as e_volve, with the tools
+## proposed by someone else, recorded: row i of P (a tool's ops, zeros
+## after them; all zeros for none) is the candidate before batch i in
+## place of the synthesizer's (o's lo, hi, k and window then unused;
+## its period still says when a revision is due). Each proposal is
+## reviewed by the Guardian like any other; P with no rows is e_volve.
+## Below, a model proposes a good route before batch 2 and one that
+## delivers before batch 3: the Guardian rejects it at layer 2 (an op
+## not allowed).
+## >> "ev:" u_se< "Evolve"
+## >> "po:" u_se< "Policy"
+## >> work := 3 2 3 r_eshape 2 1 1 3 1 1 2 1 1 3 1 1 2 1 1 3 1 1
+## >> g := (2 3 r_eshape 2 1 1 1 1 1, 1 2 3 4 5 6 7, 3, 500, 20, 1500, 6)
+## >> P := 3 8 r_eshape 0 0 0 0 0 0 0 0 1 2 3 4 5 6 0 0 7 8 0 0 0 0 0 0
+## >> (h, j, rep) := g ev:r_eplay (2 8 1 6 1, (po:n_one 8, 60), work, P)
+## >> rep
+## -1 1 2 17000    0     0
+##  0 2 2  4680 1500 25320
+##  2 2 2  4680 1500     0
+l:r_eplay := { g (o, (T0, b), batches, P) ->
   n := t_ally batches
   (h, j, _, rows) := n '{ (h0, j0, i, acc) ->
-    (h1, j1, row) := (g, o, batches) h:b_atch (h0, j0, i)
+    (h1, j1, row) := (g, o, batches, P) h:b_atch (h0, j0, i)
     (h1, j1, i + 1, acc c_at row)
   } p_ower (gd:b_egin (T0, b), jr:e_mpty @, 1, 0 r_eshape 0)
   (h, j, (n c_at 6) r_eshape rows)
@@ -237,7 +268,7 @@ l:r_ecursive := { (g, R, M, read) (o0, (T0, b), batches) ->
     recent := (1 m_ax (r_ange R) + (i - R) - 1) s_elect batches
     due := (i > R) & i l:d_ue M
     (o1, meta) := (g, read, due, R * m) h:r_etune (o, h0, j0, recent)
-    (h1, j1, row) := (g, o1, batches) h:b_atch (h0, j0, i)
+    (h1, j1, row) := (g, o1, batches, 0 8 r_eshape 0) h:b_atch (h0, j0, i)
     (h1, j1, o1, i + 1, acc c_at row c_at meta c_at o1)
   } p_ower (gd:b_egin (T0, b), jr:e_mpty @, o0, 1, 0 r_eshape 0)
   (h, j, (n c_at 12) r_eshape rows)

@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../traces.xtl"
+exit_code = 0

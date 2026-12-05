@@ -34,3 +34,6 @@ __pycache__/
 
 # the built site: published as the gh-pages branch (just publish), never tracked on main
 /pages/
+
+# a model server's log while scripts/record-models.sh records (removed after)
+experiments/*/rec/*.server.log

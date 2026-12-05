@@ -1,0 +1,116 @@
+#!/usr/bin/env xetal
+## 10 Small models: real local models propose the tools, recorded once
+## and replayed.
+##
+## Run with "just run-exp 10". The work is experiment 03's (twelve
+## batches of three tasks; the recipe shifts at batches 5 and 9), with
+## one tool at a time (k 1) revised before every batch from the last 6
+## tasks. The proposals come from rec/: small models asked through
+## tools/propose (scripts/record-models.sh), the prompt being
+## traces.xtl's window, the answer parsed into op codes. Replayed here
+## through Evolve's r_eplay, they are reviewed by the Guardian like the
+## synthesizer's. Costs (tokens), as in experiment 03: a call 500, a
+## tool's schema 20 in every prompt, writing a tool 1500.
+## Arms:
+##   fixed      no tools
+##   synth      the scripted synthesizer (the journal's best n-gram)
+##   a model    its recorded proposals, all six Guardian layers
+##   ...-builds synth and each model, accepted if they build (Exo's default)
+
+"po:" u_se< "Policy"
+"ev:" u_se< "Evolve"
+"k:" u_se< "Check"
+
+### The work
+
+batches := 12 3 3 r_eshape 2 1 1 3 1 1 1 1 1 4 1 1 2 1 1 3 1 1 3 1 1 1 1 1 2 1 1 2 1 1 4 1 1 3 1 1 2 2 1 3 2 1 1 2 1 4 2 1 2 2 1 3 2 1 2 2 1 1 2 1 3 2 1 3 2 1 2 2 1 4 2 1 3 1 2 2 1 2 1 1 2 4 1 2 2 1 2 3 1 2 2 1 2 1 1 2 3 1 2 2 1 2 3 1 2 4 1 2
+suite := 3 3 r_eshape 2 1 1 2 2 1 2 1 2
+## (suite, allowed ops, most tools, call, per tool, write a tool, layers)
+guarded := (suite, 1 2 3 4 5 6 7, 6, 500, 20, 1500, 6)
+builds := (suite, 1 2 3 4 5 6 7, 6, 500, 20, 1500, 1)
+start := (po:n_one 8, 60)
+
+### The recordings
+
+## A recording: 12 rows of 8 ops (the tool proposed before each batch,
+## zeros for none), then 12 rows of status (0 usable, 1 no tool, 2 an
+## unknown action, 3 too long), completion tokens, tenths of a second.
+u:p_roposals := { x -> 12 8 r_eshape 96 t_ake x }
+u:m_eta := { x -> 12 3 r_eshape 96 d_rop x }
+o14l1 := f_loor n_umbers @ i_nclude< "rec/ouro14-l1.txt"
+o14l2 := f_loor n_umbers @ i_nclude< "rec/ouro14-l2.txt"
+o14l4 := f_loor n_umbers @ i_nclude< "rec/ouro14-l4.txt"
+o26l2 := f_loor n_umbers @ i_nclude< "rec/ouro26-l2.txt"
+o26l4 := f_loor n_umbers @ i_nclude< "rec/ouro26-l4.txt"
+q17 := f_loor n_umbers @ i_nclude< "rec/qwen3-17.txt"
+recs := 6 132 r_eshape o14l1 c_at o14l2 c_at o14l4 c_at o26l2 c_at o26l4 c_at q17
+"models, a row each: Ouro-1.4B at 1, 2 and 4 loops, Ouro-2.6B at 2 and 4, Qwen3-1.7B"
+"the tools proposed before batches 2 to 12 (op codes; 0 none):"
+u:s_hown := { x -> 1 d_rop u:p_roposals x }
+u:s_hown o14l1
+u:s_hown o14l2
+u:s_hown o14l4
+u:s_hown o26l2
+u:s_hown o26l4
+u:s_hown q17
+
+### The arms
+
+(hf, jf, rf) := guarded ev:e_volve (2 8 1 6 0, start, batches)
+(hs, js, rs) := guarded ev:e_volve (2 8 1 6 1, start, batches)
+(hz, jz, rz) := builds ev:e_volve (2 8 1 6 1, start, batches)
+u:r_eplay := { (g, x) ->
+  (h, j, r) := g ev:r_eplay (2 8 1 6 1, start, batches, u:p_roposals x)
+  r
+}
+## A report's line: production, writing, review tokens, all, tasks
+## done, revisions accepted.
+u:l_ine := { r ->
+  t := ev:t_okens r
+  t c_at ('+ r_/ t) c_at ('+ r_/ 3 s_elect_2 r) c_at '+ r_/ 0 = 1 s_elect_2 r
+}
+## A model's line: usable answers of 11, its completion tokens and
+## seconds in all.
+u:a_sked := { x ->
+  m := 1 d_rop u:m_eta x
+  ('+ r_/ 0 = 1 s_elect_2 m) c_at ('+ r_/ 2 s_elect_2 m) c_at ('+ r_/ 3 s_elect_2 m) d_iv 10
+}
+rg := m_ix '{ i -> u:r_eplay (guarded, i s_elect recs) } m_ap r_ange 6
+rb := m_ix '{ i -> u:r_eplay (builds, i s_elect recs) } m_ap r_ange 6
+
+"the verdicts before each batch (-1 none, 0 accepted, else the Guardian layer that failed); synth, then each model guarded:"
+1 s_elect_2 rs
+m_ix '{ i -> 1 s_elect_2 i s_elect rg } m_ap r_ange 6
+"each model accepted if it builds:"
+m_ix '{ i -> 1 s_elect_2 i s_elect rb } m_ap r_ange 6
+
+### Totals
+
+"rows fixed, synth, the six models guarded, then synth and the six accepted if they build; columns production, writing, review, all tokens, tasks done, accepted:"
+tot := 15 6 r_eshape (u:l_ine rf) c_at (u:l_ine rs) c_at (r_avel m_ix '{ i -> u:l_ine i s_elect rg } m_ap r_ange 6) c_at (u:l_ine rz) c_at r_avel m_ix '{ i -> u:l_ine i s_elect rb } m_ap r_ange 6
+tot
+"the models: usable answers of 11, completion tokens, seconds:"
+asked := m_ix '{ i -> u:a_sked i s_elect recs } m_ap r_ange 6
+asked
+
+### The claims, checked
+
+all := 4 s_elect_2 tot
+prod := 1 s_elect_2 tot
+review := 3 s_elect_2 tot
+usable := 1 s_elect_2 asked
+secs := 3 s_elect_2 asked
+## Rows: 1 fixed, 2 synth, 3 to 8 the models guarded (o14l1, o14l2,
+## o14l4, o26l2, o26l4, q17), 9 synth builds, 10 to 15 the models
+## accepted if they build.
+x1 := "every arm does every task" k:t_est (5 s_elect_2 tot) k:i_s 15 r_eshape 36
+x2 := "Ouro-1.4B answers nothing usable below 4 loops, its trained depth" k:t_est (3 t_ake usable) k:i_s 0 0 7
+x3 := "Ouro-2.6B: 4 loops take more than twice the time of 2" k:t_est ((5 s_elect secs) > 2 * 4 s_elect secs) k:i_s 1
+x4 := "Ouro-2.6B at 4 loops proposes the tools that save the most of any model" k:t_est ((7 s_elect prod) = 'm_in r_/ 3 d_rop 8 t_ake prod) k:i_s 1
+x5 := "guarded, no arm spends less than the fixed harness: reviews cost more than tools save" k:t_est ((1 s_elect all) <= 'm_in r_/ 1 d_rop 8 t_ake all) k:i_s 1
+x6 := "accepted if they build, every usable model beats the fixed harness" k:t_est ((1 s_elect all) > 'm_ax r_/ 11 d_rop all) k:i_s 1
+x7 := "accepted if they build, the synthesizer (the journal's best sequence, counted) beats every model" k:t_est ((9 s_elect all) < 'm_in r_/ 9 d_rop all) k:i_s 1
+x8 := "Qwen3-1.7B answers every time, and most of its tools fail review" k:t_est ((6 s_elect usable) c_at (6 s_elect 8 s_elect tot) < 4) k:i_s 11 1
+x9 := "the Guardian keeps Qwen3's tools out of production" k:t_est ((8 s_elect prod) < 15 s_elect prod) k:i_s 1
+x10 := "reviewing Qwen3's proposals costs the most of any arm" k:t_est ((8 s_elect review) = 'm_ax r_/ review) k:i_s 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7 k:a_nd x8 k:a_nd x9 k:a_nd x10

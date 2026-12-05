@@ -11,6 +11,15 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-05
+
+- 11:55 `exp` Experiment 10, small models (Saga 3 steps 1 and 2): Ouro-1.4B-Thinking at 1, 2 and 4 loops, Ouro-2.6B-Thinking at 2 and 4 (llama.cpp from the unmerged Ouro support, PR 29823) and a stock Qwen3-1.7B, asked once each for a tool before every revision of experiment 03's work and replayed through Evolve and the Guardian with no model. Ouro-1.4B answers nothing usable below 4 loops (its trained depth); Ouro-2.6B at 4 loops proposes the best tools of any model (production 197280 against 336000 fixed) at 2.5 times the time of 2 loops; Qwen3 answers every time, but 8 of 11 tools fail review, so its guarded arm costs the most (945100) while the Guardian keeps them out of production; accepted if they build, every usable model beats the fixed harness, and the scripted synthesizer beats every model (179880). 10 claims checked. Evolve: r_eplay (recorded proposals, a row per batch, in place of the synthesizer; tests, type, docs; existing baselines unchanged, reblessed after review of added lines only). tools/propose, the recording harness (Rust: prompt from traces.xtl's windows, llama-server at temperature 0 and seed 1, the TOOL: line parsed, every exchange kept as JSON lines; 8 tests, in the gate), scripts/record-models.sh and `just record-models`. The gate also checks tools/*/README.md.
+- 11:55 `fix` scripts/check-warnings.sh: an empty skip list failed under bash 3.2's `set -u` (macOS); every workspace now checks clean.
+
+## 2026-12-04
+
+- 14:33 `chore` Saga 5 (memory) archived; Saga 3 (models) started: record, small-models, page-10, report.
+
 ## 2026-12-02
 
 - 20:23 `build` Rust pinned at 1.100.1 in rust-toolchain.toml (with rustfmt, clippy and the wasm32 target; the user, as in X_eTaL), so every machine and agent builds and lints with one version. `just warnings` (scripts/check-warnings.sh) runs the two never-deferred checks, a warning-free `cargo build --all-targets` and `cargo clippy --all-targets --all-features -- -D warnings`, in every Cargo workspace or those named; `just toolchain-bump [VERSION]` (scripts/toolchain-bump.sh) moves the pin after `rustup update` and runs the check. docs/toolchain.md says how; CLAUDE.md points to it. At 1.100.1 clippy found one manual range check in experiments/11-self-improving-memory/web, now `(1..=N).contains(&b)`; `just warnings` passes and the experiment's web tests pass.

@@ -1,0 +1,28 @@
+#!/usr/bin/env xetal
+## 10 Small models: the prompts. What a model is shown before each
+## revision: the ops of the tasks in the optimizer's window (the last 6
+## tasks), on experiment 03's work. Tools change how many calls a task
+## takes, never which ops it runs, so the ops are the same whatever
+## harness ran them, and these traces are the prompts of every arm.
+## tools/propose reads this output (a row per task: the batch the
+## revision comes before, the task, its ops, zeros after them) and asks
+## a model for a tool for each batch.
+
+"po:" u_se< "Policy"
+"ev:" u_se< "Evolve"
+
+batches := 12 3 3 r_eshape 2 1 1 3 1 1 1 1 1 4 1 1 2 1 1 3 1 1 3 1 1 1 1 1 2 1 1 2 1 1 4 1 1 3 1 1 2 2 1 3 2 1 1 2 1 4 2 1 2 2 1 3 2 1 2 2 1 1 2 1 3 2 1 3 2 1 2 2 1 4 2 1 3 1 2 2 1 2 1 1 2 4 1 2 2 1 2 3 1 2 2 1 2 1 1 2 3 1 2 2 1 2 3 1 2 4 1 2
+suite := 3 3 r_eshape 2 1 1 2 2 1 2 1 2
+g := (suite, 1 2 3 4 5 6 7, 6, 500, 20, 1500, 6)
+## The fixed harness: every op is its own event.
+(h, j, rep) := g ev:e_volve (2 8 1 6 0, (po:n_one 8, 60), batches)
+(t, v, o, c, k) := j
+width := 'm_ax r_/ m_ix '{ x -> t_ally w_here t = x } m_ap u_nique t
+"the longest task, in ops:"
+width
+## Before batch i: the last 6 tasks done.
+u:t_asks := { i -> (0 m_ax ((i - 1) * 3) - 6) + r_ange ((i - 1) * 3) m_in 6 }
+u:r_ow := { (i, x) -> i c_at x c_at width t_ake (w_here t = x) s_elect o }
+(_, flat) := 11 '{ (i, acc) -> (i + 1, acc c_at r_avel m_ix '{ x -> u:r_ow (i, x) } m_ap u:t_asks i) } p_ower (2, 0 r_eshape 0)
+"the traces: batch, task, ops:"
+(((t_ally flat) d_iv width + 2) c_at width + 2) r_eshape flat

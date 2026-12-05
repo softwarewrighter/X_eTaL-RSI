@@ -4,6 +4,7 @@ l:d_ue : Truthy a => Int -> Int -> a
 l:k_eys : Int -> Int
 l:l_ibrary : (Num a, Num c) => (a, Int, (a, b, Int, c, d)) -> (Int, Int) -> Int
 l:e_volve : (Num a, Num b, Num c) => (a, Int, Int, Int, Int, Int, b) -> (Int, (Int, Int), c) -> ((Box Int, Int, Int, Int), (Int, Int, Int, Int, Int), Int)
+l:r_eplay : (Num a, Num b, Num c) => (a, Int, Int, Int, Int, Int, b) -> (Int, (Int, Int), c, Int) -> ((Box Int, Int, Int, Int), (Int, Int, Int, Int, Int), Int)
 l:n_eighbors : Num a => a -> a
 l:p_redict : (Num a, Num b, Num c) => (a, Int, Int, Int, Int, Int, b) -> (Int, (Int, Int), c) -> Int
 l:r_ecursive : (Num a, Num b, Num c) => ((a, Int, Int, Int, Int, Int, b), Int, Int, Int) -> (Int, (Int, Int), c) -> ((Box Int, Int, Int, Int), (Int, Int, Int, Int, Int), Int)

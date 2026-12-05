@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../10-small-models.xtl"
+exit_code = 0

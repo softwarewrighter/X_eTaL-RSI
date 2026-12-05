@@ -1,0 +1,117 @@
+models, a row each: Ouro-1.4B at 1, 2 and 4 loops, Ouro-2.6B at 2 and 4, Qwen3-1.7B
+the tools proposed before batches 2 to 12 (op codes; 0 none):
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+1 2 3 4 5 6 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+1 2 2 3 4 5 6 0
+1 2 2 3 4 5 6 0
+1 2 3 4 4 5 6 0
+1 2 3 4 4 5 6 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+0 0 0 0 0 0 0 0
+1 2 2 3 4 5 6 0
+1 2 2 3 4 5 6 0
+1 2 2 3 4 5 6 0
+1 2 3 4 5 6 0 0
+1 2 3 4 4 5 6 0
+2 3 4 5 6 0 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 2 3 4 5 6 0
+1 2 2 3 4 5 6 0
+1 2 2 3 4 5 6 0
+0 0 0 0 0 0 0 0
+1 2 3 4 4 5 6 0
+1 2 3 4 4 5 6 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 1 0
+1 2 3 4 5 6 7 0
+1 2 2 3 4 5 6 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+5 4 6 7 0 0 0 0
+the verdicts before each batch (-1 none, 0 accepted, else the Guardian layer that failed); synth, then each model guarded:
+-1 0 -1 -1 -1 0 0 -1 -1 -1 0 -1
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-1  0 -1 -1 -1 -1 -1 -1  0 -1  0 -1
+-1  0 -1 -1 -1 -1 -1  0 -1 -1  6  0
+-1  0  0 -1 -1 -1  0 -1 -1 -1  0 -1
+-1  0  0  5  5  6  0  5  5  6  6  6
+each model accepted if it builds:
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-1  0 -1 -1 -1 -1 -1 -1  0 -1  0 -1
+-1  0 -1 -1 -1 -1 -1  0 -1 -1  0  0
+-1  0  0 -1 -1 -1  0 -1 -1 -1  0 -1
+-1  0  0  0  0  0  0  0 -1 -1 -1  0
+rows fixed, synth, the six models guarded, then synth and the six accepted if they build; columns production, writing, review, all tokens, tasks done, accepted:
+336000     0      0 336000 36 0
+173880  6000 203000 382880 36 4
+336000     0      0 336000 36 0
+336000     0      0 336000 36 0
+239400  4500 168680 412580 36 3
+230040  6000 234200 470240 36 3
+197280  6000 207680 410960 36 4
+253440 16500 675160 945100 36 3
+173880  6000      0 179880 36 4
+336000     0      0 336000 36 0
+336000     0      0 336000 36 0
+239400  4500      0 243900 36 3
+230040  6000      0 236040 36 4
+197280  6000      0 203280 36 4
+295560 12000      0 307560 36 8
+the models: usable answers of 11, completion tokens, seconds:
+ 0 45056  408
+ 0 45056  744
+ 7 33451 1130
+10 14861  518
+10 19137 1315
+11 28984  329
+ok: every arm does every task
+ok: Ouro-1.4B answers nothing usable below 4 loops, its trained depth
+ok: Ouro-2.6B: 4 loops take more than twice the time of 2
+ok: Ouro-2.6B at 4 loops proposes the tools that save the most of any model
+ok: guarded, no arm spends less than the fixed harness: reviews cost more than tools save
+ok: accepted if they build, every usable model beats the fixed harness
+ok: accepted if they build, the synthesizer (the journal's best sequence, counted) beats every model
+ok: Qwen3-1.7B answers every time, and most of its tools fail review
+ok: the Guardian keeps Qwen3's tools out of production
+ok: reviewing Qwen3's proposals costs the most of any arm
+10 checks, all passed

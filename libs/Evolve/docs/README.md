@@ -57,6 +57,7 @@ and the Guardian layers checked (1 is Exo's default, "it builds").
 | `n ev:r_ecent j` | `a -> journal -> journal` | the events of the last n tasks |
 | `(g, R, M, read) ev:r_ecursive (o, (T0, b), batches)` | `(...) -> (Int, (Int, Int), c) -> (history, journal, Int)` | as e_volve, the optimizer retuned before every M-th batch by the fixed meta-level; 12 report columns |
 | `(g, read) ev:r_emember (o, (T0, b), M0, batches)` | `(...) -> (Int, (Int, Int), record, c) -> (history, journal, record, Int)` | as e_volve, the optimizer reading and writing a [Memory](../../Memory/docs/README.md) record by its seventh number, mode; 9 report columns |
+| `g ev:r_eplay (o, (T0, b), batches, P)` | `(...) -> (Int, (Int, Int), c, Int) -> (history, journal, Int)` | as e_volve, the candidate before batch i row i of P, tools recorded from a model (zeros for none), reviewed by the Guardian like any other |
 | `(idle, most, j) ev:l_ibrary (new, Ta)` | `(Int, Int, journal) -> (Int, Int) -> Int` | the candidate table: new alone (idle 0), or new then the running tools used in the last idle tasks, without repeats, at most most |
 | `ev:k_eys T` | `Int -> Int` | each tool's ops as one number |
 | `ev:n_eighbors o` | `a -> a` | o, then the optimizers one step from it, a row each |
@@ -115,6 +116,21 @@ A report row adds three columns to `e_volve`'s six: the read tokens,
 where the candidate came from (-1 nothing proposed, 0 synthesized, 1
 recalled, 2 skipped by the record) and the problem the batch's last
 task posed.
+
+## Replay
+
+A model proposing tools is slow, and its answers vary with its
+build and settings, so it is asked once and its answers recorded
+(plan A3). `r_eplay` takes them as a table P, a row per batch: the
+tool proposed before batch i (its ops, zeros after them, cut to the
+table's width), or all zeros when there was none (the model's answer
+had no tool in it). The proposal takes the place of the synthesizer's
+candidate; the optimizer's period still says when a revision is due,
+and the Guardian reviews it like any other, so a tool that delivers
+(an op the harness may not automate) is rejected at layer 2 and one
+worse than the running policy at layer 5. P with no rows is
+`e_volve`. Experiment 10 replays the tools that small local models
+proposed.
 
 ## Examples
 

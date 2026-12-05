@@ -45,3 +45,18 @@ r3
 (hn, jn, Mn, rn) := (g, 10) ev:r_emember (2 8 1 2 1 0 2, (po:n_one 8, 60), mm:e_mpty @, work)
 rn
 mm:r_ows Mn
+## Replayed proposals: no rows is e_volve; a row of zeros proposes
+## nothing; a route that skips the wood costs more than the running
+## harness (layer 5); a good one is accepted, a longer row cut to the
+## table's width (8 ops).
+(hp, jp, rp) := g ev:r_eplay (2 8 3 4 1, (po:n_one 8, 60), work, 0 8 r_eshape 0)
+rp m_atch r1
+n := t_ally work
+P := (n c_at 9) r_eshape 0
+P2 := P a_mend (2, 1 3 4 5 6 0 0 0 0)
+(hq, jq, rq) := g ev:r_eplay (2 8 1 4 1, (po:n_one 8, 60), work, P2)
+rq
+P3 := P a_mend (2, 1 2 3 4 5 6 0 0 9)
+(hr, jr, rr) := g ev:r_eplay (2 8 1 4 1, (po:n_one 8, 60), work, P3)
+rr
+gd:a_ctive hr
