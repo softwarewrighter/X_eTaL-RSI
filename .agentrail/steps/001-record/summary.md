@@ -1,0 +1,1 @@
+Evolve r_eplay; traces.xtl (prompts); tools/propose Rust recording harness; scripts/record-models.sh; recordings of Ouro-1.4B (1,2,4 loops), Ouro-2.6B (2,4) and Qwen3-1.7B in experiments/10-small-models/rec (commit 1565212, pushed)

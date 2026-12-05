@@ -1,8 +1,9 @@
 number = 1
 slug = "record"
-status = "in-progress"
+status = "completed"
 description = "Saga 3 step 1: record real local models proposing tools. Evolve gets r_eplay ..."
 role = "production"
 context_files = []
 created_at = "2026-12-04T12:23:15"
-commits = []
+completed_at = "2026-12-05T11:55:45"
+commits = ["15652121752cc3428d46e145ca054f165670461b"]

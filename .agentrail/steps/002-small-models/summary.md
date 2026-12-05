@@ -1,0 +1,1 @@
+Experiment 10 replay with 10 checked claims, README with results, done in the same commit as step 1 (1565212): Ouro needs its full loop count; 2.6B at 4 loops proposes the best tools; Qwen3 fluent but its tools fail review; the counting synthesizer beats every model

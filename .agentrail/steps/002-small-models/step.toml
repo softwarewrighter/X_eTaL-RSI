@@ -1,8 +1,9 @@
 number = 2
 slug = "small-models"
-status = "pending"
+status = "completed"
 description = "Saga 3 step 2: experiment 10, small models: the recorded proposals replayed t..."
 role = "production"
 context_files = []
 created_at = "2026-12-04T12:23:15"
-commits = []
+completed_at = "2026-12-05T11:55:45"
+commits = ["15652121752cc3428d46e145ca054f165670461b"]
