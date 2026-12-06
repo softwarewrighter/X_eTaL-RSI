@@ -78,10 +78,15 @@ Guardian to judge.
 
 ## Run
 
+The page, [live](https://softwarewrighter.github.io/X_eTaL-RSI/10-small-models/),
+replays any recording in the browser against the fixed harness and the
+synthesizer, with as many guardian layers as the reader chooses, and
+shows every answer with its verdict and the end of its reply.
+
 ```bash
-just run-exp 10          # the replay and its checked claims (no model)
-just test-exp 10         # check its baselines (both programs)
-just record-models       # record again (needs llama.cpp with Ouro and the models; about 75 minutes on an M1 Max)
+just run-exp 10          # the replays and their checked claims (no model)
+just test-exp 10         # check its baselines (all three programs)
+just record-models       # record again (needs llama.cpp with Ouro and the models; about 90 minutes on an M1 Max, the sampled ones included)
 ```
 
 ## Results
@@ -178,13 +183,43 @@ What it means:
   tokens are free (local), but they are time: up to 22 minutes for 11
   questions.
 
+### Sampled
+
+Greedy decoding is known to make small thinking models repeat
+themselves (Qwen3's guidance for thinking is temperature 0.6). So the
+models at 2 and 4 loops were asked again at temperature 0.6, seed 1
+(`sampled.xtl`, recordings `rec/*-t06`). That changed more than the
+decoding. Sampled, the Ouro models mostly answered at once, without
+reasoning first: tens of tokens where greedy decoding wrote thousands,
+with some answers that are no tool at all (`TOOL: stop`, or
+gather-wood twenty-five times).
+
+| Model | Usable, greedy | Usable, sampled | Tokens, greedy | Tokens, sampled | Production, greedy | Production, sampled |
+| ----- | -------------- | --------------- | -------------- | --------------- | ------------------ | ------------------- |
+| Ouro-1.4B, 2 loops | 0 | 4 | 45056 | 1158 | 336000 | 244080 |
+| Ouro-1.4B, 4 loops | 7 | 11 | 33451 | 603 | 239400 | 286200 |
+| Ouro-2.6B, 2 loops | 10 | 9 | 14861 | 4192 | 230040 | 318660 |
+| Ouro-2.6B, 4 loops | 10 | 7 | 19137 | 5487 | 197280 | 282000 |
+| Qwen3-1.7B | 11 | 10 | 28984 | 28443 | 253440 | 286200 |
+
+Production is with all six guardian layers. Checked by the program:
+
+1. Sampled, Ouro-1.4B at 2 loops answers 4 times in 11; greedy, never.
+2. Sampled, every Ouro answers in under a third of its greedy tokens.
+3. Where Ouro reasoned its way to an answer greedily, its sampled tools
+   save less.
+4. Guarded, no sampled arm spends less than the fixed harness.
+
+Thinking pays here: the answers written after reasoning gave the
+better tools, and the price is time. Qwen3 reasoned either way, and
+its tools stayed poor.
+
 ## Limits
 
-- One recording a configuration, at temperature 0. Greedy decoding is
-  known to make small thinking models repeat themselves (Qwen3's own
-  guidance for thinking is temperature 0.6), so the failures at 1 and 2
-  loops may be partly the decoding's. `tools/propose` takes
-  `--temperature` and `--seed` for sampled recordings.
+- One recording a configuration and temperature. At temperature 0.6
+  the Ouro models mostly skipped their reasoning, so the two
+  recordings compare reasoning with none as much as greedy decoding
+  with sampling; a single seed says nothing of the spread.
 - One prompt. Another wording, examples in the prompt, or a grammar
   that forces a well-formed answer would change what is usable.
 - Ouro runs on unmerged llama.cpp support; the numbers are those of

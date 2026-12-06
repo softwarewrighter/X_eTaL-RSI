@@ -1,0 +1,17 @@
+[package]
+name = "small-models-web"
+description = "Experiment 10 in the browser: tools proposed by small local models (Ouro, looped; Qwen3), recorded once and replayed through the Evolve loop and the Guardian in X_eTaL"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+microscope = { path = "../../../shared/microscope" }
+yew = { version = "0.21", features = ["csr"] }
+web-sys = { version = "0.3", features = ["HtmlInputElement"] }
+console_error_panic_hook = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace]

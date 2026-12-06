@@ -141,6 +141,6 @@ warnings *dirs:
 toolchain-bump *version:
     scripts/toolchain-bump.sh {{version}}
 
-# Record small local models proposing tools for experiment 10 (needs llama.cpp with Ouro support and the models; about 75 minutes): just record-models [LABEL...]
+# Record small local models proposing tools for experiment 10 (needs llama.cpp with Ouro support and the models; about 90 minutes): just record-models [LABEL...]
 record-models *labels:
     scripts/record-models.sh {{labels}}

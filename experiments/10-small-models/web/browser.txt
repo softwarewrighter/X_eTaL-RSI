@@ -1,0 +1,6 @@
+# Text the page shows only after X_eTaL has run (scripts/browser-check.sh).
+Tokens over 12 batches
+410960
+forest > wood > mine > ore > workshop > make
+What the model answered
+Where this comes from

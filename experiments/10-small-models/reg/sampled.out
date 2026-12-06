@@ -1,0 +1,98 @@
+models, a row each: Ouro-1.4B at 2 and 4 loops, Ouro-2.6B at 2 and 4, Qwen3-1.7B; sampled (rows 1 to 5), then greedy (6 to 10)
+the tools proposed sampled, before batches 2 to 12:
+1 2 3 4 5 6 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+1 2 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+1 2 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+1 2 3 4 4 5 6 7
+0 0 0 0 0 0 0 0
+
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+2 5 6 0 0 0 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 0 0
+2 2 0 0 0 0 0 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 0 0
+
+2 4 6 7 0 0 0 0
+2 4 5 6 0 0 0 0
+2 4 5 6 7 0 0 0
+2 4 5 6 0 0 0 0
+2 4 5 6 0 0 0 0
+0 0 0 0 0 0 0 0
+2 2 3 4 5 6 0 0
+0 0 0 0 0 0 0 0
+2 4 6 7 0 0 0 0
+2 4 4 5 6 7 0 0
+2 4 4 5 6 7 0 0
+
+2 4 5 6 0 0 0 0
+2 4 6 0 0 0 0 0
+2 4 6 0 0 0 0 0
+2 4 5 6 7 0 0 0
+2 2 3 4 5 6 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+2 4 6 7 0 0 0 0
+2 4 6 5 7 0 0 0
+
+1 2 3 4 5 6 0 0
+1 2 3 4 6 7 0 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+0 0 0 0 0 0 0 0
+1 2 3 4 5 6 0 0
+1 2 3 4 5 6 7 0
+1 2 3 4 5 6 7 0
+rows the ten recordings guarded, then accepted if they build; columns production, writing, review, all tokens, accepted:
+244080  4500 190000  438580 3
+286200  6000 285160  577360 1
+318660 13500 672080 1004240 1
+282000 10500 525360  817860 1
+286200 13500 596120  895820 1
+336000     0      0  336000 0
+239400  4500 168680  412580 3
+230040  6000 234200  470240 3
+197280  6000 207680  410960 4
+253440 16500 675160  945100 3
+244080  4500      0  248580 3
+286200  9000      0  295200 6
+325200 10500      0  335700 7
+286200  9000      0  295200 6
+315840  7500      0  323340 5
+336000     0      0  336000 0
+239400  4500      0  243900 3
+230040  6000      0  236040 4
+197280  6000      0  203280 4
+295560 12000      0  307560 8
+the ten recordings: usable answers of 11, completion tokens, seconds:
+ 4  1158   21
+11   603   24
+ 9  4192  136
+ 7  5487  327
+10 28443  281
+ 0 45056  744
+ 7 33451 1130
+10 14861  518
+10 19137 1315
+11 28984  329
+ok: sampled, Ouro-1.4B at 2 loops answers 4 times in 11; greedy, never
+ok: sampled, every Ouro answers in under a third of its greedy tokens
+ok: where Ouro reasoned its way to an answer greedily, its sampled tools save less
+ok: guarded, no sampled arm spends less than the fixed harness (336000)
+4 checks, all passed

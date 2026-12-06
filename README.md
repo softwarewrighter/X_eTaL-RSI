@@ -75,7 +75,7 @@ remembers what it tried.
 | 06 | [transfer](experiments/06-transfer/README.md): general tools transfer to near work, specific ones nowhere, nothing to a far family | done |
 | 07 | [guardian](experiments/07-guardian/README.md): defective revisions rejected or rolled back; what verifying costs | done |
 | 11 | [self-improving memory](experiments/11-self-improving-memory/README.md): an optimizer's record of its attempts, carried to new work and a new world; it pays on recurring work, mostly in reviews, and an entry's context cuts both ways | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/11-self-improving-memory/) |
-| 10 | [small models](experiments/10-small-models/README.md): local models (Ouro, looped; a Qwen3 control) propose the tools, recorded and replayed; Ouro needs its full loop count, the fluent control proposes tools that make things worse, and counting still beats both | done |
+| 10 | [small models](experiments/10-small-models/README.md): local models (Ouro, looped; a Qwen3 control) propose the tools, recorded and replayed; Ouro needs its full loop count, the fluent control proposes tools that make things worse, and counting still beats both; sampled, Ouro skips its reasoning and proposes worse tools | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/10-small-models/) |
 
 **Recursa:** a system that learns what it knows, bootstrapped from a
 domain's documents and refined by learners that split, merge and

@@ -276,7 +276,12 @@ harness belong in `../X_eTaL-extensions`.
    fixed harness and the synthesizer, guarded and accepted if they
    build; usable answers, accepted tools, tokens, the model's own
    tokens and time, the loop count as a compute dial; checked claims.
-3. page-10: experiment 10's live page.
+3. page-10 [DONE]: experiment 10's live page: the recording and the
+   number of guardian layers chosen, fixed, synth and the model replayed
+   in the browser, every answer with its verdict and the end of its
+   reply; the sampled recordings (temperature 0.6: Ouro mostly skips
+   its reasoning, and its tools get worse) in `sampled.xtl` and on the
+   page.
 4. report: `docs/report.md`, the papers' pages and the README.
 
 ## Saga 4 -- explorer  [PROPOSED]

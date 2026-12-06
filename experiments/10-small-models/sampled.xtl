@@ -1,0 +1,55 @@
+#!/usr/bin/env xetal
+## 10 Small models, sampled: the same models asked again at temperature
+## 0.6 (Qwen3's advice for thinking), seed 1, to see whether greedy
+## decoding (10-small-models.xtl) is what failed. It changed more than
+## the decoding: sampled, the Ouro models mostly answered at once,
+## without reasoning first (tens of tokens, not thousands). Replayed as
+## in 10-small-models.xtl: the same work, prices and arms.
+
+"po:" u_se< "Policy"
+"ev:" u_se< "Evolve"
+"k:" u_se< "Check"
+
+batches := 12 3 3 r_eshape 2 1 1 3 1 1 1 1 1 4 1 1 2 1 1 3 1 1 3 1 1 1 1 1 2 1 1 2 1 1 4 1 1 3 1 1 2 2 1 3 2 1 1 2 1 4 2 1 2 2 1 3 2 1 2 2 1 1 2 1 3 2 1 3 2 1 2 2 1 4 2 1 3 1 2 2 1 2 1 1 2 4 1 2 2 1 2 3 1 2 2 1 2 1 1 2 3 1 2 2 1 2 3 1 2 4 1 2
+suite := 3 3 r_eshape 2 1 1 2 2 1 2 1 2
+guarded := (suite, 1 2 3 4 5 6 7, 6, 500, 20, 1500, 6)
+builds := (suite, 1 2 3 4 5 6 7, 6, 500, 20, 1500, 1)
+start := (po:n_one 8, 60)
+
+u:p_roposals := { x -> 12 8 r_eshape 96 t_ake x }
+u:m_eta := { x -> 12 3 r_eshape 96 d_rop x }
+recs := 10 132 r_eshape (f_loor n_umbers @ i_nclude< "rec/ouro14-l2-t06.txt") c_at (f_loor n_umbers @ i_nclude< "rec/ouro14-l4-t06.txt") c_at (f_loor n_umbers @ i_nclude< "rec/ouro26-l2-t06.txt") c_at (f_loor n_umbers @ i_nclude< "rec/ouro26-l4-t06.txt") c_at (f_loor n_umbers @ i_nclude< "rec/qwen3-17-t06.txt") c_at (f_loor n_umbers @ i_nclude< "rec/ouro14-l2.txt") c_at (f_loor n_umbers @ i_nclude< "rec/ouro14-l4.txt") c_at (f_loor n_umbers @ i_nclude< "rec/ouro26-l2.txt") c_at (f_loor n_umbers @ i_nclude< "rec/ouro26-l4.txt") c_at f_loor n_umbers @ i_nclude< "rec/qwen3-17.txt"
+"models, a row each: Ouro-1.4B at 2 and 4 loops, Ouro-2.6B at 2 and 4, Qwen3-1.7B; sampled (rows 1 to 5), then greedy (6 to 10)"
+"the tools proposed sampled, before batches 2 to 12:"
+m_ix '{ i -> 1 d_rop u:p_roposals i s_elect recs } m_ap r_ange 5
+
+u:r_eplay := { (g, x) ->
+  (h, j, r) := g ev:r_eplay (2 8 1 6 1, start, batches, u:p_roposals x)
+  r
+}
+u:l_ine := { r ->
+  t := ev:t_okens r
+  t c_at ('+ r_/ t) c_at '+ r_/ 0 = 1 s_elect_2 r
+}
+u:a_sked := { x ->
+  m := 1 d_rop u:m_eta x
+  ('+ r_/ 0 = 1 s_elect_2 m) c_at ('+ r_/ 2 s_elect_2 m) c_at ('+ r_/ 3 s_elect_2 m) d_iv 10
+}
+"rows the ten recordings guarded, then accepted if they build; columns production, writing, review, all tokens, accepted:"
+tot := 20 5 r_eshape (r_avel m_ix '{ i -> u:l_ine u:r_eplay (guarded, i s_elect recs) } m_ap r_ange 10) c_at r_avel m_ix '{ i -> u:l_ine u:r_eplay (builds, i s_elect recs) } m_ap r_ange 10
+tot
+"the ten recordings: usable answers of 11, completion tokens, seconds:"
+asked := m_ix '{ i -> u:a_sked i s_elect recs } m_ap r_ange 10
+asked
+
+### The claims, checked
+
+usable := 1 s_elect_2 asked
+tokens := 2 s_elect_2 asked
+prod := 1 s_elect_2 tot
+all := 4 s_elect_2 tot
+s1 := "sampled, Ouro-1.4B at 2 loops answers 4 times in 11; greedy, never" k:t_est (1 6 s_elect usable) k:i_s 4 0
+s2 := "sampled, every Ouro answers in under a third of its greedy tokens" k:t_est ((3 * 4 t_ake tokens) < 6 7 8 9 s_elect tokens) k:i_s 1 1 1 1
+s3 := "where Ouro reasoned its way to an answer greedily, its sampled tools save less" k:t_est ((2 3 4 s_elect prod) > 7 8 9 s_elect prod) k:i_s 1 1 1
+s4 := "guarded, no sampled arm spends less than the fixed harness (336000)" k:t_est (('m_in r_/ 5 t_ake all) > 336000) k:i_s 1
+k:r_eport s1 k:a_nd s2 k:a_nd s3 k:a_nd s4

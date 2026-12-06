@@ -37,7 +37,7 @@ the guardian has six layers (plan A8), and every cost is counted:
 | 07 | [guardian](../../experiments/07-guardian/README.md) | done |
 | 08 | incident diagnosis | planned |
 | 09 | coding harness | planned |
-| 10 | [small models](../../experiments/10-small-models/README.md): real local models propose the tools | done |
+| 10 | [small models](../../experiments/10-small-models/README.md): real local models propose the tools | done, live |
 
 The decisions and the full summary are in [plan.md](../plan.md); the
 results, hypothesis by hypothesis, in [report.md](../report.md).
