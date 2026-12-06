@@ -1,0 +1,1 @@
+Page 10 live at 22e3c22 (https://softwarewrighter.github.io/X_eTaL-RSI/10-small-models/): recording and guardian layers chosen, replay in the browser, answers with verdicts and reply tails; sampled recordings (temperature 0.6) added with sampled.xtl and 4 checked claims: Ouro mostly skips reasoning when sampled and proposes worse tools

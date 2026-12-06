@@ -1,8 +1,9 @@
 number = 3
 slug = "page-10"
-status = "in-progress"
+status = "completed"
 description = "Saga 3 step 3: experiment 10's live page: the recorded replies and the replay..."
 role = "production"
 context_files = []
 created_at = "2026-12-04T12:23:15"
-commits = []
+completed_at = "2026-12-05T19:50:07"
+commits = ["22e3c221505fd3adaab595512672e32f82c39de2"]
