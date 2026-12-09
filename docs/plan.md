@@ -144,7 +144,7 @@ work/                   gitignored: the X_eTaL clones, scratch
 | Guardian | `gd:` | the layered acceptance checks, version history and rollback |
 | Evolve | `ev:` | the improvement loop: an optimizer vector interpreted by fixed code that learns, reviews and swaps tools |
 | Memory | `mm:` | the optimizer's record of its attempts by problem (self-improving memory) |
-| Corpus | (Saga 6) | a deterministic domain of documents: a fictional firm's matters, documents, versions and terms, with tasks whose answers are computed from it |
+| Corpus | `co:` | a deterministic domain of documents: a fictional firm's matters, documents, versions and terms, with tasks whose answers are computed from it |
 | Knowledge | (Saga 6) | a knowledge repository as columns: entries (term mappings, inclusion rules, an index) with source, version and status |
 | Learners | (Saga 6) | solve, diagnose, edit, validate; split, merge, reflect: the learning procedures as fixed code over Knowledge |
 
@@ -357,12 +357,14 @@ analysis in `docs/research2.pdf` adds the deeper learner tree, merging
 as its own experiment and the learning metrics below; its executable
 skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
 
-1. corpus: a Corpus library: a fictional firm as columns (matters,
+1. corpus [DONE]: a Corpus library (`co:`): a fictional firm as columns (matters,
    practice groups, documents with type, date, version and the
    version each supersedes, concepts under several terms) and tasks
    with exact answer sets computed from it, split 60/20/20 into
    training, validation and held-out tasks (held-out tasks never seen
-   by a learner).
+   by a learner). 120 documents (24 revisions), 60 tasks; the traps
+   cost a reading that falls into all three 53 tasks of 60 (8 of 12
+   held-out), each alone 32 to 44.
 2. solver: a Knowledge library (entries as columns with source,
    version and status) and a scripted solver whose search and
    inclusion depend on it, its turns and the tokens entering its

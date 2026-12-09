@@ -118,6 +118,7 @@ whether the improver itself improves.
 | [Guardian](libs/Guardian/docs/README.md) | layered acceptance checks, versions and rollback | done |
 | [Evolve](libs/Evolve/docs/README.md) | the improvement loop: an optimizer vector that learns, reviews and swaps tools as work goes on | done |
 | [Memory](libs/Memory/docs/README.md) | the optimizer's record of its attempts by problem (self-improving memory, SIM) | done |
+| [Corpus](libs/Corpus/docs/README.md) | a fictional firm's documents and tasks with exact answers (Recursa's domain): versions, synonyms, scope | done |
 
 ## Development
 

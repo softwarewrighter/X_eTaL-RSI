@@ -1,0 +1,45 @@
+#!/usr/bin/env xetal
+## Corpus: the firm, its tasks and their answers, pinned. Run with
+## "just run-lib Corpus basics".
+
+"co:" u_se< "Corpus"
+
+D := co:d_ocuments @
+(m, g, y, d, c, t, v, s, k) := D
+"documents: originals, revisions; current:"
+'+ r_/ v = 1
+'+ r_/ v = 2
+'+ r_/ co:c_urrent D
+"by group, by type, by concept; under each concept's first, second and third term:"
+m_ix '{ i -> '+ r_/ g = i } m_ap r_ange 4
+m_ix '{ i -> '+ r_/ y = i } m_ap r_ange 4
+m_ix '{ i -> '+ r_/ c = i } m_ap r_ange 8
+m_ix '{ i -> '+ r_/ (t - 3 * c - 1) = i } m_ap r_ange 3
+"documents whose keywords name another group than their matter's:"
+'+ r_/ k != g
+"the first eight documents and the first four revisions (id, matter, group, type, date, concept, term, version, supersedes, mentions):"
+(r_ange 8) s_elect co:r_ows D
+(96 + r_ange 4) s_elect co:r_ows D
+"a revision is the same matter, group, type and concept as what it supersedes, and later:"
+o := 97 + r_ange 24
+p := (o - 1) s_elect s
+(p s_elect m) m_atch (o - 1) s_elect m
+(p s_elect c) m_atch (o - 1) s_elect c
+'& r_/ (p s_elect d) < (o - 1) s_elect d
+"terms and concepts:"
+co:c_oncept r_ange 9
+co:t_erms 8
+T := co:t_asks @
+(tc, tt, tg, ty, ts) := T
+"tasks by split; held-out by number; the first ten (id, concept, term, group, type, split):"
+m_ix '{ i -> '+ r_/ ts = i } m_ap 1 2 3
+3 co:i_n T
+(r_ange 10) s_elect co:t_able T
+"answers: documents a task, every task answered, and all-pass of the truth itself:"
+TR := D co:t_ruth T
+'+ r_/_2 TR
+'m_in r_/ '+ r_/_2 TR
+'+ r_/ TR co:p_asses TR
+"scores: hits, misses, extras, and all-pass, for two rows:"
+(2 3 r_eshape 1 1 0 0 1 0) co:s_core 2 3 r_eshape 1 0 1 0 1 0
+(2 3 r_eshape 1 1 0 0 1 0) co:p_asses 2 3 r_eshape 1 0 1 0 1 0

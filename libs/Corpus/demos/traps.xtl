@@ -1,0 +1,38 @@
+#!/usr/bin/env xetal
+## Corpus in use: the firm's three traps. A reading of the tasks that
+## searches for the literal term, takes scope from a document's
+## keywords, or ignores versions answers fewer tasks exactly than the
+## truth; all three together answer few. Run with
+## "just demo-lib Corpus traps".
+
+"co:" u_se< "Corpus"
+
+D := co:d_ocuments @
+(m, g, y, d, c, t, v, s, k) := D
+T := co:t_asks @
+(tc, tt, tg, ty, ts) := T
+TR := D co:t_ruth T
+cur := co:c_urrent D
+## The documents a reading returns for every task: x is (literal term,
+## keyword scope, ignore versions), each 0 or 1.
+u:r_ead := { x ->
+  lit := 1 s_elect x
+  kw := 2 s_elect x
+  nov := 3 s_elect x
+  m_ix '{ i ->
+    about := ((1 - lit) * c = i s_elect tc) + lit * t = i s_elect tt
+    scope := ((1 - kw) * g = i s_elect tg) + kw * k = i s_elect tg
+    (about & scope & nov | cur) & ((i s_elect ty) = 0) | y = i s_elect ty
+  } m_ap r_ange t_ally tc
+}
+X := 5 3 r_eshape 0 0 0 1 0 0 0 1 0 0 0 1 1 1 1
+"tasks answered exactly (of 60): the truth; literal term; keyword scope; ignoring versions; all three:"
+m_ix '{ i -> '+ r_/ (u:r_ead r_avel i s_elect X) co:p_asses TR } m_ap r_ange 5
+"the same on the held-out tasks (of 12):"
+H := 3 co:i_n T
+m_ix '{ i -> '+ r_/ H s_elect (u:r_ead r_avel i s_elect X) co:p_asses TR } m_ap r_ange 5
+"all three, every task: hits, misses, extras:"
+(h, mi, x) := (u:r_ead 1 1 1) co:s_core TR
+'+ r_/ h
+'+ r_/ mi
+'+ r_/ x
