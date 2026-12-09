@@ -1,8 +1,9 @@
 number = 4
 slug = "learner"
-status = "in-progress"
+status = "completed"
 description = "Saga 6 step 4: a Learners library: the leaf loop (solve, diagnose from the tr..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T18:43:54"
-commits = []
+completed_at = "2026-12-09T13:36:19"
+commits = ["039d862be9fd829f1794256ade92d91a903b2d6e"]

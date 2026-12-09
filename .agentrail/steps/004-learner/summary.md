@@ -1,0 +1,1 @@
+Learners library (edits as entry matrices, diagnosis from references with seeded wrong labels, validation, rounds, learning report) and experiment 22: five ways of deciding on edits over 4 seeds; failed-task validation gains most held-out (44/48) cheaply; strict validation costs 2.3-3.6x tokens and stalls on latent wrong labels. 6 claims pass; gate passes.
