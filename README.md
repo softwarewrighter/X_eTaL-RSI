@@ -86,8 +86,13 @@ reflect (planned: a fictional firm's documents, with exact answers).
 | 20 | harness: composed programs against one call per operation | planned |
 | 21 | bootstrap: a navigation index learned from the corpus | planned |
 | 22 | single learner: solve, diagnose, edit, validate | planned |
-| 23 | multi-learner: split learners, merging, learning waste | planned |
+| 23 | multi-learner: split learners and learner trees, learning waste | planned |
+| 24 | merge: merging learners' revisions behind a regression suite | planned |
+| 25 | learning to learn: memories of past learning | planned |
+| 26 | knowledge compilation: a learned procedure made a tool | planned |
+| 27 | X_eTaL coding: compiler and tests as feedback | planned |
 | 40 | four-way: fixed, Exo, Recursa and both on one workload | planned |
+| 41 | hybrid: each improving the other's learning | planned |
 
 What the experiments show, hypothesis by hypothesis and with their
 negative results, is in [docs/report.md](docs/report.md). The full

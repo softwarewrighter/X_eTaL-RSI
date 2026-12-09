@@ -1,6 +1,6 @@
 number = 1
 slug = "corpus"
-status = "pending"
+status = "in-progress"
 description = "Saga 6 step 1: a Corpus library (libs/Corpus): a fictional firm as columns (m..."
 role = "production"
 context_files = []

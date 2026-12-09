@@ -60,7 +60,11 @@ learner's reflections. All three keep the model fixed, validate a
 change before keeping it, and keep an append-only history, so the
 shared libraries (Journal, Guardian, Econ, Memory) serve all three.
 
-## Here (planned: Saga 6)
+## Here (planned: Sagas 6 and 7)
+
+The analysis this plan follows, a conversation proposing experiments
+and keeping both papers in one repository, is
+[docs/research2.pdf](../research2.pdf) (archival, not normative).
 
 The Workshop has no knowledge gap: every route can be read from the
 work. Recursa needs a domain of documents. The plan is a deterministic
@@ -83,8 +87,13 @@ validated against held-out tasks by the Guardian.
 | 20 | harness | do composed programs keep the context smaller than one call per operation? |
 | 21 | bootstrap | does a navigation index cut search cost, and does it change accuracy? |
 | 22 | single learner | does solve, diagnose, edit, validate raise held-out success, and what does validation cost? |
-| 23 | multi-learner | do split learners beat one, and how should the tasks be split? merge conflicts and learning waste (stalls, rework) counted |
-| 40 | four-way | fixed, Exo (adaptive harness), Recursa (adaptive knowledge) and both, on one workload: additive, redundant or in conflict? |
+| 23 | multi-learner | do split learners beat one, at equal tokens and equal rounds, and how should the tasks be split (topic, failure, skill, random; depth and branching)? learning waste (stalls, rework) counted |
+| 24 | merge | what does each merge rule keep and lose, and does a regression suite catch the merges that undo a child's gains? |
+| 25 | learning to learn | do memories of past learning make later rounds cheaper or better? (Saga 7) |
+| 26 | knowledge compilation | does a recurring learned procedure, made a tool, cut cost without losing success? (Saga 7) |
+| 27 | X_eTaL coding | does a learner stop repeating a class of mistakes on unseen programs, with the compiler and tests as feedback? (Saga 7) |
+| 40 | four-way | fixed, Exo (adaptive harness), Recursa (adaptive knowledge) and both, on one workload: additive, redundant or in conflict? (Saga 7) |
+| 41 | hybrid | each improving the other's learning (Saga 7) |
 
 **Not reproduced:** a model writing skills and reflections in prose,
 noisy feedback from a judge model, and real parallelism. Diagnosis

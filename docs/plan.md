@@ -18,7 +18,9 @@ what belongs here, and how experiments are numbered by paper.
 | **X_eTaL-RSI** | **whether an array language makes self-improvement cheaper, clearer and easier to verify** |
 
 Source: `docs/research.pdf` (an analysis of the Exo paper with
-proposed experiments, archival, not normative). This plan turns it
+proposed experiments) and `docs/research2.pdf` (the same for Recursa,
+with the case for keeping both papers in this repository), both
+archival, not normative. This plan turns it
 into sagas and steps; `docs/related.md` relates it to earlier work on
 improving agents (ICL, ICRL, XSkill, RLM, the Ralph loop, agentrail-rs,
 all-together-now). Development is driven by agentrail sagas (one
@@ -126,7 +128,7 @@ libs/<Name>/            src/ tests/ docs/ demos/ README.md
 experiments/NN-slug/    README.md, NN-slug.xtl, reg/ baselines
 templates/              starting points for a library and an experiment
 scripts/                the tooling (just calls these)
-docs/                   plan.md, xetal-asks.md, research.pdf, report.md, related.md
+docs/                   plan.md, xetal-asks.md, research.pdf, research2.pdf, report.md, related.md
 docs/papers/            a page for each paper studied, and the policy for adding one
 work/                   gitignored: the X_eTaL clones, scratch
 ```
@@ -350,13 +352,17 @@ materials and refined by recursive learners that split, merge and
 reflect; held-out all-pass 30% to 55% (DeepSeek-V4.1-Flash) and 35% to
 46% (Qwen3.8-Flash) on Harvey LAB, a single learner well below split
 learners. `docs/papers/recursa.md` has the summary and the mapping.
-Deterministic first, as data (A1); no existing path moves:
+Deterministic first, as data (A1); no existing path moves. The
+analysis in `docs/research2.pdf` adds the deeper learner tree, merging
+as its own experiment and the learning metrics below; its executable
+skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
 
 1. corpus: a Corpus library: a fictional firm as columns (matters,
    practice groups, documents with type, date, version and the
    version each supersedes, concepts under several terms) and tasks
-   with exact answer sets computed from it, split into training,
-   validation and held-out tasks.
+   with exact answer sets computed from it, split 60/20/20 into
+   training, validation and held-out tasks (held-out tasks never seen
+   by a learner).
 2. solver: a Knowledge library (entries as columns with source,
    version and status) and a scripted solver whose search and
    inclusion depend on it, its turns and the tokens entering its
@@ -368,14 +374,39 @@ Deterministic first, as data (A1); no existing path moves:
 4. learner: a Learners library: the leaf loop (solve, diagnose from
    the trace, edit, validate on the failed tasks and a sample of the
    passed, keep only edits without regressions), a diagnosis budget a
-   round; experiment 22, training against held-out.
-5. multi: split (topic, failure, random), merge with conflicts
-   detected, reflection into memory; experiment 23, single against
-   split learners; stalls and rework counted.
-6. page and report: a live page and the results in `docs/report.md`.
+   round; experiment 22, training against held-out, with the learning
+   metrics every later experiment reports: all-pass rate a round, gain
+   over the start, regression rate (tasks that passed and now fail),
+   gain per token spent, and the repository's size against its gain.
+5. multi: split learners (by topic, failure, skill and at random) and
+   a tree of them (depth 1 to 3, branching 2 or 3), reflection into
+   memory; experiment 23, single against split learners at equal
+   tokens and at equal rounds (wall clock); stalls and rework counted.
+6. merge: merging children's revisions as its own step: duplicates
+   removed, conflicts detected, the merged repository checked against
+   a regression suite before it is accepted (else the parent's kept),
+   every entry carrying its parent version, source tasks and
+   validation; experiment 24, what each merge rule keeps and loses.
+7. page and report: a live page and the results in `docs/report.md`.
 
-Experiment 40 (four-way, with Exo) and a model-backed Recursa (Saga
-3's recorded harness) follow as their own saga.
+## Saga 7 -- compile  [PROPOSED]
+
+Beyond the paper, from `docs/research2.pdf`; no step starts before
+Saga 6 is done:
+
+1. learning to learn: learners' memories of their own learning (which
+   splits paid, which edits regressed) change how later rounds split
+   and edit; experiment 25.
+2. knowledge compilation: a learned procedure that recurs becomes an
+   executable tool (Exo's synthesis applied to Recursa's skills),
+   reviewed by the Guardian; experiment 26.
+3. four-way and hybrid: fixed, Exo, Recursa and both on one workload
+   (experiment 40: additive, redundant or in conflict?), and each
+   improving the other's learning (experiment 41).
+4. X_eTaL coding: the first real domain, a learner writing X_eTaL with
+   the compiler, the type checker and tests as feedback, recorded and
+   replayed as in Saga 3; experiment 27.
+5. page and report.
 
 ## Open questions
 
@@ -387,5 +418,6 @@ Experiment 40 (four-way, with Exo) and a model-backed Recursa (Saga
   (patched) and a stock Qwen3-1.7B control on the M1 Max; the recording
   harness lives here, a live one's native parts in X_eTaL-extensions.
 - Q4 Saga 6's domain: a generated fictional firm first (exact answers,
-  no knowledge the model already has); COR24 or X_eTaL's own
-  documentation later.
+  no knowledge the model already has); X_eTaL coding is Saga 7's
+  (the analysis's priority), COR24 or a fictional instruction set
+  later.

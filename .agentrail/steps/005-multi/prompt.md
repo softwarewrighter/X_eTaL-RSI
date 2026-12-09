@@ -1,1 +1,1 @@
-Saga 6 step 5: split learners (by topic, failure, random), merge with conflicts detected, reflection into memory; experiment 23, single against split learners; stalls and rework counted.
+Saga 6 step 5: split learners (by topic, failure, skill, random) and learner trees (depth 1 to 3, branching 2 or 3), reflection into memory; experiment 23, single against split learners at equal tokens and at equal rounds; stalls and rework counted.

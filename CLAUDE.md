@@ -408,8 +408,9 @@ Read before working:
   agentrail-rs, all-together-now
 - `docs/report.md` -- what the experiments show, hypothesis by
   hypothesis
-- `docs/research.pdf` -- the analysis this repo started from
-  (archival, NOT normative)
+- `docs/research.pdf` -- the analysis this repo started from, and
+  `docs/research2.pdf`, the analysis of Recursa (both archival, NOT
+  normative)
 - `work/xetal/docs/lang-choices.md`, `work/xetal/docs/reference.md`,
   `work/xetal/docs/learn-xetal.md` -- the language, read at the pinned
   commit, not newer

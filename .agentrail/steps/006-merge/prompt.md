@@ -1,0 +1,1 @@
+Saga 6 step 6: merging as its own step: duplicates removed, conflicts detected, the merged repository checked against a regression suite before acceptance (else the parent's kept), every entry carrying its parent version, source tasks and validation; experiment 24, what each merge rule keeps and loses.

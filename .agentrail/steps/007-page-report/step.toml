@@ -1,7 +1,7 @@
-number = 6
+number = 7
 slug = "page-report"
 status = "pending"
-description = "Saga 6 step 6: a live page for the Recursa experiments and their results in d..."
+description = "Saga 6 step 7: a live page for the Recursa experiments (20 to 24) and their r..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T18:43:54"
