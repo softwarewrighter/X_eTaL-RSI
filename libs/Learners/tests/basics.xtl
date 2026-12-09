@@ -1,0 +1,54 @@
+#!/usr/bin/env xetal
+# Learners: the basics. Run with "just run-lib Learners basics".
+"le:" u_se< "Learners"
+"kn:" u_se< "Knowledge"
+"co:" u_se< "Corpus"
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+S := (TL, RL, TV, RV)
+prices := (400, 10, 40, 30, 3, 15)
+E0 := kn:e_mpty @
+"edits: none; one added and one retired:"
+s_hape le:e_dit @
+K1 := E0 kn:a_dd 1 5 2 0 1 1
+kn:r_ows K1 le:a_pply 2 6 r_eshape 1 5 2 0 2 0 1 6 3 0 2 1
+"subsets: the training tasks, their terms; errors with nothing, and with all given:"
+(c, t, g, y, s) := TL
+t_ally c
+(E0, D) le:e_rrors (TL, RL)
+(kn:g_iven @, D) le:e_rrors (TL, RL)
+"diagnoses with nothing known: training task 1 labeled right, then wrong; task 3:"
+u:d_x := { (K, f, wrong) ->
+  task := 1 d_rop r_avel f s_elect co:t_able TL
+  (K, D) le:d_iagnose (task, r_avel f s_elect RL, wrong, f, 1)
+}
+u:d_x (E0, 1, 0)
+u:d_x (E0, 1, 1)
+u:d_x (E0, 3, 0)
+"a diagnosis on a task that passes proposes nothing:"
+s_hape u:d_x (kn:g_iven @, 1, 0)
+"scope and versions, with all the terms but neither rule:"
+KT := (kn:g_iven @) le:a_pply 2 6 r_eshape 2 1 1 0 1 0 2 2 1 0 1 0
+(kn:g_iven @) kn:r_ule 1
+KT kn:r_ule 1
+m_ix '{ f -> r_avel u:d_x (KT, f, 0) } m_ap 1 2 3
+"validation: task 1's right edit, then its wrong one, on every passed task (a wrong label alone breaks nothing yet):"
+pass := 0 = (E0, D) le:e_rrors (TL, RL)
+PV := w_here 0 = (E0, D) le:e_rrors (TV, RV)
+(prices, D, S) le:v_alidate (E0, u:d_x (E0, 1, 0), 1, w_here pass, PV)
+(prices, D, S) le:v_alidate (E0, u:d_x (E0, 1, 1), 1, w_here pass, PV)
+"one round keeping every edit (task 3's wrong label 1 joins concept 8 to task 2's concept 1), then one validating on every passed task:"
+(Ka, ra) := (D, prices, (4, 0, 4, 0, 0, 300)) le:r_ound (E0, 1, S)
+ra
+kn:r_ows Ka
+(Kb, rb) := (D, prices, (4, 99, 4, 0, 1, 300)) le:r_ound (E0, 1, S)
+rb
+"five rounds, perfect diagnoses, every edit kept:"
+(Kc, rc) := (D, prices, (4, 0, 0, 0, 0, 300)) le:l_earn (E0, 5, S, (TH, RH))
+rc

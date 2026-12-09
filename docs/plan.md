@@ -146,7 +146,7 @@ work/                   gitignored: the X_eTaL clones, scratch
 | Memory | `mm:` | the optimizer's record of its attempts by problem (self-improving memory) |
 | Corpus | `co:` | a deterministic domain of documents: a fictional firm's matters, documents, versions and terms, with tasks whose answers are computed from it |
 | Knowledge | `kn:` | a knowledge repository as columns: entries (term mappings, inclusion rules, an index) with source, version and status |
-| Learners | (Saga 6) | solve, diagnose, edit, validate; split, merge, reflect: the learning procedures as fixed code over Knowledge |
+| Learners | `le:` | solve, diagnose, edit, validate; split, merge, reflect: the learning procedures as fixed code over Knowledge |
 
 ## The experiments (from the research, renumbered as built)
 
@@ -387,6 +387,15 @@ skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
    metrics every later experiment reports: all-pass rate a round, gain
    over the start, regression rate (tasks that passed and now fail),
    gain per token spent, and the repository's size against its gain.
+   [DONE]: Learners (`le:`): edits as entry matrices (add or retire),
+   a diagnosis from the reference (retire, join terms, rule 1, rule 2;
+   one in four wrong by rule, a seed choosing which), rounds with five
+   ways of deciding on an edit. Experiment 22: perfect diagnoses learn
+   every task in 5 rounds; with wrong ones, keeping every edit
+   regresses (43 over 4 seeds) but repairs itself, validating on the
+   failed task alone gains the most held-out tasks (44 of 48) at 4%
+   more tokens, and stricter validation costs 2.3 to 3.6 times the
+   tokens and stalls on a latent wrong label that refuses correct edits.
 5. multi: split learners (by topic, failure, skill and at random) and
    a tree of them (depth 1 to 3, branching 2 or 3), reflection into
    memory; experiment 23, single against split learners at equal

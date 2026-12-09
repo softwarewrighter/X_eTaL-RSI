@@ -1,0 +1,248 @@
+## Learners: the learning procedures over Knowledge: solve, diagnose, edit, validate
+## Import it with an alias of your choice: "le:" u_se< "Learners".
+## Put libs/Learners/src on XETAL_PATH ("just path"); the reference is libs/Learners/docs.
+## Names with l: are exported; h: names are private to this file.
+##
+## Recursa (arXiv 2611.04035) improves its knowledge repository with a
+## learner: solve the learning tasks, diagnose a failure from its trace,
+## edit the repository, validate the edit on the failed tasks and a
+## sample of the passed, keep it only if nothing regresses. Here the
+## learner is fixed code and the repository is data (plan A1): an edit
+## is a matrix of Knowledge entries, a row each, six columns as
+## Knowledge's; a row with status 1 is added, a row with status 0
+## retires the active entries of the same kind, key and value.
+##
+## The diagnosis reads the failed task's answer against its reference
+## (learning tasks have references; held-out tasks are never shown) and
+## proposes the first edit that applies, in this order:
+##
+##   1. an extra document about another concept, found through a learned
+##      term: retire the entries that map its term to the task's concepts;
+##   2. a missed document under a term not searched: map the task's term
+##      and that term to one concept, labeled by the concept of the
+##      reference's documents;
+##   3. a miss or an extra explained by scope (a matter's group against a
+##      document's keywords): rule 1;
+##   4. an extra that a later version supersedes: rule 2.
+##
+## A diagnosis can be wrong: one in e (by the task's and the round's
+## numbers, deterministically) labels the concept as the next one, an
+## edit that fixes its task and breaks others. That is what validation
+## is for.
+
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+
+### Edits
+
+## `e_dit @`: an edit with no rows.
+## >> "le:" u_se< "Learners"
+## >> s_hape le:e_dit @
+## 0 6
+l:e_dit := { @ -> 0 6 r_eshape 0 }
+
+## `K a_pply E`: K with edit E: its status-0 rows retire the active
+## entries of the same kind, key and value; its status-1 rows are added
+## after the others.
+## >> "le:" u_se< "Learners"
+## >> "kn:" u_se< "Knowledge"
+## >> K := (kn:e_mpty @) kn:a_dd 1 5 2 0 1 1
+## >> kn:r_ows K le:a_pply 2 6 r_eshape 1 5 2 0 2 0 1 6 3 0 2 1
+## 1 5 2 0 1 0
+## 1 6 3 0 2 1
+l:a_pply := { (n, k, v, s, r, t) E ->
+  st := 6 s_elect_2 E
+  R := (w_here st = 0) s_elect E
+  A := (w_here st = 1) s_elect E
+  rk := h:k_ey (1 s_elect_2 R, 2 s_elect_2 R, 3 s_elect_2 R)
+  t2 := t * n_ot (h:k_ey (n, k, v)) m_ember? rk
+  (n c_at 1 s_elect_2 A, k c_at 2 s_elect_2 A, v c_at 3 s_elect_2 A, s c_at 4 s_elect_2 A, r c_at 5 s_elect_2 A, t2 c_at 6 s_elect_2 A)
+}
+
+## An entry's kind, key and value as one number.
+h:k_ey := { (n, k, v) -> (n * 10000) + (k * 100) + v }
+
+## The rows of E that change K: retirements of active entries, and
+## additions not already active.
+h:n_ew := { ((n, k, v, s, r, t), E) ->
+  on := (w_here t = 1) s_elect h:k_ey (n, k, v)
+  ke := h:k_ey (1 s_elect_2 E, 2 s_elect_2 E, 3 s_elect_2 E)
+  st := 6 s_elect_2 E
+  in := ke m_ember? on
+  (w_here ((st = 0) & in) | (st = 1) & n_ot in) s_elect E
+}
+
+### Diagnosis
+
+## `(K, D) d_iagnose (task, want, wrong, src, ver)`: the edit a diagnosis
+## proposes for task (a row of five) whose reference is want (1 or 0
+## per document), labeling a concept wrongly if wrong is 1; its rows
+## carry source src and version ver. An edit with no rows if nothing
+## applies (the task passes).
+## >> "le:" u_se< "Learners"
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> D := co:d_ocuments @
+## >> task := 1 d_rop r_avel 1 s_elect co:t_able co:t_asks @
+## >> (kn:e_mpty @, D) le:d_iagnose (task, D co:a_nswer task, 0, 1, 1)
+## 1 9 3 1 1 1
+## 1 7 3 1 1 1
+l:d_iagnose := { (K, (m, g, y, d, c, t, v, s, k)) (task, want, wrong, src, ver) ->
+  D := (m, g, y, d, c, t, v, s, k)
+  (got, trace) := (K, D) kn:s_olve task
+  E := (K, D) h:p_ropose (task, got, want, wrong, src, ver)
+  h:n_ew (K, E)
+}
+
+h:p_ropose := { (K, (m, g, y, d, c, t, v, s, k)) (task, got, want, wrong, src, ver) ->
+  (tt, gt) := (2 s_elect task, 3 s_elect task)
+  (en, ek, ev, es, er, et) := K
+  miss := want & n_ot got
+  extra := got & n_ot want
+  wc := (f_irst w_here want) s_elect c
+  cs := (w_here (en = 1) & (et = 1) & ek = tt) s_elect ev
+  xr := w_here extra & c != wc
+  xt := (f_irst xr c_at 1) s_elect t
+  ri := w_here (en = 1) & (et = 1) & (ek = xt) & ev m_ember? cs
+  z := t_ally ri
+  0 < t_ally xr ? o_\ (6 c_at z) r_eshape (z r_eshape 1) c_at (z r_eshape xt) c_at (ri s_elect ev) c_at (z r_eshape src) c_at (z r_eshape ver) c_at z r_eshape 0
+  S := K kn:s_earch tt
+  mt := w_here miss & n_ot t m_ember? S
+  td := (f_irst mt c_at 1) s_elect t
+  lb := 1 + (wrong + wc - 1) m_od 8
+  0 < t_ally mt ? 2 6 r_eshape 1 c_at tt c_at lb c_at src c_at ver c_at 1 1 c_at td c_at lb c_at src c_at ver c_at 1
+  sc := w_here (miss & (k != gt) & g = gt) | extra & g != gt
+  (0 < t_ally sc) & n_ot K kn:r_ule 1 ? 1 6 r_eshape 2 1 1 c_at src c_at ver c_at 1
+  vr := w_here extra & n_ot co:c_urrent (m, g, y, d, c, t, v, s, k)
+  (0 < t_ally vr) & n_ot K kn:r_ule 2 ? 1 6 r_eshape 2 2 1 c_at src c_at ver c_at 1
+  l:e_dit @
+}
+
+### Scoring
+
+## `(K, D) e_rrors (T, R)`: for each task of T (five columns) whose
+## references are the rows of R, the documents missed plus the extras.
+l:e_rrors := { (K, D) (T, R) ->
+  (h, mi, x) := ((K, D) kn:a_nswers T) co:s_core R
+  mi + x
+}
+
+## `i s_ubset T`: the tasks of T numbered i, five columns.
+## >> "le:" u_se< "Learners"
+## >> "co:" u_se< "Corpus"
+## >> (c, t, g, y, s) := 2 4 le:s_ubset co:t_asks @
+## >> t
+## 3 24
+l:s_ubset := { i (c, t, g, y, s) -> (i s_elect c, i s_elect t, i s_elect g, i s_elect y, i s_elect s) }
+
+## `(prices, K, D) t_okens T`: the tokens (input and output) of solving
+## the tasks T with a composed program (Knowledge's mode 2).
+l:t_okens := { (prices, K, D) T ->
+  M := (prices, K, D) kn:c_osts (2, T)
+  '+ r_/ (2 s_elect_2 M) + 3 s_elect_2 M
+}
+
+### Validation
+
+## `(prices, D, (TL, RL, TV, RV)) v_alidate (K, E, f, P, PV)`: whether
+## to keep edit E: learning task f (a number into TL) must have fewer
+## errors under K with E than under K, and none of the passed learning
+## tasks P nor the passed validation tasks PV (numbers into TV) may
+## fail. (keep, broken, tokens): broken counts the passed tasks E
+## breaks, tokens the solving it took.
+l:v_alidate := { (prices, D, (TL, RL, TV, RV)) (K, E, f, P, PV) ->
+  K2 := K l:a_pply E
+  fi := 1 r_eshape f
+  TF := fi l:s_ubset TL
+  RF := fi s_elect RL
+  e1 := (K, D) l:e_rrors (TF, RF)
+  e2 := (K2, D) l:e_rrors (TF, RF)
+  (b1, t1) := (prices, K2, D) h:b_reaks (TL, RL, P)
+  (b2, t2) := (prices, K2, D) h:b_reaks (TV, RV, PV)
+  broken := b1 + b2
+  ((('+ r_/ e2) < '+ r_/ e1) & broken = 0, broken, ((prices, K2, D) l:t_okens TF) + t1 + t2)
+}
+
+## How many of the tasks P of (T, R) fail under K, and the tokens of
+## solving them.
+h:b_reaks := { (prices, K, D) (T, R, P) ->
+  0 = t_ally P ? (0, 0)
+  TP := P l:s_ubset T
+  e := (K, D) l:e_rrors (TP, P s_elect R)
+  ('+ r_/ 0 < e, (prices, K, D) l:t_okens TP)
+}
+
+### The learner
+
+## `(D, prices, (b, s, e, w, check, dq)) r_ound (K, i, (TL, RL, TV, RV))`:
+## one round of the leaf learner, round i, on the learning tasks TL with
+## references RL: solve them all; diagnose up to b failed tasks (taken
+## in turn, from a place that moves with the round), one after another
+## on the repository as it stands, and decide on each edit by check:
+## 0 keep it; 1 validate it on its task and s passed learning tasks
+## (taken in turn); 2 also on every passed validation task (TV, with
+## references RV; solved at the round's start). A diagnosis is wrong
+## one time in e (0: never), which ones set by the task's number, the
+## round's and w. (K after, a row: proposed, kept, rejected,
+## kept that broke a validated task, tokens). A diagnosis costs the
+## prompt, dq tokens written, and the documents answered and
+## referenced, listed.
+l:r_ound := { (D, prices, (b, s, e, w, check, dq)) (K, i, (TL, RL, TV, RV)) ->
+  (p0, pe, pc, pd, pa, pq) := prices
+  pass := ((K, D) l:e_rrors (TL, RL)) = 0
+  F2 := h:t_urn (w_here n_ot pass, b, (i - 1) * b)
+  P2 := h:t_urn (w_here pass, s, (i - 1) * s)
+  PV := w_here (check = 2) & 0 = (K, D) l:e_rrors (TV, RV)
+  solve := ((prices, K, D) l:t_okens TL) + (check = 2) * (prices, K, D) l:t_okens TV
+  (K2, j, row) := (t_ally F2) '{ (Ka, j, acc) ->
+    f := j s_elect F2
+    task := r_avel f s_elect co:t_able TL
+    want := r_avel f s_elect RL
+    wrong := (e > 0) & 0 = ((f * 7) + (i * 3) + w) m_od 1 m_ax e
+    E := (Ka, D) l:d_iagnose (1 d_rop task, want, wrong, f, i)
+    (got, trace) := (Ka, D) kn:s_olve 1 d_rop task
+    dt := (p0 + pe * kn:p_rompt Ka) + dq + pd * ('+ r_/ got) + '+ r_/ want
+    some := 0 < t_ally E
+    (keep, broken, vt) := (prices, D, (TL, RL, TV, RV)) l:v_alidate (Ka, E, f, P2, PV)
+    kept := some & (check = 0) | keep
+    Kb := h:m_aybe (Ka, E, kept)
+    (Kb, j + 1, acc + some c_at kept c_at (some & n_ot kept) c_at (kept & broken > 0) c_at dt + (check > 0) * some * vt)
+  } p_ower (K, 1, 0 0 0 0 0)
+  (K2, row + 0 0 0 0 1 * solve)
+}
+
+## c items of L in turn, from place at (wrapping); all of L if c is at
+## least its length.
+h:t_urn := { (L, c, at) ->
+  z := t_ally L
+  z = 0 ? L
+  (1 + ((at + r_ange c m_in z) - 1) m_od z) s_elect L
+}
+
+## K with E if ok, else K.
+h:m_aybe := { (K, E, ok) ->
+  ok ? K l:a_pply E
+  K
+}
+
+## `(D, prices, config) l_earn (K, R, (TL, RL, TV, RV), (TH, RH))`: R
+## rounds of r_ound from K on the learning tasks, the held-out tasks TH
+## (with references RH) only scored, never shown: (K after, report). A
+## report row for the start (round 0), then one per round: round,
+## learning tasks answered exactly, held-out answered exactly, active
+## entries, edits proposed, kept, rejected, kept that broke a validated
+## task, regressions (learning tasks answered before the round and not
+## after), tokens spent.
+l:l_earn := { (D, prices, config) (K0, R, (TL, RL, TV, RV), (TH, RH)) ->
+  a_ll := { K -> '+ r_/ 0 = (K, D) l:e_rrors (TL, RL) }
+  h_eld := { K -> '+ r_/ 0 = (K, D) l:e_rrors (TH, RH) }
+  start := 0 c_at (a_ll K0) c_at (h_eld K0) c_at (kn:a_ctive K0) c_at 0 0 0 0 0 0
+  (K, i, rows) := R '{ (Ka, i, acc) ->
+    before := 0 = (Ka, D) l:e_rrors (TL, RL)
+    (Kb, row) := (D, prices, config) l:r_ound (Ka, i, (TL, RL, TV, RV))
+    after := 0 = (Kb, D) l:e_rrors (TL, RL)
+    reg := '+ r_/ before & n_ot after
+    (Kb, i + 1, acc c_at i c_at ('+ r_/ after) c_at (h_eld Kb) c_at (kn:a_ctive Kb) c_at (4 t_ake row) c_at reg c_at 5 s_elect row)
+  } p_ower (K0, 1, start)
+  (K, ((R + 1) c_at 10) r_eshape rows)
+}

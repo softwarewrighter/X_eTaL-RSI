@@ -1,0 +1,37 @@
+#!/usr/bin/env xetal
+## Learners in use: how strict validation stalls. A learner keeps an
+## edit only if no passed training or validation task breaks. After 5
+## rounds (seed 0, one diagnosis in four wrong) an early wrong diagnosis
+## has labeled two of concept 8's terms (22, 24) as concept 1. Nothing
+## exposes it; but the correct edits for concept 1's own terms would
+## join the two concepts, break passed tasks, and are refused. Run with
+## "just demo-lib Learners stall".
+
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+S := (TL, RL, TV, RV)
+prices := (400, 10, 40, 30, 3, 15)
+(K, r) := (D, prices, (4, 99, 4, 0, 2, 300)) le:l_earn (kn:e_mpty @, 5, S, (TH, RH))
+"rounds: round, training answered, held-out, entries, proposed, kept, rejected, kept that broke, regressions, tokens:"
+r
+"the entries (kind, key, value, source, version, status), then the key's true concept:"
+(kn:r_ows K) c_at_2 co:c_oncept 2 s_elect_2 kn:r_ows K
+pass := 0 = (K, D) le:e_rrors (TL, RL)
+PV := w_here 0 = (K, D) le:e_rrors (TV, RV)
+"each failed training task: the first row's term and label, the edit's rows, kept?, passed tasks it breaks:"
+m_ix '{ f ->
+  task := r_avel f s_elect co:t_able TL
+  E := (K, D) le:d_iagnose (1 d_rop task, r_avel f s_elect RL, 0, f, 6)
+  (keep, broken, vt) := (prices, D, S) le:v_alidate (K, E, f, w_here pass, PV)
+  f c_at (2 3 s_elect r_avel 1 s_elect E) c_at (t_ally E) c_at keep c_at broken
+} m_ap w_here n_ot pass

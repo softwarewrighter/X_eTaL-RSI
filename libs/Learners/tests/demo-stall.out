@@ -1,0 +1,42 @@
+rounds: round, training answered, held-out, entries, proposed, kept, rejected, kept that broke, regressions, tokens:
+0  1  4  0 0 0 0 0 0      0
+1  1  3  6 4 3 1 0 0  69828
+2  2  3 12 4 3 1 0 0  83433
+3  8  4 15 4 2 2 0 0  97689
+4 21  9 19 4 3 1 0 0 143306
+5 25 11 22 4 3 1 0 0 261833
+the entries (kind, key, value, source, version, status), then the key's true concept:
+1  9 3  1 1 1 3
+1  7 3  1 1 1 3
+1 24 1  3 1 1 8
+1 22 1  3 1 1 8
+1  6 2  4 1 1 2
+1  4 2  4 1 1 2
+1 21 7  5 2 1 7
+1 19 7  5 2 1 7
+1 23 8  7 2 1 8
+1 22 8  7 2 1 8
+1 17 6  8 2 1 6
+1 16 6  8 2 1 6
+2  1 1 11 3 1 1
+1  9 4 13 3 1 3
+1  8 4 13 3 1 3
+1 11 5 16 4 1 4
+1 10 5 16 4 1 4
+1  8 3 17 4 1 3
+2  2 1 19 4 1 1
+1 23 1  3 5 1 8
+1  5 2  4 5 1 2
+1 20 7  5 5 1 7
+each failed training task: the first row's term and label, the edit's rows, kept?, passed tasks it breaks:
+ 2  3 1 2 0 10
+ 6  1 1 2 0 10
+10 12 4 2 0  2
+12  2 1 2 0 10
+18 12 4 2 0  2
+20 10 4 2 0  4
+21  3 1 2 0 10
+29 18 6 1 1  0
+31  2 1 2 1  0
+35  1 1 2 0 10
+36 11 4 2 0  2
