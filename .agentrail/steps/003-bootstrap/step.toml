@@ -1,8 +1,9 @@
 number = 3
 slug = "bootstrap"
-status = "in-progress"
+status = "completed"
 description = "Saga 6 step 3: bootstrapping: a navigation index and practice tasks built fro..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T18:43:54"
-commits = []
+completed_at = "2026-12-09T11:11:14"
+commits = ["22fe544f4794664f69cac272800f0b4beb8016c6"]
