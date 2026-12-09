@@ -1,0 +1,1 @@
+Experiment 10 written into docs/report.md (H1, H5, H6, H7/H8 partly addressed; H4 and H8's structure comparison still open), the Exo, SIM and related pages, plan marks Saga 3 done; gate passes
