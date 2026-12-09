@@ -39,5 +39,12 @@ the guardian has six layers (plan A8), and every cost is counted:
 | 09 | coding harness | planned |
 | 10 | [small models](../../experiments/10-small-models/README.md): real local models propose the tools | done, live |
 
+Exo's two caveats, tested with real proposals (experiment 10): its
+capability threshold shows, and moves with compute a token (Ouro-1.4B
+proposes nothing usable below its trained 4 loops; Ouro-2.6B is usable
+at 2, and saves more at 4); and its default guardian, "it builds",
+lets a fluent model's worse tools run (Qwen3-1.7B), where the layered
+guardian keeps them out at a high price in reviews.
+
 The decisions and the full summary are in [plan.md](../plan.md); the
 results, hypothesis by hypothesis, in [report.md](../report.md).

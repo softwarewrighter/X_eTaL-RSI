@@ -11,6 +11,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-08
+
+- 18:36 `docs` Report on experiment 10 (Saga 3 step 4; Saga 3 done): docs/report.md covers experiments 01 to 07, 10 and 11; H1 (accepted if they build, every usable model beats the fixed harness, the best within 13% of the synthesizer's production), H5 (no proposal reaching the Guardian failed a structural layer; 28 of 66 greedy answers unusable before it; every rejection economic), H6 (the Guardian keeps a fluent model's worse tools out at the highest review cost), H7 and H8 partly addressed (a capability threshold that moves with Ouro's loop count; reasoning paid; counting beats every model; no unstructured arm, so H8's structure comparison is not run); across the experiments and the limits updated. The Exo page notes its two caveats tested; the SIM page and related.md point to the recording harness and what experiment 10 found.
+
 ## 2026-12-05
 
 - 18:54 `feat` Page 10 (Saga 3 step 3), the fifth live page: experiment 10 in the browser: a recording (11: six greedy, five sampled) and the number of guardian layers (1, it builds, to 6) chosen; fixed, synth and the model replayed by X_eTaL (cumulative tokens, totals); every answer with its status, tokens, seconds, verdict and the end of its reply; every recording at a glance. Native tests pin the command-line numbers (410960, 203280, 945100, 307560); browser-checked. Sampled recordings (temperature 0.6, seed 1; `sampled.xtl`, 4 claims checked): the Ouro models mostly answer without reasoning first (a third to a fiftieth of the tokens), Ouro-1.4B at 2 loops then answers 4 times in 11 (greedy, never), and wherever Ouro reasoned its way to an answer greedily its sampled tools save less (2.6B at 4 loops: production 282000 against 197280). scripts/record-models.sh takes a temperature a configuration.

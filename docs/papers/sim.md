@@ -27,5 +27,5 @@ report.
 
 What is not reproduced: the problem is a number computed from the
 journal, not a diagnosis a model writes, so matching a diagnosis to
-an entry is exact here. A model-written variant needs the real-model
-harness (Saga 3).
+an entry is exact here. A model-written variant would use the
+recording harness of experiment 10 (`tools/propose`).

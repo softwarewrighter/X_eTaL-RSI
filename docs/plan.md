@@ -246,7 +246,7 @@ included.
 6. report [DONE]: `docs/report.md`: what the experiments show, hypothesis by
    hypothesis, negative results and limits included.
 
-## Saga 3 -- models  [IN PROGRESS]
+## Saga 3 -- models  [DONE 2026-12-08]
 
 Real local models propose the tools, recorded once and replayed
 (A3): a host harness (Rust, in this repository) asks a model served by
@@ -282,7 +282,10 @@ harness belong in `../X_eTaL-extensions`.
    reply; the sampled recordings (temperature 0.6: Ouro mostly skips
    its reasoning, and its tools get worse) in `sampled.xtl` and on the
    page.
-4. report: `docs/report.md`, the papers' pages and the README.
+4. report [DONE]: experiment 10 in `docs/report.md` (H1, H5, H6, H7
+   and H8: a threshold that moves with compute a token; H4 and H8's
+   structure comparison still need an unstructured arm), the Exo, SIM
+   and related-work pages.
 
 ## Saga 4 -- explorer  [PROPOSED]
 

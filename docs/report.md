@@ -1,4 +1,4 @@
-# Report: experiments 01 to 07 and 11
+# Report: experiments 01 to 07, 10 and 11
 
 What the deterministic experiments in this repository show about
 self-improving harnesses, hypothesis by hypothesis, negative results
@@ -27,9 +27,13 @@ Enables Continual Recursive Self-Improvement",
 [arXiv 2611.18856](https://arxiv.org/abs/2611.18856)).
 
 These are simulations. They show the mechanics and the economics of
-self-improvement in a world where they can be measured exactly; they
-are not evidence that a model would propose or benefit from such
-changes.
+self-improvement in a world where they can be measured exactly. In all
+but one, a scripted synthesizer proposes the changes, so they are not
+evidence that a model would propose or benefit from them. Experiment
+10 is the exception: real local models (Ouro-1.4B and -2.6B, a looped
+model run at 1 to 4 loops, and a stock Qwen3-1.7B) proposed the tools,
+once each, recorded and replayed through the same loop and Guardian.
+The world, the expert doing the work and the prices stay simulated.
 
 | # | Experiment | Its finding in one line |
 | - | ---------- | ----------------------- |
@@ -40,6 +44,7 @@ changes.
 | 05 | [specialization cost](../experiments/05-specialization-cost/README.md) | improvement pays only past a break-even in reuse; a rent-or-buy rule bounds the loss |
 | 06 | [transfer](../experiments/06-transfer/README.md) | general tools transfer to near work, specific ones nowhere, nothing to far work |
 | 07 | [guardian](../experiments/07-guardian/README.md) | layered checks stop each defect at its own layer; "it builds" lets them through |
+| 10 | [small models](../experiments/10-small-models/README.md) | small local models can propose tools that save, given enough compute a token; the fluent control proposes worse ones; counting still beats every model |
 | 11 | [self-improving memory](../experiments/11-self-improving-memory/README.md) | a record of attempts by problem pays on recurring work, mostly in reviews not rerun; an entry's context cuts both ways |
 
 ## Hypotheses
@@ -61,7 +66,11 @@ times the fixed harness on work that never recurs). An optimizer that
 remembers what it tried is one way to reuse it: on a target whose
 recipes partly recur, only the arms with a record of their attempts
 spent less than never revising (11: 447400 against 468000; starting
-cold 534360).
+cold 534360). With real models proposing the tools (10), accepted if
+they build, every model with a usable answer beat the fixed harness
+(203280 to 307560 against 336000), and every task was still done; the
+best, Ouro-2.6B at 4 loops, came within 13% of the synthesizer's
+production (197280 against 173880). Guarded, none did, as in 03.
 
 ### H2 Learned policies transfer
 
@@ -97,8 +106,9 @@ the tower of improvers but does not remove the choice.
 
 **Not measured.** The policies here are small integer arrays (a tool
 table, a five- or six-number optimizer), and every metric is an array
-expression over the journal, but no model read or edited them, so
-there is nothing to count yet (Saga 3).
+expression over the journal. In experiment 10 the models read the
+work and wrote a tool as action names, not as X_eTaL, and only one
+representation was tried, so there is still nothing to compare.
 
 ### H5 Types and purity cut defective revisions
 
@@ -106,7 +116,14 @@ there is nothing to count yet (Saga 3).
 construction, and the guardian's first layers stop malformed and
 over-capable tables before anything runs (07: an unknown op code at
 layer 1, an unsupervised delivery at layer 2). Whether types reduce
-how often a model proposes defects needs a model (Saga 3).
+how often a model proposes defects needs a model. Experiment 10 had
+one, and no proposal that reached the Guardian failed its structural
+layers (1 to 3): the fixed vocabulary moved the defects earlier, into
+answers the parser could not use (28 of 66 greedy answers: unknown
+actions, mostly reasoning cut off at the token limit, a tool weighed
+rather than chosen). Every rejection of a well-formed tool was
+economic (layers 5 and 6). Without an unstructured arm this is not a
+rate either.
 
 ### H6 Stronger guardians pay for their cost
 
@@ -119,12 +136,44 @@ In tokens, reviews cost more than the production they protected (07:
 fewest tokens). A guardian can also be wrong the other way: judged on
 a fixed held-out set it rejected the adaptation to shifted work (07).
 The review's cost relative to the work it guards is what decides H6
-in tokens; here the work between revisions is small.
+in tokens; here the work between revisions is small. Real proposals
+(10) sharpen it: the guardian kept the stock Qwen3's tools out of
+production (253440 guarded, 295560 accepted if they build), but
+reviewing its many bad proposals cost 675160 tokens, the most of any
+arm; for Ouro-2.6B at 4 loops it accepted the tools "it builds" did,
+and production was the same (197280). The guardian's worth grows with
+how often the proposer is wrong, and so does its bill.
 
 ### H7 Specialization partly makes up for a weaker model; H8 structured policies lower the capability needed to self-improve
 
-**Not tested.** Both need models of different sizes (experiment 10,
-Saga 3).
+**Partly addressed: a threshold shows, and it moves with compute a
+token.** In experiment 10 the models improve the harness; the work is
+still done by the scripted expert, so H7 as stated (a weak model doing
+the work) is not tested. As proposers, given a window of recent work
+in a fixed vocabulary of nine actions:
+
+- Ouro-1.4B gave nothing usable at 1 or 2 loops (every answer ran to
+  the 4096-token limit) and 7 usable tools in 11 at 4, its trained
+  depth. Ouro-2.6B was usable at 2 loops (10 of 11), and at 4 it
+  followed the shifting work a batch sooner and saved the most of any
+  model, at 2.5 times the time. Exo's capability threshold appears
+  here as a property of compute a token as well as of size.
+- The stock Qwen3-1.7B answered every time, in the right form, and
+  most of its tools made things worse: fluency is not the capability
+  that matters.
+- Reasoning paid: sampled at temperature 0.6, the Ouro models mostly
+  answered without reasoning, in under a third, at most, of the tokens,
+  and wherever they had reasoned greedily their sampled tools saved
+  less.
+- No model beat the synthesizer, which counts the journal's sequences
+  (179880 accepted if it builds, against 203280 for the best model).
+  Where the best tool is a counted n-gram, counting is cheaper than
+  reading.
+
+H8 needs the same models with and without the structure (free-form
+code, or no fixed vocabulary); that comparison is not run. One prompt,
+one recording a configuration and temperature, and one seed: the
+spread is unknown.
 
 ## Across the experiments
 
@@ -147,6 +196,10 @@ Saga 3).
   tokens an attempt and more than it saved at 3000. A capped record
   forgot a route and spent 10% more (11). What to keep, like what
   tools to keep in the prompt (02), depends on prices and recurrence.
+- **A model is one more proposer.** Recorded once and replayed, real
+  proposals went through the same loop, Guardian and cost meter as the
+  synthesizer's, deterministically (10). The proposer's quality moved
+  production; its error rate moved the cost of review.
 - **Policy as data works without `execute`.** Tools, optimizers and
   context rules were all arrays read by fixed code; the guardian, the
   journal and the cost meter stayed out of the policy's reach (plan
@@ -156,17 +209,21 @@ Saga 3).
 
 - One small, deterministic world, a scripted model that is always
   right, and costs that are assumptions (shown in each program).
-- Candidates come from a fixed synthesizer, not a model; the defective
-  ones in experiment 07 were written by hand.
+- Candidates come from a fixed synthesizer, except in experiment 10;
+  the defective ones in experiment 07 were written by hand.
+- Experiment 10's models propose one tool before each batch, from one
+  prompt, recorded once a configuration; the work is still the
+  scripted expert's, and the world's prices are not the local models'.
 - At this scale a review costs as much as several batches of work, so
   results about verification would shift with more work between
   revisions.
-- H4, H5, H7 and H8 need a model in the loop: Saga 3.
+- H4 and H8 need a model writing X_eTaL policies, against an
+  unstructured arm; H5's rate needs the same.
 - Experiment 11's problem is a number read from the journal, matched
   exactly; SIM's is a hypothesis a model writes and matches, and a
   wrong match is a failure this world cannot have.
 
 ## Live pages
 
-Experiments 01, 04, 05 and 11 run in the browser, computed by the same
+Experiments 01, 04, 05, 10 and 11 run in the browser, computed by the same
 X_eTaL programs: <https://softwarewrighter.github.io/X_eTaL-RSI/>.

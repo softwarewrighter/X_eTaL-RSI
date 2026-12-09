@@ -243,8 +243,10 @@ tool-policy change could move any of these results".
 Here: that harness is the natural host for Saga 3 (models), and its
 note about prompt and tool-policy changes is exactly what experiment 10
 measures. Exo found that small models gained little from adapting their
-harness; experiment 10 asks whether constrained X_eTaL policies lower
-that threshold.
+harness; in experiment 10 the threshold showed and moved with compute
+a token (Ouro's loop count), and a fluent stock model proposed tools
+that made things worse. Whether constrained X_eTaL policies lower the
+threshold needs an unstructured arm, not yet run.
 
 ## What this repository adds
 
