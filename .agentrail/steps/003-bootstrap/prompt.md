@@ -1,0 +1,1 @@
+Saga 6 step 3: bootstrapping: a navigation index and practice tasks built from the corpus; experiment 21 (the paper: search cost falls, accuracy barely moves).

@@ -1,0 +1,8 @@
+number = 2
+slug = "solver"
+status = "pending"
+description = "Saga 6 step 2: a Knowledge library (entries as columns with source, version a..."
+role = "production"
+context_files = []
+created_at = "2026-12-08T18:43:54"
+commits = []

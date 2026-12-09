@@ -1,0 +1,1 @@
+Saga 6 step 2: a Knowledge library (entries as columns with source, version and status) and a scripted solver whose search and inclusion depend on it, turns and context tokens counted; experiment 20: one call per operation against a composed program.

@@ -1,0 +1,1 @@
+Saga 6 step 1: a Corpus library (libs/Corpus): a fictional firm as columns (matters, practice groups, documents with type, date, version and the version each supersedes, concepts written under several terms) and tasks with exact answer sets computed from it, split into training, validation and held-out tasks; tests, types, docs, demo.

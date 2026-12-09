@@ -13,6 +13,7 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 
 ## 2026-12-08
 
+- 18:45 `chore` Saga 3 (models) archived; Saga 6 (recursa) started: corpus, solver, bootstrap, learner, multi, page-report.
 - 18:36 `docs` Report on experiment 10 (Saga 3 step 4; Saga 3 done): docs/report.md covers experiments 01 to 07, 10 and 11; H1 (accepted if they build, every usable model beats the fixed harness, the best within 13% of the synthesizer's production), H5 (no proposal reaching the Guardian failed a structural layer; 28 of 66 greedy answers unusable before it; every rejection economic), H6 (the Guardian keeps a fluent model's worse tools out at the highest review cost), H7 and H8 partly addressed (a capability threshold that moves with Ouro's loop count; reasoning paid; counting beats every model; no unstructured arm, so H8's structure comparison is not run); across the experiments and the limits updated. The Exo page notes its two caveats tested; the SIM page and related.md point to the recording harness and what experiment 10 found.
 
 ## 2026-12-05

@@ -246,7 +246,7 @@ included.
 6. report [DONE]: `docs/report.md`: what the experiments show, hypothesis by
    hypothesis, negative results and limits included.
 
-## Saga 3 -- models  [NEXT]
+## Saga 3 -- models  [DONE 2026-12-08]
 
 Real local models propose the tools, recorded once and replayed
 (A3): a host harness (Rust, in this repository) asks a model served by
@@ -261,6 +261,31 @@ loop count is a compute dial), served by a llama.cpp built from the
 unmerged Ouro support (ggml-org/llama.cpp PR 29823), and a stock
 Qwen3-1.7B as the control. The native parts of a live (not replayed)
 harness belong in `../X_eTaL-extensions`.
+
+1. record [DONE]: Evolve's `r_eplay` (a table of proposed tools, a row
+   per batch, reviewed in place of the synthesizer's); experiment 10's
+   prompts (`traces.xtl`: the window of each revision, the same for
+   every arm because tools never change the ops); the recording
+   harness `tools/propose` (Rust: prompt, llama-server at temperature
+   0 and seed 1, the answer's `TOOL:` line parsed into op codes, the
+   whole exchange kept as JSON lines) and `scripts/record-models.sh`;
+   recordings of Ouro-1.4B at 1, 2 and 4 loops, Ouro-2.6B at 2 and 4,
+   and Qwen3-1.7B in `experiments/10-small-models/rec/` (llama.cpp branch
+   pr-29823-ouro at 3b6e334e4, Q8_0, an M1 Max; about 75 minutes).
+2. small-models [DONE]: experiment 10: the recordings replayed beside the
+   fixed harness and the synthesizer, guarded and accepted if they
+   build; usable answers, accepted tools, tokens, the model's own
+   tokens and time, the loop count as a compute dial; checked claims.
+3. page-10 [DONE]: experiment 10's live page: the recording and the
+   number of guardian layers chosen, fixed, synth and the model replayed
+   in the browser, every answer with its verdict and the end of its
+   reply; the sampled recordings (temperature 0.6: Ouro mostly skips
+   its reasoning, and its tools get worse) in `sampled.xtl` and on the
+   page.
+4. report [DONE]: experiment 10 in `docs/report.md` (H1, H5, H6, H7
+   and H8: a threshold that moves with compute a token; H4 and H8's
+   structure comparison still need an unstructured arm), the Exo, SIM
+   and related-work pages.
 
 ## Saga 4 -- explorer  [PROPOSED]
 
@@ -315,7 +340,7 @@ A model-written variant (the proposer names the problem in words and
 decides which entry a diagnosis matches, as in the paper) belongs to
 Saga 3's host harness.
 
-## Saga 6 -- recursa  [PROPOSED]
+## Saga 6 -- recursa  [IN PROGRESS]
 
 Recursa (Zhu, Lin, Shi, Lin, Zhou, Alibaba, "Recursa: Toward
 Recursively Self-Improving Foundation Model Systems",

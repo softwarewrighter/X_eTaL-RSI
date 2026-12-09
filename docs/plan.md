@@ -340,7 +340,7 @@ A model-written variant (the proposer names the problem in words and
 decides which entry a diagnosis matches, as in the paper) belongs to
 Saga 3's host harness.
 
-## Saga 6 -- recursa  [PROPOSED]
+## Saga 6 -- recursa  [IN PROGRESS]
 
 Recursa (Zhu, Lin, Shi, Lin, Zhou, Alibaba, "Recursa: Toward
 Recursively Self-Improving Foundation Model Systems",
