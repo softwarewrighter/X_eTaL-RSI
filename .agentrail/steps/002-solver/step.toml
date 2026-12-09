@@ -1,8 +1,9 @@
 number = 2
 slug = "solver"
-status = "in-progress"
+status = "completed"
 description = "Saga 6 step 2: a Knowledge library (entries as columns with source, version a..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T18:43:54"
-commits = []
+completed_at = "2026-12-09T09:26:20"
+commits = ["265e305957965773ca4c18493f8dd09543cfe795"]

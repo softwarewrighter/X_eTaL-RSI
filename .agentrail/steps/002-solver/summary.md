@@ -1,0 +1,1 @@
+Knowledge library (kn:: repository columns, scripted solver with trace, costs per call and composed) and experiment 20 (composed reads 1/5 the input tokens, 1/15 at long results, 2 turns vs 6.6; 7 to 60 of 60 by knowledge; synonyms alone worse than none on held-out); gate passes
