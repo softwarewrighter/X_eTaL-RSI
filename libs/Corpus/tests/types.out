@@ -3,6 +3,7 @@ l:t_erms : Int -> Int
 l:d_ocuments : Num a => Unit -> (Int, Int, Int, Int, Int, Int, a, Int, Int)
 l:c_urrent : (Any b, Any c, Any d, Any e, Any f, Any g, Any h, Truthy i) => (a, b, c, d, e, f, g, Int, h) -> i
 l:t_asks : Unit -> (Int, Int, Int, Int, Int)
+l:p_ractice : Num a => Int -> (Int, Int, Int, Int, a)
 l:a_nswer : (Num b, Any c, Any d, Any e, Any f, Truthy g) => (a, b, b, c, b, d, e, Int, f) -> b -> g
 l:t_ruth : (Num b, Any c, Any d, Any e, Any f, Truthy g) => (a, b, b, c, b, d, e, Int, f) -> (b, b, b, b, b) -> g
 l:s_core : Truthy a => a -> a -> (Int, Int, Int)

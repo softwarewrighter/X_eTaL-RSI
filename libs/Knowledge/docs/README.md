@@ -22,9 +22,9 @@ kind  key  value  source  version  status
 
 | Column | What |
 | ------ | ---- |
-| kind | 1 a term, 2 a rule |
-| key | a term: the term; a rule: its number |
-| value | a term: the concept it names; a rule: 1 on, 0 off |
+| kind | 1 a term, 2 a rule, 3 an index line from the engagement records, 4 an index line read off the documents' keywords |
+| key | a term: the term; a rule: its number; an index line: a practice group |
+| value | a term: the concept it names; a rule: 1 on, 0 off; kind 3: a matter of the group; kind 4: a document listed under the group |
 | source | the task the entry was learned from (0: given) |
 | version | the repository version that added it |
 | status | 1 active, 0 retired (nothing is removed) |
@@ -37,6 +37,9 @@ kind  key  value  source  version  status
 The solver is fixed code over Corpus's firm. What it searches for and
 what it keeps depend only on the active entries:
 
+0. with an index (kind 3 or 4), a read of its lines for the task's
+   group; every search after it is only within the matters or
+   documents those lines list;
 1. a search for the task's term, and for every term an entry maps to
    the same concept (one search each);
 2. a scope filter, by practice group if rule 1 is on, else by
@@ -53,6 +56,10 @@ What it costs is priced, not measured: `prices` is (prompt, entry,
 call, listed, answered, step), the tokens of a prompt's base, of each
 active entry in it, of a call, of a document listed in a result, of a
 document named in the answer, of an operation in a composed program.
+An index is not in the prompt (only terms and rules are, `p_rompt`): it
+is read, a group at a time, as an operation. `r_egistry` and
+`s_urface` bootstrap the two indexes from the corpus.
+
 Mode 1, one call per operation (ReAct): every result enters the
 context and every turn reads all that came before. Mode 2, a composed
 program (Recursa's REPL): one turn writes the program, one reads only
@@ -66,8 +73,14 @@ its final result and answers.
 | `K kn:a_dd row` | `(...) -> Int -> (...)` | K with one entry (six Ints) after its others |
 | `kn:s_ize K` | `(...) -> Int` | entries, active or not |
 | `kn:a_ctive K` | `(...) -> Int` | active entries |
+| `kn:p_rompt K` | `(...) -> Int` | active terms and rules: what the prompt carries |
+| `K kn:j_oin E` | `(...) -> (...) -> (...)` | K with E's entries after its own |
 | `kn:r_ows K` | `(...) -> Int` | the repository as a matrix, an entry a row |
 | `kn:g_iven @` | `Unit -> (...)` | every entry the solver can use: the 24 terms, then rules 1 and 2 |
+| `kn:r_egistry D` | `docs -> (...)` | a navigation index from the engagement records: a line per matter under its group (12) |
+| `kn:s_urface D` | `docs -> (...)` | an index read off the keywords: a line per document under the group they name (120) |
+| `K kn:h_as kind` | `(...) -> Int -> Int` | 1 if an active entry is of that kind |
+| `K kn:l_ookup (kind, key)` | `(...) -> (Int, Int) -> Int` | the values of the active entries of that kind under key |
 | `K kn:s_earch term` | `(...) -> Int -> Int` | the terms searched when a task names term |
 | `K kn:r_ule x` | `(...) -> Int -> Int` | 1 if rule x is on |
 | `(K, D) kn:s_olve task` | `(...) -> Int -> (Int, Int)` | the documents answered (1 or 0 each) and the trace |
@@ -95,6 +108,20 @@ versions), then the truth:
 4 4 4 8 7
       w_here D co:a_nswer task
 2 4 16 66 75 82 97
+```
+
+With the records' index joined to the given entries, task 1's answer is
+the same, the read of group 2's three matters comes first, and the
+searches list fewer documents; with the keywords' index, task 3 loses
+a document whose keywords name another group:
+
+```
+      t3
+3 1 4 3 8 7
+      w_here g4
+78 95 120
+      w_here g5
+78 95
 ```
 
 ## Demos

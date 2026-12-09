@@ -13,10 +13,13 @@
 ## kind 1, a term: key names concept value (a synonym the solver then
 ## searches for); kind 2, a rule: rule key is on if value is 1 (rule 1:
 ## scope from the matter's practice group, not a document's keywords;
-## rule 2: current versions only). source is the task the entry was
-## learned from (0: given), version the repository version that added
-## it, status 1 active, 0 retired. Nothing is removed: an entry is
-## retired.
+## rule 2: current versions only); kind 3, a navigation index line:
+## group key's matters include matter value (from the engagement
+## records); kind 4, an index line read off the documents' keywords:
+## group key's documents include document value. source is the task
+## the entry was learned from (0: given), version the repository
+## version that added it, status 1 active, 0 retired. Nothing is
+## removed: an entry is retired.
 ##
 ## The solver is fixed code (Corpus's firm): its search and what it
 ## includes depend only on the active entries. With none it searches
@@ -48,12 +51,24 @@ l:a_dd := { (n, k, v, s, r, t) row ->
 ## `s_ize K`: the number of entries, active or not.
 l:s_ize := { (n, k, v, s, r, t) -> t_ally n }
 
-## `a_ctive K`: the number of active entries (what the solver's prompt
-## carries).
+## `a_ctive K`: the number of active entries.
 ## >> "kn:" u_se< "Knowledge"
 ## >> kn:a_ctive ((kn:e_mpty @) kn:a_dd 1 5 2 0 1 1) kn:a_dd 2 1 1 0 1 0
 ## 1
 l:a_ctive := { (n, k, v, s, r, t) -> '+ r_/ t = 1 }
+
+## `p_rompt K`: the number of active terms and rules, what the solver's
+## prompt carries (an index is not in the prompt: it is read, a group
+## at a time, when a task needs it).
+## >> "kn:" u_se< "Knowledge"
+## >> kn:p_rompt ((kn:e_mpty @) kn:a_dd 1 5 2 0 1 1) kn:a_dd 3 1 1 0 1 1
+## 1
+l:p_rompt := { (n, k, v, s, r, t) -> '+ r_/ (t = 1) & n < 3 }
+
+## `K j_oin E`: K with E's entries after its own.
+l:j_oin := { (n, k, v, s, r, t) (n2, k2, v2, s2, r2, t2) ->
+  (n c_at n2, k c_at k2, v c_at v2, s c_at s2, r c_at r2, t c_at t2)
+}
 
 ## `r_ows K`: the repository as a matrix, an entry a row.
 l:r_ows := { (n, k, v, s, r, t) -> o_\ (6 c_at t_ally n) r_eshape n c_at k c_at v c_at s c_at r c_at t }
@@ -69,7 +84,49 @@ l:g_iven := { @ ->
   (((24 r_eshape 1) c_at 2 2), i c_at 1 2, (co:c_oncept i) c_at 1 1, 26 r_eshape 0, 26 r_eshape 1, 26 r_eshape 1)
 }
 
+### Bootstrapping
+
+## `r_egistry D`: a navigation index from the engagement records:
+## a line (kind 3) per matter, under its practice group, given
+## (source 0, version 1, active).
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> 1 2 3 4 5 s_elect kn:r_ows kn:r_egistry co:d_ocuments @
+## 3 1 1 0 1 1
+## 3 2 2 0 1 1
+## 3 3 3 0 1 1
+## 3 4 4 0 1 1
+## 3 1 5 0 1 1
+l:r_egistry := { (m, g, y, d, c, t, v, s, k) ->
+  ms := r_ange 'm_ax r_/ m
+  gs := m_ix '{ x -> (f_irst w_here m = x) s_elect g } m_ap ms
+  z := t_ally ms
+  ((z r_eshape 3), gs, ms, z r_eshape 0, z r_eshape 1, z r_eshape 1)
+}
+
+## `s_urface D`: an index read off the documents themselves: a line
+## (kind 4) per document, under the group its keywords name.
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> kn:s_ize kn:s_urface co:d_ocuments @
+## 120
+l:s_urface := { (m, g, y, d, c, t, v, s, k) ->
+  z := t_ally m
+  ((z r_eshape 4), k, r_ange z, z r_eshape 0, z r_eshape 1, z r_eshape 1)
+}
+
 ### Reading it
+
+## `K h_as kind`: 1 if any active entry is of that kind.
+l:h_as := { (n, k, v, s, r, t) kind -> 0 < '+ r_/ (n = kind) & t = 1 }
+
+## `K l_ookup (kind, key)`: the values of the active entries of that
+## kind under key (an index's lines for one group).
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> (kn:r_egistry co:d_ocuments @) kn:l_ookup (3, 2)
+## 2 6 10
+l:l_ookup := { (n, k, v, s, r, t) (kind, key) -> (w_here (n = kind) & (t = 1) & k = key) s_elect v }
 
 ## `K s_earch term`: the terms the solver searches for when a task
 ## names term: the term itself, then every term an active entry maps to
@@ -93,7 +150,9 @@ l:r_ule := { (n, k, v, s, r, t) x -> 0 < '+ r_/ (n = 2) & (t = 1) & (k = x) & v 
 
 ## `(K, D) s_olve task`: the scripted solver on one task (a row of five,
 ## Corpus's): the documents it answers (1 or 0 each) and its trace, the
-## size of each operation's result in order: a search for each term,
+## size of each operation's result in order: a read of each index it
+## has (its lines for the task's group), after which every search is
+## only within what the index lists; a search for each term,
 ## the scope filter, the version filter (only if rule 2 is on) and the
 ## type filter (only if the task names a type).
 ## >> "kn:" u_se< "Knowledge"
@@ -109,11 +168,16 @@ l:s_olve := { (K, (m, g, y, d, c, t, v, s, k)) task ->
   S := K l:s_earch tt
   byg := K l:r_ule 1
   cur := K l:r_ule 2
-  scoped := (t m_ember? S) & (byg * g = gt) + (1 - byg) * k = gt
+  im := K l:h_as 3
+  ik := K l:h_as 4
+  IM := K l:l_ookup (3, gt)
+  IK := K l:l_ookup (4, gt)
+  within := ((im = 0) | m m_ember? IM) & (ik = 0) | (r_ange t_ally m) m_ember? IK
+  scoped := (t m_ember? S) & within & (byg * g = gt) + (1 - byg) * k = gt
   versioned := scoped & (cur = 0) | co:c_urrent (m, g, y, d, c, t, v, s, k)
   typed := versioned & (yt = 0) | y = yt
-  hits := m_ix '{ x -> '+ r_/ t = x } m_ap S
-  (typed, hits c_at ('+ r_/ scoped) c_at (cur t_ake '+ r_/ versioned) c_at (yt != 0) t_ake '+ r_/ typed)
+  hits := m_ix '{ x -> '+ r_/ within & t = x } m_ap S
+  (typed, (im t_ake t_ally IM) c_at (ik t_ake t_ally IK) c_at hits c_at ('+ r_/ scoped) c_at (cur t_ake '+ r_/ versioned) c_at (yt != 0) t_ake '+ r_/ typed)
 }
 
 ## `(K, D) a_nswers T`: the solver's answer to every task, a row per
@@ -131,7 +195,7 @@ l:a_nswers := { (K, D) (tc, tt, tg, ty, ts) ->
 ## `(prices, K) c_ost (mode, trace, n)`: (turns, input tokens, output
 ## tokens) for one task whose trace is trace and whose answer lists n
 ## documents. prices is (prompt, entry, call, listed, answered,
-## step): a prompt's base tokens, each active entry's tokens in it, a
+## step): a prompt's base tokens, each active term's or rule's tokens in it, a
 ## call's tokens, a document's in a result, a document's in the answer,
 ## an operation's in a composed program. Mode 1, one call per
 ## operation: every result enters the context, and every turn reads
@@ -143,7 +207,7 @@ l:a_nswers := { (K, D) (tc, tt, tg, ty, ts) ->
 ## >> ((400, 10, 40, 30, 3, 15), kn:e_mpty @) kn:c_ost (2, 12 2, 2)
 ## 2 930 76
 l:c_ost := { ((p0, e, c, d, a, q), K) (mode, trace, n) ->
-  P := p0 + e * l:a_ctive K
+  P := p0 + e * l:p_rompt K
   ops := t_ally trace
   prog := c + q * ops
   mode = 2 ? 2 c_at ((2 * P) + prog + d * n) c_at prog + a * n

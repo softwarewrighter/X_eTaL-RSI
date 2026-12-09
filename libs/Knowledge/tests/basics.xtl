@@ -54,3 +54,25 @@ TR := D co:t_ruth T
 '+ r_/ ((G, D) kn:a_nswers T) co:p_asses TR
 '+ r_/ (p, G, D) kn:c_osts (1, T)
 '+ r_/ (p, G, D) kn:c_osts (2, T)
+"bootstrapping: the records' index (12 lines, kind 3) and the keywords' (120, kind 4); group 2's lines:"
+IR := kn:r_egistry D
+IS := kn:s_urface D
+(kn:s_ize IR) c_at kn:s_ize IS
+(1 2 3 s_elect kn:r_ows IR)
+IR kn:l_ookup (3, 2)
+t_ally IS kn:l_ookup (4, 2)
+"joined to all: the prompt carries the terms and rules only, not the index:"
+GR := G kn:j_oin IR
+(kn:s_ize GR) c_at (kn:a_ctive GR) c_at kn:p_rompt GR
+(GR kn:h_as 3) c_at (GR kn:h_as 4) c_at G kn:h_as 3
+"task 1 with all and the records' index: the same answer, the index read first, searches within it:"
+(g3, t3) := (GR, D) kn:s_olve task
+w_here g3
+t3
+"task 3 with all, then with the keywords' index too: a document whose keywords name another group is hidden:"
+task3 := 1 d_rop r_avel 3 s_elect co:t_able T
+(g4, t4) := (G, D) kn:s_olve task3
+w_here g4
+(g5, t5) := (G kn:j_oin IS, D) kn:s_olve task3
+w_here g5
+t5

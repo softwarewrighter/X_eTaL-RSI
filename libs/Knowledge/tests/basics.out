@@ -40,3 +40,20 @@ every task: answered exactly with nothing and with all; total costs of the 60 bo
 60
 394 484920 13873
 120 91740 7923
+bootstrapping: the records' index (12 lines, kind 3) and the keywords' (120, kind 4); group 2's lines:
+12 120
+3 1 1 0 1 1
+3 2 2 0 1 1
+3 3 3 0 1 1
+2 6 10
+35
+joined to all: the prompt carries the terms and rules only, not the index:
+38 38 26
+1 0 0
+task 1 with all and the records' index: the same answer, the index read first, searches within it:
+2 4 16 66 75 82 97
+3 1 4 3 8 7
+task 3 with all, then with the keywords' index too: a document whose keywords name another group is hidden:
+78 95 120
+78 95
+26 1 2 1 4 3 2

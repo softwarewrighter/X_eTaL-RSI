@@ -1,0 +1,38 @@
+Experiment 21: Bootstrap
+index lines (records, keywords) and a group's lines (records, keywords, for group 1):
+12 120
+3 26
+tasks answered exactly, of 60 then of 12 held-out (none, + records, + keywords; all, + records, + keywords):
+ 7  4
+ 9  4
+ 7  4
+60 12
+60 12
+37  9
+lines listed by reads and searches over the 60 tasks:
+425 322 1982 992 503 2155
+a call per operation: turns and input tokens over the 60 tasks; then composed:
+214 138430
+274 167480
+274 345860
+394 484920
+454 480520
+454 802780
+120 55410
+120 56160
+120 56310
+120 91740
+120 92640
+120 91950
+practice tasks drawn, dropped as asking what a held-out task asks, kept:
+40 7 33
+practice tasks answered exactly (none, all 26 entries):
+6 33
+ok: the records' index cuts what searches list, with no knowledge and with all 26 entries
+ok: with all 26 entries the records' index changes no answer
+ok: with all 26 entries the records' index cuts a call per operation's input tokens
+ok: an index read off the keywords costs answers once the solver scopes by the matter's group: it hides documents whose keywords name another group
+ok: with no knowledge the keywords' index changes no answer: the solver scopes by keywords anyway
+ok: no practice task kept asks what a held-out task asks
+ok: an index read off the keywords lists more than no index at all: a group's lines are a quarter of the corpus
+7 checks, all passed

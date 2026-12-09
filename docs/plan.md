@@ -372,9 +372,14 @@ skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
    composed program. Composed reads a fifth of the input tokens (a
    fifteenth at 300 tokens a listed document) in 2 turns a task; the
    synonyms alone answer fewer held-out tasks than nothing.
-3. bootstrap: a navigation index and practice tasks from the corpus;
-   experiment 21 (the paper: search cost falls, accuracy barely
-   moves).
+3. bootstrap [DONE]: a navigation index and practice tasks from the
+   corpus (Knowledge's `r_egistry` and `s_urface`, Corpus's
+   `p_ractice`); experiment 21. The records' index halves what
+   searches list with all entries and changes no answer (the paper),
+   but the tokens barely move (the read is a turn); an index read off
+   the keywords lists more than none and, once scope is learned, costs
+   23 of 60 tasks; practice tasks asking what a held-out task asks are
+   dropped (7 of 40).
 4. learner: a Learners library: the leaf loop (solve, diagnose from
    the trace, edit, validate on the failed tasks and a sample of the
    passed, keep only edits without regressions), a diagnosis budget a

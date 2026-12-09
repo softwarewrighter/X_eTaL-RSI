@@ -35,7 +35,8 @@
 ##   (concept, term, group, type, split)
 ##
 ## split 1 training (36), 2 validation (12), 3 held-out (12; never
-## shown to a learner). Every task's answer has at least one document.
+## shown to a learner); practice tasks (`p_ractice`) are split 4.
+## Every task's answer has at least one document.
 
 ### Generating
 
@@ -107,12 +108,30 @@ l:c_urrent := { (m, g, y, d, c, t, v, s, k) -> n_ot (r_ange t_ally m) m_ember? s
 ## 36 12 12
 l:t_asks := { @ ->
   i := r_ange 60
+  (c, t, g, y) := h:d_raw i
+  r := i m_od 5
+  (c, t, g, y, 1 + (r = 4) + 2 * r = 0)
+}
+
+## Tasks i drawn from original documents: (concept, term, group, type).
+h:d_raw := { i ->
   (m, g, y, d, c, t, v, s, k) := l:d_ocuments @
   seed := 1 + (h:h_ash (i, 19)) m_od 96
   ct := seed s_elect c
   typed := 0 = (h:h_ash (i, 23)) m_od 2
-  r := i m_od 5
-  (ct, (3 * ct - 1) + h:t_erm h:h_ash (i, 29), seed s_elect g, typed * seed s_elect y, 1 + (r = 4) + 2 * r = 0)
+  (ct, (3 * ct - 1) + h:t_erm h:h_ash (i, 29), seed s_elect g, typed * seed s_elect y)
+}
+
+## `p_ractice n`: n practice tasks (split 4), drawn from the documents
+## as the 60 are, from the next seeds: what a bootstrap writes from the
+## firm's materials. Some may ask what a held-out task asks.
+## >> "co:" u_se< "Corpus"
+## >> (c, t, g, y, s) := co:p_ractice 40
+## >> (t_ally c) c_at u_nique s
+## 40 4
+l:p_ractice := { n ->
+  (c, t, g, y) := h:d_raw 60 + r_ange n
+  (c, t, g, y, n r_eshape 4)
 }
 
 ### Answers and scores

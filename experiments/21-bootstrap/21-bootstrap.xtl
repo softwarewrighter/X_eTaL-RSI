@@ -1,0 +1,107 @@
+#!/usr/bin/env xetal
+## 21 Bootstrap: a navigation index and practice tasks from the corpus
+##
+## Run with "just run-exp 21". A deterministic simulation: the firm
+## (Corpus), its 60 tasks and the scripted solver (Knowledge), its
+## tokens priced, not measured.
+##
+## Recursa bootstraps its repository before any learning: it reads the
+## domain's materials and writes a navigation index (where things are)
+## and practice tasks. Its ablation found that bootstrapping cut search
+## cost while barely moving accuracy. Here two indexes are built from
+## the corpus: one from the engagement records (a practice group's
+## matters, 12 lines) and one read off the documents' keywords (each
+## document under the group its keywords name, 120 lines). With an
+## index the solver first reads the task's group's lines, then searches
+## only within what they list. Each runs with no other knowledge and
+## with all 26 given entries.
+
+"Experiment 21: Bootstrap"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TR := D co:t_ruth T
+H := 3 co:i_n T
+(tc, tt, tg, ty, ts) := T
+G := kn:g_iven @
+K0 := kn:e_mpty @
+IR := kn:r_egistry D
+IS := kn:s_urface D
+prices := (400, 10, 40, 30, 3, 15)
+
+### The six repositories
+
+## none, none with the records' index, none with the keywords' index;
+## then all 26 entries, with each index.
+(a1, a2, a3) := (K0, K0 kn:j_oin IR, K0 kn:j_oin IS)
+(a4, a5, a6) := (G, G kn:j_oin IR, G kn:j_oin IS)
+u:s_ix := { f_n -> (6 c_at t_ally f_n a1) r_eshape (f_n a1) c_at (f_n a2) c_at (f_n a3) c_at (f_n a4) c_at (f_n a5) c_at f_n a6 }
+"index lines (records, keywords) and a group's lines (records, keywords, for group 1):"
+(kn:s_ize IR) c_at kn:s_ize IS
+(t_ally IR kn:l_ookup (3, 1)) c_at t_ally IS kn:l_ookup (4, 1)
+
+### Accuracy
+
+u:p_ass := { K ->
+  A := (K, D) kn:a_nswers T
+  ('+ r_/ A co:p_asses TR) c_at '+ r_/ H s_elect A co:p_asses TR
+}
+"tasks answered exactly, of 60 then of 12 held-out (none, + records, + keywords; all, + records, + keywords):"
+P := u:s_ix 'u:p_ass
+P
+
+### Search cost
+
+## Documents and index lines listed by the reads and searches of every
+## task: the trace's first entries, an index read for each index, then
+## a search for each term.
+u:l_isted := { K ->
+  nidx := (K kn:h_as 3) + K kn:h_as 4
+  '+ r_/ m_ix '{ i ->
+    task := r_avel i s_elect co:t_able T
+    (got, trace) := (K, D) kn:s_olve 1 d_rop task
+    '+ r_/ (nidx + t_ally K kn:s_earch 2 s_elect task) t_ake trace
+  } m_ap r_ange 60
+}
+"lines listed by reads and searches over the 60 tasks:"
+L := r_avel u:s_ix 'u:l_isted
+L
+"a call per operation: turns and input tokens over the 60 tasks; then composed:"
+u:t_otal := { (K, mode) -> '+ r_/ (prices, K, D) kn:c_osts (mode, T) }
+C1 := u:s_ix '{ K -> u:t_otal (K, 1) }
+C2 := u:s_ix '{ K -> u:t_otal (K, 2) }
+1 2 s_elect_2 C1
+1 2 s_elect_2 C2
+
+### Practice tasks
+
+## Forty practice tasks drawn from the documents as the 60 are. A task
+## asking what a held-out task asks (the same concept, group and type)
+## would leak the held-out answers into learning: it is dropped.
+(pc, pt, pg, py, ps) := co:p_ractice 40
+u:k_ey := { (c, g, y) -> (100 * c) + (10 * g) + y }
+held := u:k_ey (H s_elect tc, H s_elect tg, H s_elect ty)
+fresh := w_here n_ot (u:k_ey (pc, pg, py)) m_ember? held
+PT := (fresh s_elect pc, fresh s_elect pt, fresh s_elect pg, fresh s_elect py, fresh s_elect ps)
+(qc, qt, qg, qy, qs) := PT
+PR := D co:t_ruth PT
+"practice tasks drawn, dropped as asking what a held-out task asks, kept:"
+40 c_at (40 - t_ally fresh) c_at t_ally fresh
+"practice tasks answered exactly (none, all 26 entries):"
+u:p_ractice := { K -> '+ r_/ ((K, D) kn:a_nswers PT) co:p_asses PR }
+pp := (u:p_ractice K0) c_at u:p_ractice G
+pp
+
+### The claims, checked
+
+x1 := "the records' index cuts what searches list, with no knowledge and with all 26 entries" k:t_est (((2 s_elect L) < 1 s_elect L) c_at (5 s_elect L) < 4 s_elect L) k:i_s 1 1
+x2 := "with all 26 entries the records' index changes no answer" k:t_est (5 s_elect_1 P) k:i_s 4 s_elect_1 P
+x3 := "with all 26 entries the records' index cuts a call per operation's input tokens" k:t_est ((5 s_elect 2 s_elect_2 C1) < 4 s_elect 2 s_elect_2 C1) k:i_s 1
+x4 := "an index read off the keywords costs answers once the solver scopes by the matter's group: it hides documents whose keywords name another group" k:t_est ((1 s_elect 6 s_elect_1 P) < 1 s_elect 4 s_elect_1 P) k:i_s 1
+x5 := "with no knowledge the keywords' index changes no answer: the solver scopes by keywords anyway" k:t_est (3 s_elect_1 P) k:i_s 1 s_elect_1 P
+x6 := "no practice task kept asks what a held-out task asks" k:t_est ('+ r_/ (u:k_ey (qc, qg, qy)) m_ember? held) k:i_s 0
+x7 := "an index read off the keywords lists more than no index at all: a group's lines are a quarter of the corpus" k:t_est (((3 s_elect L) > 1 s_elect L) c_at (6 s_elect L) > 4 s_elect L) k:i_s 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7

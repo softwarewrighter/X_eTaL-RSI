@@ -32,7 +32,7 @@ arithmetic (a hash of each row's number), the same on every run.
 | concepts | 8 | each written under 3 terms; term 3 (c - 1) + k is concept c's k-th (the first is the usual heading, used about three times in five) |
 | document types | 4 | 1 memo, 2 contract, 3 brief, 4 letter |
 | documents | 120 | 96 originals (version 1) and 24 revisions (version 2) |
-| tasks | 60 | 36 training, 12 validation, 12 held-out |
+| tasks | 60 | 36 training, 12 validation, 12 held-out; practice tasks (`p_ractice`, any number) are split 4 |
 
 A document is a row of nine columns; its id is its index, from 1:
 
@@ -72,6 +72,7 @@ score only: a learner never sees them.
 | -------- | ---- | ---- |
 | `co:d_ocuments @` | `Unit -> (Int, ... nine)` | the 120 documents, nine columns |
 | `co:t_asks @` | `Unit -> (Int, Int, Int, Int, Int)` | the 60 tasks, five columns |
+| `co:p_ractice n` | `Int -> (Int, Int, Int, Int, Int)` | n practice tasks (split 4), drawn as the 60 are from the next seeds |
 | `co:c_oncept term` | `Int -> Int` | the concept a term names |
 | `co:t_erms c` | `Int -> Int` | concept c's three terms |
 | `co:c_urrent D` | `documents -> Int` | 1 for each document no other supersedes |

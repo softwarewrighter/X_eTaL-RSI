@@ -1,6 +1,6 @@
 number = 3
 slug = "bootstrap"
-status = "pending"
+status = "in-progress"
 description = "Saga 6 step 3: bootstrapping: a navigation index and practice tasks built fro..."
 role = "production"
 context_files = []

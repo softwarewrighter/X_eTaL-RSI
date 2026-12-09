@@ -43,3 +43,7 @@ TR := D co:t_ruth T
 "scores: hits, misses, extras, and all-pass, for two rows:"
 (2 3 r_eshape 1 1 0 0 1 0) co:s_core 2 3 r_eshape 1 0 1 0 1 0
 (2 3 r_eshape 1 1 0 0 1 0) co:p_asses 2 3 r_eshape 1 0 1 0 1 0
+"practice tasks: 40 drawn as the 60 are, split 4; the first five:"
+PT := co:p_ractice 40
+(r_ange 5) s_elect co:t_able PT
+'+ r_/_2 D co:t_ruth PT

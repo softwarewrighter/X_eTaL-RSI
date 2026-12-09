@@ -2,11 +2,17 @@ l:e_mpty : Num a => Unit -> (a, a, a, a, a, a)
 l:a_dd : (a, a, a, a, a, a) -> a -> (a, a, a, a, a, a)
 l:s_ize : (Any b, Any c, Any d, Any e, Any f) => (a, b, c, d, e, f) -> Int
 l:a_ctive : (Any a, Any b, Any c, Any d, Any e, Num f) => (a, b, c, d, e, f) -> Int
+l:p_rompt : (Num a, Any b, Any c, Any d, Any e, Num f) => (a, b, c, d, e, f) -> Int
+l:j_oin : (a, b, c, d, e, f) -> (a, b, c, d, e, f) -> (a, b, c, d, e, f)
 l:r_ows : (a, a, a, a, a, a) -> a
 l:g_iven : (Num a, Num b, Num c, Num d) => Unit -> (a, Int, Int, b, c, d)
+l:r_egistry : (Any b, Any c, Any d, Any e, Any f, Any g, Any h, Num i, Num j, Num k, Num l) => (Int, a, b, c, d, e, f, g, h) -> (i, a, Int, j, k, l)
+l:s_urface : (Any b, Any c, Any d, Any e, Any f, Any g, Any h, Any i, Num j, Num k, Num l, Num m) => (a, b, c, d, e, f, g, h, i) -> (j, i, Int, k, l, m)
+l:h_as : (Eq a, Any b, Any c, Any d, Any e, Num f, Truthy g) => (a, b, c, d, e, f) -> a -> g
+l:l_ookup : (Eq a, Eq b, Any d, Any e, Num f) => (a, b, c, d, e, f) -> (a, b) -> c
 l:s_earch : (Num a, Eq b, Eq c, Any d, Any e, Num f) => (a, b, c, d, e, f) -> b -> b
 l:r_ule : (Num a, Eq b, Num c, Any d, Any e, Num f, Truthy g) => (a, b, c, d, e, f) -> b -> g
-l:s_olve : (Num a, Num b, Num c, Any d, Any e, Num f, Any h, Any i, Any j) => ((a, b, c, d, e, f), (g, b, b, h, i, b, j, Int, b)) -> b -> (Int, Int)
-l:a_nswers : (Num a, Num b, Num c, Any d, Any e, Num f, Any h, Any i, Any j) => ((a, b, c, d, e, f), (g, b, b, h, i, b, j, Int, b)) -> (b, b, b, b, b) -> Int
-l:c_ost : (Any a, Any b, Any c, Any d, Any e, Num f, Num g) => ((Int, Int, Int, Int, Int, Int), (a, b, c, d, e, f)) -> (g, Int, Int) -> Int
-l:c_osts : (Num a, Num b, Num c, Any d, Any e, Num f, Any h, Any i, Any j, Num k) => ((Int, Int, Int, Int, Int, Int), (a, b, c, d, e, f), (g, b, b, h, i, b, j, Int, b)) -> (k, (b, b, b, b, b)) -> Int
+l:s_olve : (Num a, Num b, Any c, Any d, Num e, Any f, Any g, Any h) => ((a, b, Int, c, d, e), (Int, b, b, f, g, b, h, Int, b)) -> b -> (Int, Int)
+l:a_nswers : (Num a, Num b, Any c, Any d, Num e, Any f, Any g, Any h) => ((a, b, Int, c, d, e), (Int, b, b, f, g, b, h, Int, b)) -> (b, b, b, b, b) -> Int
+l:c_ost : (Num a, Any b, Any c, Any d, Any e, Num f, Num g) => ((Int, Int, Int, Int, Int, Int), (a, b, c, d, e, f)) -> (g, Int, Int) -> Int
+l:c_osts : (Num a, Num b, Any c, Any d, Num e, Any f, Any g, Any h, Num i) => ((Int, Int, Int, Int, Int, Int), (a, b, Int, c, d, e), (Int, b, b, f, g, b, h, Int, b)) -> (i, (b, b, b, b, b)) -> Int
