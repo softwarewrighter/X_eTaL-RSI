@@ -1,0 +1,56 @@
+#!/usr/bin/env xetal
+## Knowledge: the repository, reading it, the solver and its costs,
+## pinned. Run with "just run-lib Knowledge basics".
+
+"kn:" u_se< "Knowledge"
+"co:" u_se< "Corpus"
+
+"an empty repository; one entry; an entry retired by status 0:"
+E := kn:e_mpty @
+kn:s_ize E
+K1 := (E kn:a_dd 1 5 2 0 1 1) kn:a_dd 2 1 1 7 2 0
+kn:r_ows K1
+kn:s_ize K1
+kn:a_ctive K1
+"the given repository: 24 terms, then 2 rules (kind, key, value, source, version, status):"
+G := kn:g_iven @
+(r_ange 4) s_elect kn:r_ows G
+(24 + 1 2) s_elect kn:r_ows G
+"searches for term 5: nothing known; one synonym known; all known; a retired entry is not read:"
+E kn:s_earch 5
+(E kn:a_dd 1 4 2 0 1 1) kn:s_earch 5
+(E kn:a_dd 1 5 2 0 1 1) kn:s_earch 5
+G kn:s_earch 5
+(E kn:a_dd 1 5 2 0 1 0) kn:s_earch 5
+"rules 1 and 2: given; none; a rule whose value is 0:"
+m_ix '{ x -> G kn:r_ule x } m_ap 1 2
+m_ix '{ x -> E kn:r_ule x } m_ap 1 2
+(E kn:a_dd 2 1 0 0 1 1) kn:r_ule 1
+D := co:d_ocuments @
+T := co:t_asks @
+"task 1 (concept, term, group, type, split), with nothing and with all: documents, trace; then the truth:"
+task := 1 d_rop r_avel 1 s_elect co:t_able T
+task
+(g0, t0) := (E, D) kn:s_olve task
+w_here g0
+t0
+(g1, t1) := (G, D) kn:s_olve task
+w_here g1
+t1
+w_here D co:a_nswer task
+"a typed task (task 6) with all: the type filter is the last operation:"
+task6 := 1 d_rop r_avel 6 s_elect co:t_able T
+task6
+(g2, t2) := (G, D) kn:s_olve task6
+w_here g2
+t2
+"costs: a call per operation, then composed (turns, input, output), for that trace:"
+p := (400, 10, 40, 30, 3, 15)
+(p, G) kn:c_ost (1, t2, '+ r_/ g2)
+(p, G) kn:c_ost (2, t2, '+ r_/ g2)
+"every task: answered exactly with nothing and with all; total costs of the 60 both ways:"
+TR := D co:t_ruth T
+'+ r_/ ((E, D) kn:a_nswers T) co:p_asses TR
+'+ r_/ ((G, D) kn:a_nswers T) co:p_asses TR
+'+ r_/ (p, G, D) kn:c_osts (1, T)
+'+ r_/ (p, G, D) kn:c_osts (2, T)

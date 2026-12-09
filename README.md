@@ -26,7 +26,7 @@ so that papers can be compared on the same workloads and combined.
 | ----- | ------------- | ----------- |
 | [Exo](docs/papers/exo.md) (arXiv 2611.00463) | the harness: tools, policies, and the optimizer that revises them | 01 to 07, 10 |
 | [SIM](docs/papers/sim.md) (arXiv 2611.18856) | the optimizer's record of what it tried, carried to new work | 11 |
-| [Recursa](docs/papers/recursa.md) (arXiv 2611.04035) | the knowledge repository: instructions, skills, memory, learned by recursive learners | 20 to 29, planned |
+| [Recursa](docs/papers/recursa.md) (arXiv 2611.04035) | the knowledge repository: instructions, skills, memory, learned by recursive learners | 20 done; 21 to 29 planned |
 
 Comparisons and hybrids are experiments 40 to 49.
 [docs/papers](docs/papers/README.md) says what belongs here and how a
@@ -83,7 +83,7 @@ reflect (planned: a fictional firm's documents, with exact answers).
 
 | # | Experiment | Status |
 | - | ---------- | ------ |
-| 20 | harness: composed programs against one call per operation | planned |
+| 20 | [harness](experiments/20-harness/README.md): composed programs against one call per operation; a composed program reads a fifth of the input tokens, less as results grow, and part of the knowledge can be worse than none | done |
 | 21 | bootstrap: a navigation index learned from the corpus | planned |
 | 22 | single learner: solve, diagnose, edit, validate | planned |
 | 23 | multi-learner: split learners and learner trees, learning waste | planned |
@@ -119,6 +119,7 @@ whether the improver itself improves.
 | [Evolve](libs/Evolve/docs/README.md) | the improvement loop: an optimizer vector that learns, reviews and swaps tools as work goes on | done |
 | [Memory](libs/Memory/docs/README.md) | the optimizer's record of its attempts by problem (self-improving memory, SIM) | done |
 | [Corpus](libs/Corpus/docs/README.md) | a fictional firm's documents and tasks with exact answers (Recursa's domain): versions, synonyms, scope | done |
+| [Knowledge](libs/Knowledge/docs/README.md) | a knowledge repository as columns (terms, rules, with source, version, status) and the scripted solver that reads it, its costs both ways | done |
 
 ## Development
 

@@ -1,0 +1,161 @@
+## Knowledge: a knowledge repository as columns, and the solver that reads it
+## Import it with an alias of your choice: "kn:" u_se< "Knowledge".
+## Put libs/Knowledge/src on XETAL_PATH ("just path"); the reference is libs/Knowledge/docs.
+## Names with l: are exported; h: names are private to this file.
+##
+## Recursa (arXiv 2611.04035) learns a knowledge repository, not
+## weights: instructions, skills and memory, in prose, that the model
+## reads at every step. Here the repository is data (plan A1): six Int
+## columns of one length, an entry a row,
+##
+##   (kind, key, value, source, version, status)
+##
+## kind 1, a term: key names concept value (a synonym the solver then
+## searches for); kind 2, a rule: rule key is on if value is 1 (rule 1:
+## scope from the matter's practice group, not a document's keywords;
+## rule 2: current versions only). source is the task the entry was
+## learned from (0: given), version the repository version that added
+## it, status 1 active, 0 retired. Nothing is removed: an entry is
+## retired.
+##
+## The solver is fixed code (Corpus's firm): its search and what it
+## includes depend only on the active entries. With none it searches
+## for the literal term, takes scope from keywords and keeps every
+## version: the three traps.
+
+"co:" u_se< "Corpus"
+
+### The repository
+
+## `e_mpty @`: a repository with no entries.
+## >> "kn:" u_se< "Knowledge"
+## >> kn:s_ize kn:e_mpty @
+## 0
+l:e_mpty := { @ ->
+  z := 0 r_eshape 0
+  (z, z, z, z, z, z)
+}
+
+## `K a_dd row`: K with one entry (six Ints, in the columns' order)
+## after its others.
+## >> "kn:" u_se< "Knowledge"
+## >> kn:r_ows (kn:e_mpty @) kn:a_dd 1 5 2 0 1 1
+## 1 5 2 0 1 1
+l:a_dd := { (n, k, v, s, r, t) row ->
+  (n c_at 1 s_elect row, k c_at 2 s_elect row, v c_at 3 s_elect row, s c_at 4 s_elect row, r c_at 5 s_elect row, t c_at 6 s_elect row)
+}
+
+## `s_ize K`: the number of entries, active or not.
+l:s_ize := { (n, k, v, s, r, t) -> t_ally n }
+
+## `a_ctive K`: the number of active entries (what the solver's prompt
+## carries).
+## >> "kn:" u_se< "Knowledge"
+## >> kn:a_ctive ((kn:e_mpty @) kn:a_dd 1 5 2 0 1 1) kn:a_dd 2 1 1 0 1 0
+## 1
+l:a_ctive := { (n, k, v, s, r, t) -> '+ r_/ t = 1 }
+
+## `r_ows K`: the repository as a matrix, an entry a row.
+l:r_ows := { (n, k, v, s, r, t) -> o_\ (6 c_at t_ally n) r_eshape n c_at k c_at v c_at s c_at r c_at t }
+
+## `g_iven @`: what the firm's documentation would say, every entry the
+## solver can use, given (source 0, version 1): each of the 24 terms
+## and its concept, then rules 1 and 2.
+## >> "kn:" u_se< "Knowledge"
+## >> kn:s_ize kn:g_iven @
+## 26
+l:g_iven := { @ ->
+  i := r_ange 24
+  (((24 r_eshape 1) c_at 2 2), i c_at 1 2, (co:c_oncept i) c_at 1 1, 26 r_eshape 0, 26 r_eshape 1, 26 r_eshape 1)
+}
+
+### Reading it
+
+## `K s_earch term`: the terms the solver searches for when a task
+## names term: the term itself, then every term an active entry maps to
+## a concept the term is mapped to.
+## >> "kn:" u_se< "Knowledge"
+## >> (kn:e_mpty @) kn:s_earch 5
+## 5
+## >> (kn:g_iven @) kn:s_earch 5
+## 5 4 6
+l:s_earch := { (n, k, v, s, r, t) term ->
+  on := (n = 1) & t = 1
+  cs := (w_here on & k = term) s_elect v
+  u_nique term c_at (w_here on & v m_ember? cs) s_elect k
+}
+
+## `K r_ule x`: 1 if rule x is on (an active entry says so).
+## >> "kn:" u_se< "Knowledge"
+## >> m_ix '{ x -> (kn:g_iven @) kn:r_ule x } m_ap 1 2 3
+## 1 1 0
+l:r_ule := { (n, k, v, s, r, t) x -> 0 < '+ r_/ (n = 2) & (t = 1) & (k = x) & v = 1 }
+
+## `(K, D) s_olve task`: the scripted solver on one task (a row of five,
+## Corpus's): the documents it answers (1 or 0 each) and its trace, the
+## size of each operation's result in order: a search for each term,
+## the scope filter, the version filter (only if rule 2 is on) and the
+## type filter (only if the task names a type).
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> D := co:d_ocuments @
+## >> (got, trace) := (kn:e_mpty @, D) kn:s_olve 1 1 1 0 1
+## >> w_here got
+## 46 80 81 117
+## >> trace
+## 15 4
+l:s_olve := { (K, (m, g, y, d, c, t, v, s, k)) task ->
+  (tt, gt, yt) := (2 s_elect task, 3 s_elect task, 4 s_elect task)
+  S := K l:s_earch tt
+  byg := K l:r_ule 1
+  cur := K l:r_ule 2
+  scoped := (t m_ember? S) & (byg * g = gt) + (1 - byg) * k = gt
+  versioned := scoped & (cur = 0) | co:c_urrent (m, g, y, d, c, t, v, s, k)
+  typed := versioned & (yt = 0) | y = yt
+  hits := m_ix '{ x -> '+ r_/ t = x } m_ap S
+  (typed, hits c_at ('+ r_/ scoped) c_at (cur t_ake '+ r_/ versioned) c_at (yt != 0) t_ake '+ r_/ typed)
+}
+
+## `(K, D) a_nswers T`: the solver's answer to every task, a row per
+## task, a column per document (as Corpus's t_ruth).
+l:a_nswers := { (K, D) (tc, tt, tg, ty, ts) ->
+  R := o_\ (5 c_at t_ally tc) r_eshape tc c_at tt c_at tg c_at ty c_at ts
+  m_ix '{ i ->
+    (got, trace) := (K, D) l:s_olve r_avel i s_elect R
+    got
+  } m_ap r_ange t_ally tc
+}
+
+### What it costs
+
+## `(prices, K) c_ost (mode, trace, n)`: (turns, input tokens, output
+## tokens) for one task whose trace is trace and whose answer lists n
+## documents. prices is (prompt, entry, call, listed, answered,
+## step): a prompt's base tokens, each active entry's tokens in it, a
+## call's tokens, a document's in a result, a document's in the answer,
+## an operation's in a composed program. Mode 1, one call per
+## operation: every result enters the context, and every turn reads
+## all that came before it. Mode 2, a composed program: one turn writes
+## it, one reads only its final result and answers.
+## >> "kn:" u_se< "Knowledge"
+## >> ((400, 10, 40, 30, 3, 15), kn:e_mpty @) kn:c_ost (1, 12 2, 2)
+## 3 2100 86
+## >> ((400, 10, 40, 30, 3, 15), kn:e_mpty @) kn:c_ost (2, 12 2, 2)
+## 2 930 76
+l:c_ost := { ((p0, e, c, d, a, q), K) (mode, trace, n) ->
+  P := p0 + e * l:a_ctive K
+  ops := t_ally trace
+  prog := c + q * ops
+  mode = 2 ? 2 c_at ((2 * P) + prog + d * n) c_at prog + a * n
+  (ops + 1) c_at (((ops + 1) * P) + '+ r_/ (r_ev r_ange ops) * c + d * trace) c_at (ops * c) + a * n
+}
+
+## `(prices, K, D) c_osts (mode, T)`: c_ost for every task, a row of
+## (turns, input, output) each.
+l:c_osts := { (prices, K, D) (mode, (tc, tt, tg, ty, ts)) ->
+  R := o_\ (5 c_at t_ally tc) r_eshape tc c_at tt c_at tg c_at ty c_at ts
+  m_ix '{ i ->
+    (got, trace) := (K, D) l:s_olve r_avel i s_elect R
+    (prices, K) l:c_ost (mode, trace, '+ r_/ got)
+  } m_ap r_ange t_ally tc
+}

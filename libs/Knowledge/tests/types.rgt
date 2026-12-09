@@ -1,0 +1,2 @@
+command = "../../../scripts/xt type ../src/Knowledge.xtl"
+exit_code = 0

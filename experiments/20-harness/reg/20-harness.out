@@ -1,0 +1,31 @@
+Experiment 20: Harness
+tasks answered exactly, of 60 (none, synonyms, rules, all):
+7 9 16 60
+of the 12 held-out:
+4 0 5 12
+a call per operation (none, synonyms, rules, all): turns, input, output:
+214 138430  6430
+334 373950 11572
+274 199060  8785
+394 484920 13873
+a composed program:
+120 55410 4980
+120 89430 7122
+120 58260 5835
+120 91740 7923
+input tokens a task (none, synonyms, rules, all), a call per operation, then composed:
+2307 6232 3317 8082
+923 1490 971 1529
+all 26 entries, a document listed in a result at 30, 120 and 300 tokens (full text): input tokens, a call per operation, then composed:
+484920 1027080 2111400
+91740 107130 137910
+a call per operation over composed, input, per cent:
+528 958 1530
+ok: part of the knowledge can be worse than none: the synonyms alone answer fewer held-out tasks than no entries (a wider search, and nothing to rule out what it finds)
+ok: with no knowledge 7 tasks of 60 are answered exactly; with all 26 entries, every task
+ok: the synonyms alone or the rules alone are not enough
+ok: a composed program takes 2 turns a task whatever the repository; a call per operation takes more, and more with synonyms to search
+ok: knowing the synonyms costs a call per operation turns: one search per term
+ok: a composed program reads fewer input tokens than a call per operation, with every repository
+ok: the longer the results, the more a call per operation costs beside a composed program
+7 checks, all passed

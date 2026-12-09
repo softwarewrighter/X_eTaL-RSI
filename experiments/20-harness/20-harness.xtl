@@ -1,0 +1,91 @@
+#!/usr/bin/env xetal
+## 20 Harness: composed programs against one call per operation
+##
+## Run with "just run-exp 20". A deterministic simulation: the firm
+## (Corpus), its 60 tasks and a scripted solver (Knowledge) that is
+## always as right as its knowledge lets it be. The model's tokens are
+## priced, not measured.
+##
+## Recursa's harness lets the model write code for a persistent REPL:
+## intermediate results stay in variables and only what is printed
+## enters the context. A ReAct-style agent makes one tool call per
+## operation, and every result enters the context, which every later
+## turn reads again. Here the same solver runs both ways on every task,
+## with four repositories (none, the synonyms only, the two rules only,
+## all 26 given entries): mode 1, a call per operation; mode 2, one
+## composed program and one turn to answer.
+
+"Experiment 20: Harness"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TR := D co:t_ruth T
+H := 3 co:i_n T
+G := kn:g_iven @
+## The repositories: none, the 24 terms, the 2 rules, all 26.
+u:k_eep := { (n, k, v, s, r, t) keep -> (n, k, v, s, r, t * keep) }
+K0 := G u:k_eep 26 r_eshape 0
+Ks := G u:k_eep (24 r_eshape 1) c_at 0 0
+Kr := G u:k_eep (24 r_eshape 0) c_at 1 1
+Kf := G
+## Prices: a prompt 400 tokens, an entry 10, a call 40, a document
+## listed in a result 30, a document named in the answer 3, an
+## operation in a composed program 15.
+prices := (400, 10, 40, 30, 3, 15)
+
+### Answers: the harness does not change them
+
+u:p_ass := { K -> (K, D) kn:a_nswers T }
+A0 := u:p_ass K0
+As := u:p_ass Ks
+Ar := u:p_ass Kr
+Af := u:p_ass Kf
+"tasks answered exactly, of 60 (none, synonyms, rules, all):"
+u:a_ll := { A -> '+ r_/ A co:p_asses TR }
+u:h_eld := { A -> '+ r_/ H s_elect A co:p_asses TR }
+pass := (u:a_ll A0) c_at (u:a_ll As) c_at (u:a_ll Ar) c_at u:a_ll Af
+pass
+"of the 12 held-out:"
+held := (u:h_eld A0) c_at (u:h_eld As) c_at (u:h_eld Ar) c_at u:h_eld Af
+held
+
+### What each way costs
+
+## Totals over the 60 tasks: turns, input tokens, output tokens.
+u:t_otal := { (p, K, mode) -> '+ r_/ (p, K, D) kn:c_osts (mode, T) }
+"a call per operation (none, synonyms, rules, all): turns, input, output:"
+u:a_rms := { mode -> 4 3 r_eshape (u:t_otal (prices, K0, mode)) c_at (u:t_otal (prices, Ks, mode)) c_at (u:t_otal (prices, Kr, mode)) c_at u:t_otal (prices, Kf, mode) }
+c1 := u:a_rms 1
+c1
+"a composed program:"
+c2 := u:a_rms 2
+c2
+"input tokens a task (none, synonyms, rules, all), a call per operation, then composed:"
+(2 s_elect_2 c1) d_iv 60
+(2 s_elect_2 c2) d_iv 60
+
+### When results are longer
+
+"all 26 entries, a document listed in a result at 30, 120 and 300 tokens (full text): input tokens, a call per operation, then composed:"
+u:l_isted := { (dl, mode) -> 2 s_elect u:t_otal ((400, 10, 40, dl, 3, 15), Kf, mode) }
+L1 := m_ix '{ dl -> u:l_isted (dl, 1) } m_ap 30 120 300
+L2 := m_ix '{ dl -> u:l_isted (dl, 2) } m_ap 30 120 300
+L1
+L2
+"a call per operation over composed, input, per cent:"
+(100 * L1) d_iv L2
+
+### The claims, checked
+
+x1 := "part of the knowledge can be worse than none: the synonyms alone answer fewer held-out tasks than no entries (a wider search, and nothing to rule out what it finds)" k:t_est ((2 s_elect held) < 1 s_elect held) k:i_s 1
+x2 := "with no knowledge 7 tasks of 60 are answered exactly; with all 26 entries, every task" k:t_est (1 4 s_elect pass) k:i_s 7 60
+x3 := "the synonyms alone or the rules alone are not enough" k:t_est ((2 3 s_elect pass) < 60 60) k:i_s 1 1
+x4 := "a composed program takes 2 turns a task whatever the repository; a call per operation takes more, and more with synonyms to search" k:t_est ((1 s_elect_2 c2) c_at (1 s_elect_2 c1) > 120) k:i_s 120 120 120 120 1 1 1 1
+x5 := "knowing the synonyms costs a call per operation turns: one search per term" k:t_est ((2 s_elect 1 s_elect_2 c1) > 1 s_elect 1 s_elect_2 c1) k:i_s 1
+x6 := "a composed program reads fewer input tokens than a call per operation, with every repository" k:t_est ((2 s_elect_2 c2) < 2 s_elect_2 c1) k:i_s 1 1 1 1
+R := (100 * L1) d_iv L2
+x7 := "the longer the results, the more a call per operation costs beside a composed program" k:t_est (((1 s_elect R) < 2 s_elect R) c_at (2 s_elect R) < 3 s_elect R) k:i_s 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7

@@ -145,7 +145,7 @@ work/                   gitignored: the X_eTaL clones, scratch
 | Evolve | `ev:` | the improvement loop: an optimizer vector interpreted by fixed code that learns, reviews and swaps tools |
 | Memory | `mm:` | the optimizer's record of its attempts by problem (self-improving memory) |
 | Corpus | `co:` | a deterministic domain of documents: a fictional firm's matters, documents, versions and terms, with tasks whose answers are computed from it |
-| Knowledge | (Saga 6) | a knowledge repository as columns: entries (term mappings, inclusion rules, an index) with source, version and status |
+| Knowledge | `kn:` | a knowledge repository as columns: entries (term mappings, inclusion rules, an index) with source, version and status |
 | Learners | (Saga 6) | solve, diagnose, edit, validate; split, merge, reflect: the learning procedures as fixed code over Knowledge |
 
 ## The experiments (from the research, renumbered as built)
@@ -365,11 +365,13 @@ skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
    by a learner). 120 documents (24 revisions), 60 tasks; the traps
    cost a reading that falls into all three 53 tasks of 60 (8 of 12
    held-out), each alone 32 to 44.
-2. solver: a Knowledge library (entries as columns with source,
+2. solver [DONE]: a Knowledge library (entries as columns with source,
    version and status) and a scripted solver whose search and
    inclusion depend on it, its turns and the tokens entering its
    context counted; experiment 20, one call per operation against a
-   composed program.
+   composed program. Composed reads a fifth of the input tokens (a
+   fifteenth at 300 tokens a listed document) in 2 turns a task; the
+   synonyms alone answer fewer held-out tasks than nothing.
 3. bootstrap: a navigation index and practice tasks from the corpus;
    experiment 21 (the paper: search cost falls, accuracy barely
    moves).

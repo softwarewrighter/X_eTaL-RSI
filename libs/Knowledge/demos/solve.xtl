@@ -1,0 +1,28 @@
+#!/usr/bin/env xetal
+## Knowledge in use: the scripted solver on the first eight tasks,
+## learning nothing, as its repository grows from nothing to the
+## synonyms, then the scope rule, then the version rule. Run with
+## "just demo-lib Knowledge solve".
+
+"kn:" u_se< "Knowledge"
+"co:" u_se< "Corpus"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TR := D co:t_ruth T
+G := kn:g_iven @
+u:k_eep := { (n, k, v, s, r, t) keep -> (n, k, v, s, r, t * keep) }
+u:f_irst8 := { K ->
+  A := (K, D) kn:a_nswers T
+  (h, m, x) := A co:s_core TR
+  o_\ 4 8 r_eshape (8 t_ake h) c_at (8 t_ake m) c_at (8 t_ake x) c_at 8 t_ake A co:p_asses TR
+}
+"tasks 1 to 8, a row each: hits, misses, extras, answered exactly:"
+"nothing:"
+u:f_irst8 G u:k_eep 26 r_eshape 0
+"the synonyms:"
+u:f_irst8 G u:k_eep (24 r_eshape 1) c_at 0 0
+"the synonyms and the scope rule:"
+u:f_irst8 G u:k_eep (24 r_eshape 1) c_at 1 0
+"all of it:"
+u:f_irst8 G

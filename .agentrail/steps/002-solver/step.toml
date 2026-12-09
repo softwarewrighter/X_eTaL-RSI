@@ -1,6 +1,6 @@
 number = 2
 slug = "solver"
-status = "pending"
+status = "in-progress"
 description = "Saga 6 step 2: a Knowledge library (entries as columns with source, version a..."
 role = "production"
 context_files = []

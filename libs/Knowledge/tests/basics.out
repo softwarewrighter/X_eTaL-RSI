@@ -1,0 +1,42 @@
+an empty repository; one entry; an entry retired by status 0:
+0
+1 5 2 0 1 1
+2 1 1 7 2 0
+2
+1
+the given repository: 24 terms, then 2 rules (kind, key, value, source, version, status):
+1 1 1 0 1 1
+1 2 1 0 1 1
+1 3 1 0 1 1
+1 4 2 0 1 1
+2 1 1 0 1 1
+2 2 1 0 1 1
+searches for term 5: nothing known; one synonym known; all known; a retired entry is not read:
+5
+5
+5
+5 4 6
+5
+rules 1 and 2: given; none; a rule whose value is 0:
+1 1
+0 0
+0
+task 1 (concept, term, group, type, split), with nothing and with all: documents, trace; then the truth:
+3 9 2 0 1
+82
+4 1
+2 4 16 66 75 82 97
+4 4 4 8 7
+2 4 16 66 75 82 97
+a typed task (task 6) with all: the type filter is the last operation:
+2 6 3 4 1
+7 74
+4 8 1 4 4 2
+costs: a call per operation, then composed (turns, input, output), for that trace:
+7 8160 246
+2 1510 136
+every task: answered exactly with nothing and with all; total costs of the 60 both ways:
+7
+60
+394 484920 13873
+120 91740 7923
