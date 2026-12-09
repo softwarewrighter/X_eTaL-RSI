@@ -1,0 +1,1 @@
+Corpus library (co:): a fictional firm (120 documents with versions, terms, keyword mentions; 60 tasks split 36/12/12) with exact answers and per-task scores; traps demo (literal 16/60, keyword 28, versions 26, all three 7); tests, types, docs; gate passes
