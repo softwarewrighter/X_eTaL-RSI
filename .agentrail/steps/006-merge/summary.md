@@ -1,0 +1,1 @@
+Merge rules in t_ree (union, whole merge vs regression suite, child by child, child by child + validation), provenance on merged entries (source task, version); experiment 24: checked merges never regress, whole-merge check worst, child-by-child beats union with 8 leaves at 2.9x tokens, every check loses with 2 topic leaves. 7 claims; gate passes.
