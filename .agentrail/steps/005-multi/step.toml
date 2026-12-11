@@ -1,8 +1,9 @@
 number = 5
 slug = "multi"
-status = "in-progress"
+status = "completed"
 description = "Saga 6 step 5: split learners (by topic, failure, skill, random) and learner ..."
 role = "production"
 context_files = []
 created_at = "2026-12-08T18:43:54"
-commits = []
+completed_at = "2026-12-11T09:06:01"
+commits = ["d78de2ad90cc694ccc4c9d9aa47cbee5d3d91466"]
