@@ -55,6 +55,9 @@ rc
 "leaves for the first 12 training tasks, 4 leaves, by topic, skill, failure, random:"
 m_ix '{ rule -> 12 t_ake (rule, 4, E0, D) le:l_eaves (TL, RL) } m_ap 1 2 3 4
 "split learners: 2 epochs of 2 rounds, 4 leaves at random, with reflection:"
-(Kt, rt) := (D, prices, (4, 99, 4, 0, 1, 300, 1), (4, 4, 2, 2)) le:t_ree (E0, (TL, RL), (TH, RH))
+(Kt, rt) := (D, prices, (4, 99, 4, 0, 1, 300, 1), (4, 4, 2, 2, 1)) le:t_ree (E0, S, (TH, RH))
 rt
 le:m_emory Kt
+"4 leaves at random, no reflection, merging child by child behind the regression suite: no regressions; merges rejected in the last column:"
+(Ku, ru) := (D, prices, (4, 99, 4, 0, 1, 300, 0), (4, 4, 2, 2, 3)) le:t_ree (E0, S, (TH, RH))
+ru

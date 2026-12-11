@@ -92,8 +92,8 @@ round:
 `L` leaves by a rule, each leaf learns for `r` rounds from the
 repository as it stands on its own tasks (validating on its own
 passed tasks), and `m_erge` merges the leaves' learning into it, in
-leaf order. Leaves run side by side: an epoch is `r` rounds of wall
-clock. `L` = 1 is a single learner.
+leaf order, by a merge rule. Leaves run side by side: an epoch is `r`
+rounds of wall clock. `L` = 1 is a single learner.
 
 | Rule | Leaf by |
 | ---- | ------- |
@@ -104,13 +104,26 @@ clock. `L` = 1 is a single learner.
 
 A tree of depth d and branching b has b ^ d leaves; a key's digits in
 base b choose the branch at each level, so the leaves are the keys
-modulo L. The merge is a union and checks nothing: the base entries a
-child retired are retired, the active entries it added are added
-unless already active (a duplicate), and an added entry another child
-retired is a conflict. A report row per epoch: epoch, learning tasks
-answered, held-out answered, active terms and rules, kept, rejected,
-regressions over the epoch, stalls (leaf rounds with a failed task and
-no edit kept), duplicates, conflicts, tokens.
+modulo L. `m_erge` itself checks nothing: the base entries a child
+retired are retired, the active entries it added are added unless
+already active (a duplicate), and an added entry another child retired
+is a conflict. Each added entry carries its provenance: its source is
+the learning task it was learned from (the child's task number mapped
+back), its version the repository version the merge makes (the
+epoch). The merge rule decides what is kept:
+
+| Merge rule | Kept |
+| ---------- | ---- |
+| 1 union | everything, unchecked |
+| 2 whole | the whole merge, if the regression suite (the learning tasks answered at the epoch's start) still passes; else the parent, and every leaf's learning is lost |
+| 3 child by child | each leaf's learning, if the merge so far with it still passes the suite |
+| 4 child by child + validation | as 3, the suite also holding the validation tasks answered at the epoch's start |
+
+A check solves the suite; its tokens are counted. A report row per
+epoch: epoch, learning tasks answered, held-out answered, active terms
+and rules, kept, rejected, regressions over the epoch, stalls (leaf
+rounds with a failed task and no edit kept), duplicates, conflicts,
+tokens, merges rejected.
 
 ## Functions
 
@@ -127,8 +140,8 @@ no edit kept), duplicates, conflicts, tokens.
 | `le:s_ignature E` | `Int -> Int` | an edit as one number (its first two rows) |
 | `le:m_emory K` | `(...) -> Int` | active memory entries (rejected edits) |
 | `(rule, L, K, D) le:l_eaves (TL, RL)` | `(...) -> (tasks, Int) -> Int` | each learning task's leaf, 1 to L |
-| `(K0, Km) le:m_erge Kc` | `(...) -> (...) -> ((...), Int)` | a child's learning merged into Km: Km after, (duplicates, conflicts) |
-| `(D, prices, config, (rule, L, E, r)) le:t_ree (K, (TL, RL), (TH, RH))` | `(...) -> (...) -> ((...), Int)` | split learners for E epochs of r rounds: K after, the report |
+| `(K0, Km) le:m_erge (Kc, ids, ver)` | `(...) -> (...) -> ((...), Int)` | a child's learning merged into Km, with provenance: Km after, (duplicates, conflicts) |
+| `(D, prices, config, (rule, L, E, r, mr)) le:t_ree (K, (TL, RL, TV, RV), (TH, RH))` | `(...) -> (...) -> ((...), Int)` | split learners for E epochs of r rounds, merged by rule mr: K after, the report |
 | `(D, prices, config) le:l_earn (K, R, (TL, RL, TV, RV), (TH, RH))` | `(...) -> (...) -> ((...), Int)` | R rounds: K after, and the report |
 
 The exports' types are pinned in `../tests/types.rgt`.

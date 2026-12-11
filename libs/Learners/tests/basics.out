@@ -48,7 +48,11 @@ leaves for the first 12 training tasks, 4 leaves, by topic, skill, failure, rand
 2 2 2 2 2 2 2 2 2 2 3 2
 2 1 4 3 2 1 1 4 3 2 1 4
 split learners: 2 epochs of 2 rounds, 4 leaves at random, with reflection:
-0  1  4  0  0 0 0 0  0 0      0
-1 25  9 23 20 7 0 0 11 0 173077
-2 27 10 24  7 5 2 1  3 0 272325
+0  1  4  0  0 0 0 0  0 0      0 0
+1 25  9 23 20 7 0 0 11 0 173077 0
+2 27 10 24  7 5 2 1  3 0 272325 0
 11
+4 leaves at random, no reflection, merging child by child behind the regression suite: no regressions; merges rejected in the last column:
+0  1 4  0  0  0 0 0  0 0      0 0
+1 25 9 23 21  8 0 0 13 0 183758 0
+2 27 9 24  6 10 0 2  0 0 474752 2

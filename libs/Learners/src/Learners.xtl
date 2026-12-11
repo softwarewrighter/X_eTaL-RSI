@@ -333,26 +333,29 @@ h:c_ategory := { E ->
   ((n = 1) * 2 - st = 0) + (n = 2) * 2 + k
 }
 
-## `(K0, Km) m_erge Kc`: a child's learning merged into Km, where K0 is
-## what the child started from and Km extends K0 (the merge so far):
-## the base entries the child retired are retired, and the active
-## entries it added are added unless Km already has them active.
-## (Km after, (duplicates, conflicts)): duplicates are entries another
-## child had learned already; conflicts, entries added that a child
-## retired. Union only: nothing is checked (experiment 24 checks).
+## `(K0, Km) m_erge (Kc, ids, ver)`: a child's learning merged into Km,
+## where K0 is what the child started from and Km extends K0 (the merge
+## so far): the base entries the child retired are retired, and the
+## active entries it added are added unless Km already has them active,
+## each carrying its provenance: its source, the child's task number,
+## made the learning task's (ids lists the child's tasks), and its
+## version, ver (the repository version the merge makes). (Km after,
+## (duplicates, conflicts)): duplicates are entries another child had
+## learned already; conflicts, entries added that a child retired.
+## Nothing is checked here (t_ree's merge rules check).
 ## >> "le:" u_se< "Learners"
 ## >> "kn:" u_se< "Knowledge"
 ## >> K0 := (kn:e_mpty @) kn:a_dd 1 5 2 0 1 1
 ## >> Ka := K0 kn:a_dd 1 6 2 1 1 1
 ## >> Kb := (K0 le:a_pply 1 6 r_eshape 1 5 2 0 1 0) kn:a_dd 1 6 2 2 1 1
-## >> (K1, x1) := (K0, K0) le:m_erge Ka
-## >> (K2, x2) := (K0, K1) le:m_erge Kb
+## >> (K1, x1) := (K0, K0) le:m_erge (Ka, 7 9, 2)
+## >> (K2, x2) := (K0, K1) le:m_erge (Kb, 4 8, 2)
 ## >> kn:r_ows K2
 ## 1 5 2 0 1 0
-## 1 6 2 1 1 1
+## 1 6 2 7 2 1
 ## >> x2
 ## 1 0
-l:m_erge := { ((n0, k0, v0, s0, r0, t0), (n, k, v, s, r, t)) (nc, kc, vc, sc, rc, tc) ->
+l:m_erge := { ((n0, k0, v0, s0, r0, t0), (n, k, v, s, r, t)) ((nc, kc, vc, sc, rc, tc), ids, ver) ->
   z := t_ally n0
   ret := ((z t_ake tc) = 0) & t0 = 1
   t1 := ((z t_ake t) * n_ot ret) c_at z d_rop t
@@ -362,27 +365,59 @@ l:m_erge := { ((n0, k0, v0, s0, r0, t0), (n, k, v, s, r, t)) (nc, kc, vc, sc, rc
   ka := A s_elect h:k_ey (nc, kc, vc)
   N := (w_here n_ot ka m_ember? on) s_elect A
   conflicts := '+ r_/ (N s_elect h:k_ey (nc, kc, vc)) m_ember? off
-  ((n c_at N s_elect nc, k c_at N s_elect kc, v c_at N s_elect vc, s c_at N s_elect sc, r c_at N s_elect rc, t1 c_at N s_elect tc), ((t_ally A) - t_ally N) c_at conflicts)
+  src := (N s_elect sc) s_elect ids c_at 0
+  ((n c_at N s_elect nc, k c_at N s_elect kc, v c_at N s_elect vc, s c_at src, r c_at (t_ally N) r_eshape ver, t1 c_at N s_elect tc), ((t_ally A) - t_ally N) c_at conflicts)
 }
 
-## `(D, prices, config, (rule, L, E, r)) t_ree (K, (TL, RL), (TH, RH))`:
+## Whether the suite holds under K: none of the learning tasks SL nor
+## the validation tasks SV fails (check 1), and the tokens of solving
+## them; always (1, 0) if check is 0.
+h:h_olds := { (prices, D, check) (K, (TL, RL, TV, RV), SL, SV) ->
+  check = 0 ? (1, 0)
+  (b1, t1) := (prices, K, D) h:b_reaks (TL, RL, SL)
+  (b2, t2) := (prices, K, D) h:b_reaks (TV, RV, SV)
+  (0 = b1 + b2, t1 + t2)
+}
+
+## ok ? a, else b.
+h:p_ick := { (ok, a, b) ->
+  ok ? a
+  b
+}
+
+## `(D, prices, config, (rule, L, E, r, mr)) t_ree (K, (TL, RL, TV, RV), (TH, RH))`:
 ## split learners: E epochs; in each, the learning tasks are split into
 ## L leaves by rule (l_eaves, under the repository as it stands), each
 ## leaf learns for r rounds from it on its own tasks (l_earn with
 ## config; a leaf validates on its own passed tasks), and the leaves'
-## learning is merged (m_erge, in leaf order). Leaves run side by side:
-## an epoch is r rounds of wall clock. L = 1 is a single learner.
+## learning is merged (m_erge, in leaf order) by merge rule mr:
+##
+##   1 union: everything, unchecked;
+##   2 the whole merge checked against the regression suite (the
+##     learning tasks answered at the epoch's start): if any fails, the
+##     parent is kept and every leaf's learning lost;
+##   3 child by child: a leaf's learning is kept only if the merge so
+##     far with it still passes the suite;
+##   4 as 3, the suite also holding the validation tasks (TV, with
+##     references RV) answered at the epoch's start.
+##
+## A check solves the suite (its tokens counted). Leaves run side by
+## side: an epoch is r rounds of wall clock. L = 1 is a single learner.
 ## (K after, report): a row for the start, then one per epoch: epoch,
-## learning tasks answered, held-out answered, active entries, edits
-## kept, rejected, regressions over the epoch, stalls (leaf rounds with
-## a failed task and no edit kept), duplicates, conflicts, tokens.
-l:t_ree := { (D, prices, (b, s, e, w, check, dq, reflect), (rule, L, E, r)) (K0, (TL, RL), (TH, RH)) ->
+## learning tasks answered, held-out answered, active terms and rules,
+## edits kept, rejected, regressions over the epoch, stalls (leaf rounds
+## with a failed task and no edit kept), duplicates, conflicts, tokens,
+## merges rejected (leaves, or the whole merge).
+l:t_ree := { (D, prices, (b, s, e, w, check, dq, reflect), (rule, L, E, r, mr)) (K0, (TL, RL, TV, RV), (TH, RH)) ->
   a_ll := { K -> 0 = (K, D) l:e_rrors (TL, RL) }
   h_eld := { K -> '+ r_/ 0 = (K, D) l:e_rrors (TH, RH) }
-  start := 0 c_at ('+ r_/ a_ll K0) c_at (h_eld K0) c_at (kn:p_rompt K0) c_at 0 0 0 0 0 0 0
+  start := 0 c_at ('+ r_/ a_ll K0) c_at (h_eld K0) c_at (kn:p_rompt K0) c_at 0 0 0 0 0 0 0 0
+  sets := (TL, RL, TV, RV)
   (K, x, rows) := E '{ (Ke, ep, acc) ->
     leaf := (rule, L, Ke, D) l:l_eaves (TL, RL)
     cfg := (b, s, e, w + r * ep - 1, check, dq, reflect)
+    SL := w_here a_ll Ke
+    SV := w_here (mr = 4) & 0 = (Ke, D) l:e_rrors (TV, RV)
     (Km, j, st) := L '{ (Ka, j, tot) ->
       ids := w_here leaf = j
       0 = t_ally ids ? (Ka, j + 1, tot)
@@ -390,11 +425,15 @@ l:t_ree := { (D, prices, (b, s, e, w, check, dq, reflect), (rule, L, E, r)) (K0,
       Rj := ids s_elect RL
       (Kc, rep) := (D, prices, cfg) l:l_earn (Ke, r, (Tj, Rj, Tj, Rj), (Tj, Rj))
       stalls := '+ r_/ (0 = 1 d_rop 6 s_elect_2 rep) & (t_ally ids) > -1 d_rop 2 s_elect_2 rep
-      (Kn, dc) := (Ke, Ka) l:m_erge Kc
-      (Kn, j + 1, tot + ('+ r_/ 6 s_elect_2 rep) c_at ('+ r_/ 7 s_elect_2 rep) c_at stalls c_at dc c_at '+ r_/ 10 s_elect_2 rep)
-    } p_ower (Ke, 1, 0 0 0 0 0 0)
-    reg := '+ r_/ (a_ll Ke) & n_ot a_ll Km
-    (Km, ep + 1, acc c_at ep c_at ('+ r_/ a_ll Km) c_at (h_eld Km) c_at (kn:p_rompt Km) c_at (2 t_ake st) c_at reg c_at 2 d_rop st)
+      (Kn, dc) := (Ke, Ka) l:m_erge (Kc, ids, ep)
+      (ok, ct) := (prices, D, mr > 2) h:h_olds (Kn, sets, SL, SV)
+      Kq := h:p_ick (ok, Kn, Ka)
+      (Kq, j + 1, tot + ('+ r_/ 6 s_elect_2 rep) c_at ('+ r_/ 7 s_elect_2 rep) c_at stalls c_at dc c_at (ct + '+ r_/ 10 s_elect_2 rep) c_at n_ot ok)
+    } p_ower (Ke, 1, 0 0 0 0 0 0 0)
+    (ok2, ct2) := (prices, D, mr = 2) h:h_olds (Km, sets, SL, SV)
+    Kf := h:p_ick (ok2, Km, Ke)
+    reg := '+ r_/ (a_ll Ke) & n_ot a_ll Kf
+    (Kf, ep + 1, acc c_at ep c_at ('+ r_/ a_ll Kf) c_at (h_eld Kf) c_at (kn:p_rompt Kf) c_at (2 t_ake st) c_at reg c_at (3 4 5 s_elect st) c_at ((6 s_elect st) + ct2) c_at (7 s_elect st) + n_ot ok2)
   } p_ower (K0, 1, start)
-  (K, ((E + 1) c_at 11) r_eshape rows)
+  (K, ((E + 1) c_at 12) r_eshape rows)
 }

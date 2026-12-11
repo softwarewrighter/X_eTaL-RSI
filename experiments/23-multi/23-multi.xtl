@@ -30,12 +30,14 @@ D := co:d_ocuments @
 T := co:t_asks @
 TL := (1 co:i_n T) le:s_ubset T
 RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
 TH := (3 co:i_n T) le:s_ubset T
 RH := D co:t_ruth TH
 prices := (400, 10, 40, 30, 3, 15)
 E := 5
 u:r_un := { (rule, L, reflect, w, epochs) ->
-  (K, r) := (D, prices, (4, 99, 4, w, 1, 300, reflect), (rule, L, epochs, 2)) le:t_ree (kn:e_mpty @, (TL, RL), (TH, RH))
+  (K, r) := (D, prices, (4, 99, 4, w, 1, 300, reflect), (rule, L, epochs, 2, 1)) le:t_ree (kn:e_mpty @, (TL, RL, TV, RV), (TH, RH))
   r
 }
 

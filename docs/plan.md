@@ -415,6 +415,16 @@ skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
    a regression suite before it is accepted (else the parent's kept),
    every entry carrying its parent version, source tasks and
    validation; experiment 24, what each merge rule keeps and loses.
+   [DONE]: `t_ree`'s merge rules (union; the whole merge checked
+   against the regression suite, the training tasks answered at the
+   epoch's start; child by child; child by child with the validation
+   tasks), merged entries carrying source task and version (epoch).
+   Experiment 24, 2 leaves by topic and 8 at random, 8 seeds: no
+   checked merge regresses; checking the whole merge is worst with
+   either tree; with 8 leaves child by child beats union (87 against
+   84 held-out of 96) at 2.9 times the tokens; with 2 leaves every
+   check loses to union (a refused leaf is half the epoch's learning,
+   and the same leaf is refused again).
 7. page and report: a live page and the results in `docs/report.md`.
 
 ## Saga 7 -- compile  [PROPOSED]

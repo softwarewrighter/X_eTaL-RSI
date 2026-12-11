@@ -1,17 +1,17 @@
 Experiment 23: Split learners
 seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens; a single learner, then 8 leaves at random:
-0  1  4  0 0 0 0 0 0 0      0
-1  2  3 12 6 2 0 0 0 0 103086
-2 13  5 18 6 2 0 0 0 0 157244
-3 29 11 20 6 0 0 0 0 0 270414
-4 36 12 23 3 0 0 0 0 0 266958
-5 36 12 23 0 0 0 0 0 0 115020
-0  1  4  0  0  0 0 0  0 0      0
-1 28 11 27 34 12 0 1 25 0 212105
-2 29 12 24 13  1 1 0  0 0 226286
-3 36 12 25  9  1 0 0  4 3 188166
-4 36 12 25  0  0 0 0  0 0 117900
-5 36 12 25  0  0 0 0  0 0 117900
+0  1  4  0 0 0 0 0 0 0      0 0
+1  2  3 12 6 2 0 0 0 0 103086 0
+2 13  5 18 6 2 0 0 0 0 157244 0
+3 29 11 20 6 0 0 0 0 0 270414 0
+4 36 12 23 3 0 0 0 0 0 266958 0
+5 36 12 23 0 0 0 0 0 0 115020 0
+0  1  4  0  0  0 0 0  0 0      0 0
+1 28 11 27 34 12 0 1 25 0 212105 0
+2 29 12 24 13  1 1 0  0 0 226286 0
+3 36 12 25  9  1 0 0  4 3 188166 0
+4 36 12 25  0  0 0 0  0 0 117900 0
+5 36 12 25  0  0 0 0  0 0 117900 0
 summed over the 8 seeds, an arm a row (single; 2 leaves by topic, skill, failure, random; random 3, 4, 8, 27 leaves; single and 4 leaves with reflection): training answered (of 288), held-out (of 96), kept, rejected, regressions, stalls, duplicates, conflicts, tokens, entries, the single learner's held-out at the same tokens, training answered after the first epoch:
 283 88 154  61  0  9   0  0  8595666 195 88  21
 285 86 225  47 33 10   8 25  8082270 196 87 167

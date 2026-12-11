@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../24-merge.xtl"
+exit_code = 0

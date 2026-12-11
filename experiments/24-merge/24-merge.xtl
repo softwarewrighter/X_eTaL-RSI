@@ -1,0 +1,91 @@
+#!/usr/bin/env xetal
+## 24 Merge: what each merge rule keeps and loses
+##
+## Run with "just run-exp 24". A deterministic simulation: the firm
+## (Corpus), the scripted solver (Knowledge) and scripted learners
+## (Learners) whose diagnoses are wrong one time in four by rule.
+## Tokens are priced, not measured.
+##
+## Split learners learn side by side and their learning is merged
+## (experiment 23 merged by union, unchecked, and regressed). Recursa
+## merges children's revisions into the parent; here merging is its
+## own step with four rules: union; the whole merge checked against a
+## regression suite (the training tasks answered at the epoch's start),
+## the parent kept if any fails; child by child, a leaf's learning kept
+## only if the suite still passes; and child by child with the
+## validation tasks answered at the epoch's start in the suite too.
+## Every merged entry carries its source task and the repository
+## version the merge made. Two trees: 2 leaves by topic (experiment
+## 23's most conflicted) and 8 at random (its most duplicated); 5
+## epochs of 2 rounds; 8 seeds of which diagnoses are wrong, summed.
+
+"Experiment 24: Merge"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+S := (TL, RL, TV, RV)
+prices := (400, 10, 40, 30, 3, 15)
+E := 5
+seeds := 0 1000 2000 3000 4000 5000 6000 7000
+u:r_un := { (rule, L, mr, w) ->
+  (D, prices, (4, 99, 4, w, 1, 300, 0), (rule, L, E, 2, mr)) le:t_ree (kn:e_mpty @, S, (TH, RH))
+}
+
+### One seed, epoch by epoch
+
+"seed 0, 8 leaves at random, union then child by child: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens, merges rejected:"
+(K1, r1) := u:r_un (4, 8, 1, 0)
+r1
+(K3, r3) := u:r_un (4, 8, 3, 0)
+r3
+"the child-by-child repository's terms and rules (kind, key, value, source task, version, status), the given ones' source 0:"
+(n, k, v, s, r, t) := K3
+on := w_here n < 3
+on s_elect kn:r_ows K3
+
+### Every rule, both trees, every seed
+
+## A run's measures: training and held-out answered at the end, edits
+## kept, regressions, merges rejected, duplicates, conflicts, tokens,
+## active terms and rules at the end.
+u:m_easure := { (K, r) ->
+  last := r_avel (E + 1) s_elect r
+  (2 3 s_elect last) c_at (m_ix '{ j -> '+ r_/ j s_elect_2 r } m_ap 5 7 12 9 10 11) c_at 4 s_elect last
+}
+u:a_rm := { (rule, L, mr) -> '+ r_/ m_ix '{ w -> u:m_easure u:r_un (rule, L, mr, w) } m_ap seeds }
+arms := 8 3 r_eshape 1 2 1 1 2 2 1 2 3 1 2 4 4 8 1 4 8 2 4 8 3 4 8 4
+M := m_ix '{ i ->
+  a := r_avel i s_elect arms
+  u:a_rm (1 s_elect a, 2 s_elect a, 3 s_elect a)
+} m_ap r_ange 8
+"summed over the 8 seeds, an arm a row (2 by topic, then 8 at random; each: union, whole merge checked, child by child, child by child with validation): training answered (of 288), held-out (of 96), kept, regressions, merges rejected, duplicates, conflicts, tokens, entries:"
+M
+"tokens over union's, per cent (each tree):"
+C := 8 s_elect_2 M
+(100 * 1 2 3 4 s_elect C) d_iv 1 s_elect C
+(100 * 5 6 7 8 s_elect C) d_iv 5 s_elect C
+
+### The claims, checked
+
+G := 1 s_elect_2 M
+H := 2 s_elect_2 M
+R := 4 s_elect_2 M
+J := 5 s_elect_2 M
+x1 := "union regresses; every checked merge never does (the suite is exactly what a regression would break)" k:t_est ((0 < 1 5 s_elect R) c_at 2 3 4 6 7 8 s_elect R) k:i_s 1 1 0 0 0 0 0 0
+x2 := "checking the whole merge rejects whole merges: everything every leaf learned that epoch is lost" k:t_est (0 < 2 6 s_elect J) k:i_s 1 1
+x3 := "with 8 leaves, checking child by child answers more training tasks than checking the whole merge" k:t_est ((7 s_elect G) > 6 s_elect G) k:i_s 1
+x4 := "a check costs tokens: child by child spends more than union" k:t_est ((3 7 s_elect C) > 1 5 s_elect C) k:i_s 1 1
+x5 := "with 2 leaves by topic every check answers fewer held-out tasks than union: a refused leaf is half of what the epoch learned, and the same leaf is refused again" k:t_est ((2 3 4 s_elect H) < 1 s_elect H) k:i_s 1 1 1
+x6 := "with 8 leaves at random, checking child by child (with or without the validation tasks) answers more held-out tasks than union" k:t_est ((7 8 s_elect H) > 5 s_elect H) k:i_s 1 1
+x7 := "checking the whole merge answers the fewest held-out tasks with either tree" k:t_est (((2 s_elect H) = 'm_in r_/ 1 2 3 4 s_elect H) c_at (6 s_elect H) = 'm_in r_/ 5 6 7 8 s_elect H) k:i_s 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7

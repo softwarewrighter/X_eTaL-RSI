@@ -1,6 +1,6 @@
 number = 6
 slug = "merge"
-status = "pending"
+status = "in-progress"
 description = "Saga 6 step 6: merging as its own step: duplicates removed, conflicts detecte..."
 role = "production"
 context_files = []
