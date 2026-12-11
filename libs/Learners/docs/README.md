@@ -29,7 +29,8 @@ Nothing is deleted.
 
 A diagnosis reads a failed learning task's answer against its
 reference (learning tasks have references; held-out tasks are never
-shown) and proposes the first edit that applies:
+shown) and proposes the first edit that applies (one that changes the
+repository and is not remembered as rejected):
 
 1. an extra document about another concept, found through a learned
    term: retire the entries that map its term to the task's concepts;
@@ -59,9 +60,15 @@ another on the repository as it stands, and decides on each edit by
 | 1 | its task has fewer errors, and none of `s` passed learning tasks (taken in turn; 99: all) fails |
 | 2 | as 1, and no passed validation task fails either |
 
-One diagnosis in `e` is wrong (0: none), which ones set by the task's
-number, the round's and a seed `w`. The configuration is `(b, s, e, w,
-check, dq)`; `dq` is the tokens a diagnosis writes. Tokens are priced
+One diagnosis in `e` is wrong (0: none), which ones set by a hash of
+the task (concept, term, group, type) and of the round's number plus
+`w`: the same task is wrong in the same round however the tasks are
+split; a seed is a multiple of 1000 in `w`. The configuration is `(b,
+s, e, w, check, dq, reflect)`; `dq` is the tokens a diagnosis writes.
+With `reflect` 1 a rejected edit is written into the repository as a
+memory entry (kind 5, key its `s_ignature`) and is never proposed
+again: the diagnosis proposes the next edit that applies. Memory never
+forgets: an edit rejected for the moment stays refused. Tokens are priced
 with Knowledge's prices: solving is a composed program per task
 (mode 2); a diagnosis reads the prompt and lists the documents answered
 and referenced; validation solves every task it checks.
@@ -79,6 +86,32 @@ round:
 | 9 | regressions: learning tasks answered at the round's start and not at its end |
 | 10 | tokens spent in the round |
 
+## Split learners
+
+`t_ree` runs epochs. In each, `l_eaves` splits the learning tasks into
+`L` leaves by a rule, each leaf learns for `r` rounds from the
+repository as it stands on its own tasks (validating on its own
+passed tasks), and `m_erge` merges the leaves' learning into it, in
+leaf order. Leaves run side by side: an epoch is `r` rounds of wall
+clock. `L` = 1 is a single learner.
+
+| Rule | Leaf by |
+| ---- | ------- |
+| 1 topic | the concept asked about |
+| 2 skill | the practice group (the scope a task needs) |
+| 3 failure | what a diagnosis under the repository proposes (a task that passes goes in turn) |
+| 4 random | a hash of the task's number |
+
+A tree of depth d and branching b has b ^ d leaves; a key's digits in
+base b choose the branch at each level, so the leaves are the keys
+modulo L. The merge is a union and checks nothing: the base entries a
+child retired are retired, the active entries it added are added
+unless already active (a duplicate), and an added entry another child
+retired is a conflict. A report row per epoch: epoch, learning tasks
+answered, held-out answered, active terms and rules, kept, rejected,
+regressions over the epoch, stalls (leaf rounds with a failed task and
+no edit kept), duplicates, conflicts, tokens.
+
 ## Functions
 
 | Function | Type | What |
@@ -91,6 +124,11 @@ round:
 | `(prices, K, D) le:t_okens T` | `(...) -> tasks -> Int` | the tokens of solving T, composed |
 | `(prices, D, (TL, RL, TV, RV)) le:v_alidate (K, E, f, P, PV)` | `(...) -> (...) -> (Int, Int, Int)` | (keep, passed tasks broken, tokens) |
 | `(D, prices, config) le:r_ound (K, i, (TL, RL, TV, RV))` | `(...) -> (...) -> ((...), Int)` | one round: K after, and (proposed, kept, rejected, kept that broke, tokens) |
+| `le:s_ignature E` | `Int -> Int` | an edit as one number (its first two rows) |
+| `le:m_emory K` | `(...) -> Int` | active memory entries (rejected edits) |
+| `(rule, L, K, D) le:l_eaves (TL, RL)` | `(...) -> (tasks, Int) -> Int` | each learning task's leaf, 1 to L |
+| `(K0, Km) le:m_erge Kc` | `(...) -> (...) -> ((...), Int)` | a child's learning merged into Km: Km after, (duplicates, conflicts) |
+| `(D, prices, config, (rule, L, E, r)) le:t_ree (K, (TL, RL), (TH, RH))` | `(...) -> (...) -> ((...), Int)` | split learners for E epochs of r rounds: K after, the report |
 | `(D, prices, config) le:l_earn (K, R, (TL, RL, TV, RV), (TH, RH))` | `(...) -> (...) -> ((...), Int)` | R rounds: K after, and the report |
 
 The exports' types are pinned in `../tests/types.rgt`.

@@ -14,7 +14,8 @@
 ##
 ## The diagnosis reads the failed task's answer against its reference
 ## (learning tasks have references; held-out tasks are never shown) and
-## proposes the first edit that applies, in this order:
+## proposes the first edit that applies (changes the repository, and is
+## not remembered as rejected), in this order:
 ##
 ##   1. an extra document about another concept, found through a learned
 ##      term: retire the entries that map its term to the task's concepts;
@@ -97,6 +98,7 @@ l:d_iagnose := { (K, (m, g, y, d, c, t, v, s, k)) (task, want, wrong, src, ver) 
 h:p_ropose := { (K, (m, g, y, d, c, t, v, s, k)) (task, got, want, wrong, src, ver) ->
   (tt, gt) := (2 s_elect task, 3 s_elect task)
   (en, ek, ev, es, er, et) := K
+  mem := (w_here (en = 5) & et = 1) s_elect ek
   miss := want & n_ot got
   extra := got & n_ot want
   wc := (f_irst w_here want) s_elect c
@@ -105,18 +107,43 @@ h:p_ropose := { (K, (m, g, y, d, c, t, v, s, k)) (task, got, want, wrong, src, v
   xt := (f_irst xr c_at 1) s_elect t
   ri := w_here (en = 1) & (et = 1) & (ek = xt) & ev m_ember? cs
   z := t_ally ri
-  0 < t_ally xr ? o_\ (6 c_at z) r_eshape (z r_eshape 1) c_at (z r_eshape xt) c_at (ri s_elect ev) c_at (z r_eshape src) c_at (z r_eshape ver) c_at z r_eshape 0
+  C1 := h:r_etire (z, xt, ri s_elect ev, src, ver)
+  (0 < t_ally xr) & (0 < z) & n_ot (l:s_ignature C1) m_ember? mem ? C1
   S := K kn:s_earch tt
   mt := w_here miss & n_ot t m_ember? S
   td := (f_irst mt c_at 1) s_elect t
   lb := 1 + (wrong + wc - 1) m_od 8
-  0 < t_ally mt ? 2 6 r_eshape 1 c_at tt c_at lb c_at src c_at ver c_at 1 1 c_at td c_at lb c_at src c_at ver c_at 1
+  C2 := h:n_ew (K, 2 6 r_eshape 1 c_at tt c_at lb c_at src c_at ver c_at 1 1 c_at td c_at lb c_at src c_at ver c_at 1)
+  (0 < t_ally mt) & (0 < t_ally C2) & n_ot (l:s_ignature C2) m_ember? mem ? C2
   sc := w_here (miss & (k != gt) & g = gt) | extra & g != gt
-  (0 < t_ally sc) & n_ot K kn:r_ule 1 ? 1 6 r_eshape 2 1 1 c_at src c_at ver c_at 1
+  C3 := 1 6 r_eshape 2 1 1 c_at src c_at ver c_at 1
+  (0 < t_ally sc) & (n_ot K kn:r_ule 1) & n_ot (l:s_ignature C3) m_ember? mem ? C3
   vr := w_here extra & n_ot co:c_urrent (m, g, y, d, c, t, v, s, k)
-  (0 < t_ally vr) & n_ot K kn:r_ule 2 ? 1 6 r_eshape 2 2 1 c_at src c_at ver c_at 1
+  C4 := 1 6 r_eshape 2 2 1 c_at src c_at ver c_at 1
+  (0 < t_ally vr) & (n_ot K kn:r_ule 2) & n_ot (l:s_ignature C4) m_ember? mem ? C4
   l:e_dit @
 }
+
+## An edit retiring z entries: term xt's mappings to the values vs.
+h:r_etire := { (z, xt, vs, src, ver) ->
+  z = 0 ? l:e_dit @
+  o_\ (6 c_at z) r_eshape (z r_eshape 1) c_at (z r_eshape xt) c_at vs c_at (z r_eshape src) c_at (z r_eshape ver) c_at z r_eshape 0
+}
+
+## `s_ignature E`: an edit as one number, from its first two rows'
+## kind, key, value and status (what a memory of rejected edits keeps).
+## >> "le:" u_se< "Learners"
+## >> le:s_ignature 2 6 r_eshape 1 9 3 1 1 1 1 7 3 1 1 1
+## 1090310703
+l:s_ignature := { E ->
+  ks := (h:k_ey (1 s_elect_2 E, 2 s_elect_2 E, 3 s_elect_2 E)) + 30000 * 1 - 6 s_elect_2 E
+  k2 := 2 t_ake ks c_at 0 0
+  (100000 * 1 s_elect k2) + 2 s_elect k2
+}
+
+## `m_emory K`: the active memory entries (kind 5: an edit rejected,
+## key its signature).
+l:m_emory := { (n, k, v, s, r, t) -> '+ r_/ (n = 5) & t = 1 }
 
 ### Scoring
 
@@ -174,7 +201,7 @@ h:b_reaks := { (prices, K, D) (T, R, P) ->
 
 ### The learner
 
-## `(D, prices, (b, s, e, w, check, dq)) r_ound (K, i, (TL, RL, TV, RV))`:
+## `(D, prices, (b, s, e, w, check, dq, reflect)) r_ound (K, i, (TL, RL, TV, RV))`:
 ## one round of the leaf learner, round i, on the learning tasks TL with
 ## references RL: solve them all; diagnose up to b failed tasks (taken
 ## in turn, from a place that moves with the round), one after another
@@ -182,12 +209,17 @@ h:b_reaks := { (prices, K, D) (T, R, P) ->
 ## 0 keep it; 1 validate it on its task and s passed learning tasks
 ## (taken in turn); 2 also on every passed validation task (TV, with
 ## references RV; solved at the round's start). A diagnosis is wrong
-## one time in e (0: never), which ones set by the task's number, the
-## round's and w. (K after, a row: proposed, kept, rejected,
+## one time in e (0: never), which ones set by a hash of the task's
+## concept, term, group and type and of the round's number plus w (the
+## same task is wrong in the same round however the tasks are split;
+## a seed is a multiple of 1000 in w, and a later start adds to it). If reflect is
+## 1, a rejected edit is written into K as a memory entry (kind 5, key
+## its signature), and no diagnosis proposes it again: it proposes the
+## next edit that applies. (K after, a row: proposed, kept, rejected,
 ## kept that broke a validated task, tokens). A diagnosis costs the
-## prompt, dq tokens written, and the documents answered and
-## referenced, listed.
-l:r_ound := { (D, prices, (b, s, e, w, check, dq)) (K, i, (TL, RL, TV, RV)) ->
+## prompt (with the memory's entries), dq tokens written, and the
+## documents answered and referenced, listed.
+l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect)) (K, i, (TL, RL, TV, RV)) ->
   (p0, pe, pc, pd, pa, pq) := prices
   pass := ((K, D) l:e_rrors (TL, RL)) = 0
   F2 := h:t_urn (w_here n_ot pass, b, (i - 1) * b)
@@ -198,14 +230,17 @@ l:r_ound := { (D, prices, (b, s, e, w, check, dq)) (K, i, (TL, RL, TV, RV)) ->
     f := j s_elect F2
     task := r_avel f s_elect co:t_able TL
     want := r_avel f s_elect RL
-    wrong := (e > 0) & 0 = ((f * 7) + (i * 3) + w) m_od 1 m_ax e
+    tk := ((2 s_elect task) * 31) + ((3 s_elect task) * 7) + ((4 s_elect task) * 3) + 5 s_elect task
+    hx := (((tk * 7919) + (i + w) * 104729) m_od 10007) * 48271
+    wrong := (e > 0) & 0 = (hx m_od 10007) m_od 1 m_ax e
     E := (Ka, D) l:d_iagnose (1 d_rop task, want, wrong, f, i)
     (got, trace) := (Ka, D) kn:s_olve 1 d_rop task
-    dt := (p0 + pe * kn:p_rompt Ka) + dq + pd * ('+ r_/ got) + '+ r_/ want
+    dt := (p0 + pe * (kn:p_rompt Ka) + l:m_emory Ka) + dq + pd * ('+ r_/ got) + '+ r_/ want
     some := 0 < t_ally E
     (keep, broken, vt) := (prices, D, (TL, RL, TV, RV)) l:v_alidate (Ka, E, f, P2, PV)
     kept := some & (check = 0) | keep
-    Kb := h:m_aybe (Ka, E, kept)
+    note := reflect & some & n_ot kept
+    Kb := h:a_fter (Ka, E, kept, note, f, i)
     (Kb, j + 1, acc + some c_at kept c_at (some & n_ot kept) c_at (kept & broken > 0) c_at dt + (check > 0) * some * vt)
   } p_ower (K, 1, 0 0 0 0 0)
   (K2, row + 0 0 0 0 1 * solve)
@@ -219,9 +254,10 @@ h:t_urn := { (L, c, at) ->
   (1 + ((at + r_ange c m_in z) - 1) m_od z) s_elect L
 }
 
-## K with E if ok, else K.
-h:m_aybe := { (K, E, ok) ->
+## K with E if ok; else, if note, K with a memory of E's rejection.
+h:a_fter := { (K, E, ok, note, f, i) ->
   ok ? K l:a_pply E
+  note ? K kn:a_dd 5 c_at (l:s_ignature E) c_at 1 c_at f c_at i c_at 1
   K
 }
 
@@ -245,4 +281,120 @@ l:l_earn := { (D, prices, config) (K0, R, (TL, RL, TV, RV), (TH, RH)) ->
     (Kb, i + 1, acc c_at i c_at ('+ r_/ after) c_at (h_eld Kb) c_at (kn:a_ctive Kb) c_at (4 t_ake row) c_at reg c_at 5 s_elect row)
   } p_ower (K0, 1, start)
   (K, ((R + 1) c_at 10) r_eshape rows)
+}
+
+### Split learners
+
+## `(rule, L, K, D) l_eaves (TL, RL)`: the leaf (1 to L) each learning
+## task goes to. rule 1, topic: by the concept asked about; 2, skill:
+## by the practice group (the scope a task needs); 3, failure: by what
+## a diagnosis under K proposes for it (retire, join terms, rule 1,
+## rule 2; a task that passes goes in turn); 4, random: by a hash of
+## its number. A tree of depth d and branching b has L = b ^ d leaves:
+## a key's digits in base b choose the branch at each level, so the
+## leaves are the keys modulo L.
+## >> "le:" u_se< "Learners"
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> D := co:d_ocuments @
+## >> T := co:t_asks @
+## >> TL := (1 co:i_n T) le:s_ubset T
+## >> RL := D co:t_ruth TL
+## >> 8 t_ake (1, 4, kn:e_mpty @, D) le:l_eaves (TL, RL)
+## 3 1 4 2 3 1 4 2
+l:l_eaves := { (rule, L, K, D) (TL, RL) ->
+  (c, t, g, y, s) := TL
+  i := r_ange t_ally c
+  cat := (rule, K, D) h:c_ategories (TL, RL)
+  key := (rule = 1) * c
+  key2 := key + (rule = 2) * g
+  key3 := key2 + (rule = 3) * cat + (cat = 0) * 4 + i
+  key4 := key3 + (rule = 4) * 1 + ((i * 7919) + 13) m_od 1009
+  1 + (key4 - 1) m_od L
+}
+
+## What a diagnosis under K proposes for each task (all 0 unless rule
+## is 3, the only rule that needs them).
+h:c_ategories := { (rule, K, D) (TL, RL) ->
+  rule != 3 ? (t_ally RL) r_eshape 0
+  m_ix '{ f ->
+    task := 1 d_rop r_avel f s_elect co:t_able TL
+    E := (K, D) l:d_iagnose (task, r_avel f s_elect RL, 0, 0, 0)
+    h:c_ategory E
+  } m_ap r_ange t_ally RL
+}
+
+## What an edit does: 0 nothing, 1 retire, 2 join terms, 3 rule 1, 4
+## rule 2.
+h:c_ategory := { E ->
+  0 = t_ally E ? 0
+  row := r_avel 1 s_elect E
+  (n, k, st) := (1 s_elect row, 2 s_elect row, 6 s_elect row)
+  ((n = 1) * 2 - st = 0) + (n = 2) * 2 + k
+}
+
+## `(K0, Km) m_erge Kc`: a child's learning merged into Km, where K0 is
+## what the child started from and Km extends K0 (the merge so far):
+## the base entries the child retired are retired, and the active
+## entries it added are added unless Km already has them active.
+## (Km after, (duplicates, conflicts)): duplicates are entries another
+## child had learned already; conflicts, entries added that a child
+## retired. Union only: nothing is checked (experiment 24 checks).
+## >> "le:" u_se< "Learners"
+## >> "kn:" u_se< "Knowledge"
+## >> K0 := (kn:e_mpty @) kn:a_dd 1 5 2 0 1 1
+## >> Ka := K0 kn:a_dd 1 6 2 1 1 1
+## >> Kb := (K0 le:a_pply 1 6 r_eshape 1 5 2 0 1 0) kn:a_dd 1 6 2 2 1 1
+## >> (K1, x1) := (K0, K0) le:m_erge Ka
+## >> (K2, x2) := (K0, K1) le:m_erge Kb
+## >> kn:r_ows K2
+## 1 5 2 0 1 0
+## 1 6 2 1 1 1
+## >> x2
+## 1 0
+l:m_erge := { ((n0, k0, v0, s0, r0, t0), (n, k, v, s, r, t)) (nc, kc, vc, sc, rc, tc) ->
+  z := t_ally n0
+  ret := ((z t_ake tc) = 0) & t0 = 1
+  t1 := ((z t_ake t) * n_ot ret) c_at z d_rop t
+  A := z + w_here (z d_rop tc) = 1
+  on := (w_here t1 = 1) s_elect h:k_ey (n, k, v)
+  off := (w_here t1 = 0) s_elect h:k_ey (n, k, v)
+  ka := A s_elect h:k_ey (nc, kc, vc)
+  N := (w_here n_ot ka m_ember? on) s_elect A
+  conflicts := '+ r_/ (N s_elect h:k_ey (nc, kc, vc)) m_ember? off
+  ((n c_at N s_elect nc, k c_at N s_elect kc, v c_at N s_elect vc, s c_at N s_elect sc, r c_at N s_elect rc, t1 c_at N s_elect tc), ((t_ally A) - t_ally N) c_at conflicts)
+}
+
+## `(D, prices, config, (rule, L, E, r)) t_ree (K, (TL, RL), (TH, RH))`:
+## split learners: E epochs; in each, the learning tasks are split into
+## L leaves by rule (l_eaves, under the repository as it stands), each
+## leaf learns for r rounds from it on its own tasks (l_earn with
+## config; a leaf validates on its own passed tasks), and the leaves'
+## learning is merged (m_erge, in leaf order). Leaves run side by side:
+## an epoch is r rounds of wall clock. L = 1 is a single learner.
+## (K after, report): a row for the start, then one per epoch: epoch,
+## learning tasks answered, held-out answered, active entries, edits
+## kept, rejected, regressions over the epoch, stalls (leaf rounds with
+## a failed task and no edit kept), duplicates, conflicts, tokens.
+l:t_ree := { (D, prices, (b, s, e, w, check, dq, reflect), (rule, L, E, r)) (K0, (TL, RL), (TH, RH)) ->
+  a_ll := { K -> 0 = (K, D) l:e_rrors (TL, RL) }
+  h_eld := { K -> '+ r_/ 0 = (K, D) l:e_rrors (TH, RH) }
+  start := 0 c_at ('+ r_/ a_ll K0) c_at (h_eld K0) c_at (kn:p_rompt K0) c_at 0 0 0 0 0 0 0
+  (K, x, rows) := E '{ (Ke, ep, acc) ->
+    leaf := (rule, L, Ke, D) l:l_eaves (TL, RL)
+    cfg := (b, s, e, w + r * ep - 1, check, dq, reflect)
+    (Km, j, st) := L '{ (Ka, j, tot) ->
+      ids := w_here leaf = j
+      0 = t_ally ids ? (Ka, j + 1, tot)
+      Tj := ids l:s_ubset TL
+      Rj := ids s_elect RL
+      (Kc, rep) := (D, prices, cfg) l:l_earn (Ke, r, (Tj, Rj, Tj, Rj), (Tj, Rj))
+      stalls := '+ r_/ (0 = 1 d_rop 6 s_elect_2 rep) & (t_ally ids) > -1 d_rop 2 s_elect_2 rep
+      (Kn, dc) := (Ke, Ka) l:m_erge Kc
+      (Kn, j + 1, tot + ('+ r_/ 6 s_elect_2 rep) c_at ('+ r_/ 7 s_elect_2 rep) c_at stalls c_at dc c_at '+ r_/ 10 s_elect_2 rep)
+    } p_ower (Ke, 1, 0 0 0 0 0 0)
+    reg := '+ r_/ (a_ll Ke) & n_ot a_ll Km
+    (Km, ep + 1, acc c_at ep c_at ('+ r_/ a_ll Km) c_at (h_eld Km) c_at (kn:p_rompt Km) c_at (2 t_ake st) c_at reg c_at 2 d_rop st)
+  } p_ower (K0, 1, start)
+  (K, ((E + 1) c_at 11) r_eshape rows)
 }

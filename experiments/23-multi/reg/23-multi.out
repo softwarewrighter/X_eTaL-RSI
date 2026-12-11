@@ -1,0 +1,41 @@
+Experiment 23: Split learners
+seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens; a single learner, then 8 leaves at random:
+0  1  4  0 0 0 0 0 0 0      0
+1  2  3 12 6 2 0 0 0 0 103086
+2 13  5 18 6 2 0 0 0 0 157244
+3 29 11 20 6 0 0 0 0 0 270414
+4 36 12 23 3 0 0 0 0 0 266958
+5 36 12 23 0 0 0 0 0 0 115020
+0  1  4  0  0  0 0 0  0 0      0
+1 28 11 27 34 12 0 1 25 0 212105
+2 29 12 24 13  1 1 0  0 0 226286
+3 36 12 25  9  1 0 0  4 3 188166
+4 36 12 25  0  0 0 0  0 0 117900
+5 36 12 25  0  0 0 0  0 0 117900
+summed over the 8 seeds, an arm a row (single; 2 leaves by topic, skill, failure, random; random 3, 4, 8, 27 leaves; single and 4 leaves with reflection): training answered (of 288), held-out (of 96), kept, rejected, regressions, stalls, duplicates, conflicts, tokens, entries, the single learner's held-out at the same tokens, training answered after the first epoch:
+283 88 154  61  0  9   0  0  8595666 195 88  21
+285 86 225  47 33 10   8 25  8082270 196 87 167
+278 82 192  86  7 31  38  6  8494984 191 87 182
+283 88 162  89  2 22   1  2  8228916 191 88  93
+271 86 236 114 12 21  37 17 10165159 195 88 157
+279 85 313  75 21 16  74 22  8445433 203 87 181
+280 86 293 142 27 26 124 19  7818117 196 87 209
+280 84 467 106 23 17 242 35  7031764 196 87 212
+272 85 602 161 46 63 321 56  6826473 209 87 180
+251 79 148  45  0 14   0  0  7650333 185 87  21
+273 85 278  90 26 52 113 19  7173495 196 87 209
+held-out answered at the end, per cent of 96, at equal rounds (10), then the single learner's at each arm's tokens (at its end for an arm that spends more):
+91 89 85 91 89 88 89 87 88 82 88
+91 90 90 91 91 90 90 90 90 90 90
+tokens over the single learner's, per cent:
+100 94 98 95 118 98 90 81 79 89 83
+held-out tasks gained (over 32 at the start) per million tokens:
+6 6 5 6 5 6 6 7 7 6 7
+ok: at equal rounds (10) no split answers more held-out tasks than one learner
+ok: early on, leaves learn side by side: after 2 rounds every random tree of 3 or more leaves answers more training tasks than one learner
+ok: at equal tokens one learner answers at least as many held-out tasks as any split
+ok: duplicates grow with the leaves (2, 4, 8, 27 at random): leaves learn the same edits
+ok: unchecked merges regress: every split arm has regressions, the single learner none
+ok: 27 leaves stall the most: a leaf with one or two tasks has little to learn from
+ok: reflection that never forgets costs a single learner: fewer tokens, fewer tasks answered (a correct edit rejected for the moment is never proposed again)
+7 checks, all passed

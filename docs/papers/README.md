@@ -9,7 +9,7 @@ that papers can be compared on the same workloads and combined.
 | ----- | ------------- | ----------- | ---- |
 | Exo (arXiv 2611.00463) | the harness: tools, policies, and the optimizer that revises them | 01 to 07, 10 (08, 09 planned) | [exo.md](exo.md) |
 | SIM (arXiv 2611.18856) | the optimizer's record of what it tried, carried across a change of work or world | 11 | [sim.md](sim.md) |
-| Recursa (arXiv 2611.04035) | the knowledge repository: instructions, skills and memory, learned by recursive learners | 20 to 22 done; 23 to 29 planned | [recursa.md](recursa.md) |
+| Recursa (arXiv 2611.04035) | the knowledge repository: instructions, skills and memory, learned by recursive learners | 20 to 23 done; 24 to 29 planned | [recursa.md](recursa.md) |
 
 Comparisons and hybrids of these papers are experiments 40 to 49.
 

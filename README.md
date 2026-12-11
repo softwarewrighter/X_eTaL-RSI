@@ -26,7 +26,7 @@ so that papers can be compared on the same workloads and combined.
 | ----- | ------------- | ----------- |
 | [Exo](docs/papers/exo.md) (arXiv 2611.00463) | the harness: tools, policies, and the optimizer that revises them | 01 to 07, 10 |
 | [SIM](docs/papers/sim.md) (arXiv 2611.18856) | the optimizer's record of what it tried, carried to new work | 11 |
-| [Recursa](docs/papers/recursa.md) (arXiv 2611.04035) | the knowledge repository: instructions, skills, memory, learned by recursive learners | 20 to 22 done; 23 to 29 planned |
+| [Recursa](docs/papers/recursa.md) (arXiv 2611.04035) | the knowledge repository: instructions, skills, memory, learned by recursive learners | 20 to 23 done; 24 to 29 planned |
 
 Comparisons and hybrids are experiments 40 to 49.
 [docs/papers](docs/papers/README.md) says what belongs here and how a
@@ -85,8 +85,8 @@ reflect (planned: a fictional firm's documents, with exact answers).
 | - | ---------- | ------ |
 | 20 | [harness](experiments/20-harness/README.md): composed programs against one call per operation; a composed program reads a fifth of the input tokens, less as results grow, and part of the knowledge can be worse than none | done |
 | 21 | [bootstrap](experiments/21-bootstrap/README.md): a navigation index and practice tasks from the corpus; the records' index halves what searches list and changes no answer, but the tokens barely move, and an index read off the keywords undoes learned scope | done |
-| 22 | [single learner](experiments/22-learner/README.md): solve, diagnose, edit, validate; validating on the failed task alone gains the most held-out tasks, and stricter validation costs 2 to 4 times the tokens and stalls on a latent error | done |
-| 23 | multi-learner: split learners and learner trees, learning waste | planned |
+| 22 | [single learner](experiments/22-learner/README.md): solve, diagnose, edit, validate; stricter validation removes regressions at up to 3.4 times the tokens, held-out success barely moves, and the strictest stalls on a latent error | done |
+| 23 | [split learners](experiments/23-multi/README.md): split learners and learner trees against one, learning waste, reflection; faster early, no better at the end, duplicates and regressions grow with the leaves | done |
 | 24 | merge: merging learners' revisions behind a regression suite | planned |
 | 25 | learning to learn: memories of past learning | planned |
 | 26 | knowledge compilation: a learned procedure made a tool | planned |
@@ -120,7 +120,7 @@ whether the improver itself improves.
 | [Memory](libs/Memory/docs/README.md) | the optimizer's record of its attempts by problem (self-improving memory, SIM) | done |
 | [Corpus](libs/Corpus/docs/README.md) | a fictional firm's documents, tasks and practice tasks with exact answers (Recursa's domain): versions, synonyms, scope | done |
 | [Knowledge](libs/Knowledge/docs/README.md) | a knowledge repository as columns (terms, rules, navigation indexes, with source, version, status) and the scripted solver that reads it, its costs both ways | done |
-| [Learners](libs/Learners/docs/README.md) | the leaf learner over Knowledge: solve, diagnose, edit, validate, round after round, with its learning metrics | done |
+| [Learners](libs/Learners/docs/README.md) | the learners over Knowledge: solve, diagnose, edit, validate, round after round; split learners and their merge; reflection into memory | done |
 
 ## Development
 

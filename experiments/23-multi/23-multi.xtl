@@ -1,0 +1,108 @@
+#!/usr/bin/env xetal
+## 23 Split learners: one learner against many, by split and by tree
+##
+## Run with "just run-exp 23". A deterministic simulation: the firm
+## (Corpus), the scripted solver (Knowledge) and scripted learners
+## (Learners) whose diagnoses are wrong one time in four by rule.
+## Tokens are priced, not measured.
+##
+## Recursa splits its learning tasks among child learners that learn
+## side by side and merges what they learn; it found split learners
+## well above a single one. Here every arm learns from nothing on the
+## 36 training tasks for 5 epochs of 2 rounds (10 rounds of wall
+## clock); in an epoch each leaf learns from the merged repository on
+## its own tasks (4 diagnoses a round, an edit kept if its task improves
+## and none of the leaf's passed tasks breaks), then the leaves'
+## learning is merged by union (unchecked: experiment 24 checks). Arms:
+## a single learner; two leaves split by topic, skill, failure and at
+## random; random trees of depth 1 to 3 and branching 2 or 3; and the
+## single learner and a 4-leaf tree with reflection (a rejected edit
+## remembered in the repository and not proposed again). Eight seeds
+## choose which diagnoses are wrong; results are summed over them.
+
+"Experiment 23: Split learners"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+prices := (400, 10, 40, 30, 3, 15)
+E := 5
+u:r_un := { (rule, L, reflect, w, epochs) ->
+  (K, r) := (D, prices, (4, 99, 4, w, 1, 300, reflect), (rule, L, epochs, 2)) le:t_ree (kn:e_mpty @, (TL, RL), (TH, RH))
+  r
+}
+
+### One seed, epoch by epoch
+
+"seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens; a single learner, then 8 leaves at random:"
+u:r_un (1, 1, 0, 0, E)
+u:r_un (4, 8, 0, 0, E)
+
+### Every arm, every seed
+
+## The arms: (rule, leaves, reflection). Rules: 1 topic, 2 skill, 3
+## failure, 4 random.
+arms := 11 3 r_eshape 1 1 0 1 2 0 2 2 0 3 2 0 4 2 0 4 3 0 4 4 0 4 8 0 4 27 0 1 1 1 4 4 1
+seeds := 0 1000 2000 3000 4000 5000 6000 7000
+## The single learner's runs (arm 1), also for equal tokens.
+single := m_ix '{ w -> u:r_un (1, 1, 0, w, E) } m_ap seeds
+## The single learner's held-out answered once it has spent n tokens
+## (seed w): at the first epoch whose running total reaches n (its last
+## if it never does).
+u:a_t := { (w, n) ->
+  r := (1 + w d_iv 1000) s_elect single
+  spent := '+ s_\ 11 s_elect_2 r
+  at := 1 + '+ r_/ spent < n
+  3 s_elect r_avel ((E + 1) m_in at) s_elect r
+}
+## A run's measures: training and held-out answered at the end, kept,
+## rejected, regressions, stalls, duplicates, conflicts, tokens, active
+## entries at the end, the single learner's held-out answered at the
+## same tokens, and training answered after the first epoch.
+u:m_easure := { (w, r) ->
+  last := r_avel (E + 1) s_elect r
+  n := '+ r_/ 11 s_elect_2 r
+  (2 3 s_elect last) c_at (m_ix '{ j -> '+ r_/ j s_elect_2 r } m_ap 5 6 7 8 9 10 11) c_at (4 s_elect last) c_at (u:a_t (w, n)) c_at 2 s_elect r_avel 2 s_elect r
+}
+u:a_rm := { i ->
+  (rule, L, reflect) := (1 s_elect r_avel i s_elect arms, 2 s_elect r_avel i s_elect arms, 3 s_elect r_avel i s_elect arms)
+  '+ r_/ m_ix '{ w -> u:m_easure (w, u:r_un (rule, L, reflect, w, E)) } m_ap seeds
+}
+u:f_irst := { k -> u:m_easure (1000 * k - 1, k s_elect single) }
+S1 := '+ r_/ m_ix '{ k -> u:f_irst k } m_ap r_ange 8
+M := ((1 c_at t_ally S1) r_eshape S1) c_at m_ix '{ i -> u:a_rm i } m_ap 1 d_rop r_ange 11
+"summed over the 8 seeds, an arm a row (single; 2 leaves by topic, skill, failure, random; random 3, 4, 8, 27 leaves; single and 4 leaves with reflection): training answered (of 288), held-out (of 96), kept, rejected, regressions, stalls, duplicates, conflicts, tokens, entries, the single learner's held-out at the same tokens, training answered after the first epoch:"
+M
+### At equal rounds and at equal tokens
+
+"held-out answered at the end, per cent of 96, at equal rounds (10), then the single learner's at each arm's tokens (at its end for an arm that spends more):"
+(100 * 2 s_elect_2 M) d_iv 96
+(100 * 11 s_elect_2 M) d_iv 96
+"tokens over the single learner's, per cent:"
+(100 * 9 s_elect_2 M) d_iv 9 s_elect r_avel 1 s_elect M
+"held-out tasks gained (over 32 at the start) per million tokens:"
+(1000000 * (2 s_elect_2 M) - 32) d_iv 9 s_elect_2 M
+
+### The claims, checked
+
+H := 2 s_elect_2 M
+G := 1 s_elect_2 M
+C := 9 s_elect_2 M
+X := 11 s_elect_2 M
+F := 12 s_elect_2 M
+U := 7 s_elect_2 M
+x1 := "at equal rounds (10) no split answers more held-out tasks than one learner" k:t_est (('m_ax r_/ 2 3 4 5 6 7 8 9 s_elect H) <= 1 s_elect H) k:i_s 1
+x2 := "early on, leaves learn side by side: after 2 rounds every random tree of 3 or more leaves answers more training tasks than one learner" k:t_est ((6 7 8 9 s_elect F) > 1 s_elect F) k:i_s 1 1 1 1
+x3 := "at equal tokens one learner answers at least as many held-out tasks as any split" k:t_est ((2 3 4 5 6 7 8 9 s_elect X) >= 2 3 4 5 6 7 8 9 s_elect H) k:i_s 1 1 1 1 1 1 1 1
+x4 := "duplicates grow with the leaves (2, 4, 8, 27 at random): leaves learn the same edits" k:t_est (((5 s_elect U) < 7 s_elect U) c_at ((7 s_elect U) < 8 s_elect U) c_at (8 s_elect U) < 9 s_elect U) k:i_s 1 1 1
+x5 := "unchecked merges regress: every split arm has regressions, the single learner none" k:t_est (0 < 1 2 3 4 5 6 7 8 9 s_elect 5 s_elect_2 M) k:i_s 0 1 1 1 1 1 1 1 1
+x6 := "27 leaves stall the most: a leaf with one or two tasks has little to learn from" k:t_est ((9 s_elect 6 s_elect_2 M) = 'm_ax r_/ 6 s_elect_2 M) k:i_s 1
+x7 := "reflection that never forgets costs a single learner: fewer tokens, fewer tasks answered (a correct edit rejected for the moment is never proposed again)" k:t_est (((10 s_elect C) < 1 s_elect C) c_at ((10 s_elect G) < 1 s_elect G) c_at (10 s_elect H) < 1 s_elect H) k:i_s 1 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7

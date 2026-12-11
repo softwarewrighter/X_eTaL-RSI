@@ -2,26 +2,26 @@ Experiment 22: Single learner
 seed 0, keeping every edit, then validating on every passed task: round, training answered, held-out answered, entries, proposed, kept, rejected, kept that broke a validated task, regressions, tokens:
  0  1  4  0 0 0 0 0 0     0
  1  2  1  8 4 4 0 0 0 39445
- 2  7  2 15 4 4 0 0 0 48030
- 3 13  3 21 4 4 0 0 0 54100
- 4 24  9 19 4 4 0 0 0 61750
- 5 33  9 20 4 4 0 0 0 58088
- 6 36 12 23 3 3 0 0 0 57822
- 7 36 12 23 0 0 0 0 0 57510
- 8 36 12 23 0 0 0 0 0 57510
- 9 36 12 23 0 0 0 0 0 57510
-10 36 12 23 0 0 0 0 0 57510
+ 2  7  2 15 4 4 0 0 0 46593
+ 3 15  3 19 3 3 0 0 0 54090
+ 4 27  8 20 4 4 0 0 0 58883
+ 5 35 12 24 4 4 0 0 0 58149
+ 6 36 12 25 1 1 0 0 0 58987
+ 7 36 12 25 0 0 0 0 0 58950
+ 8 36 12 25 0 0 0 0 0 58950
+ 9 36 12 25 0 0 0 0 0 58950
+10 36 12 25 0 0 0 0 0 58950
  0  1  4  0 0 0 0 0 0      0
  1  1  3  6 4 3 1 0 0  48624
  2  2  3 12 4 3 1 0 0  54462
- 3  7  2 17 4 3 1 0 0  65867
- 4 13  3 19 4 3 1 0 0 102372
- 5 23  8 20 4 3 1 0 0 140483
- 6 32  9 22 2 2 0 0 0 132886
- 7 36 10 26 3 3 0 0 0 221304
- 8 36 10 26 0 0 0 0 0  59820
- 9 36 10 26 0 0 0 0 0  59820
-10 36 10 26 0 0 0 0 0  59820
+ 3 10  3 16 4 3 1 0 0  65807
+ 4 22  7 19 4 4 0 0 0 119774
+ 5 25  9 21 4 2 2 0 0 200541
+ 6 35 12 22 3 3 0 0 0 182023
+ 7 35 12 22 1 0 1 0 0 116414
+ 8 36 12 23 1 1 0 0 0 115037
+ 9 36 12 23 0 0 0 0 0  57510
+10 36 12 23 0 0 0 0 0  57510
 perfect diagnoses (never wrong), keeping every edit:
  0  1  4  0 0 0 0 0 0     0
  1  2  1  8 4 4 0 0 0 39445
@@ -34,31 +34,31 @@ perfect diagnoses (never wrong), keeping every edit:
  8 36 12 23 0 0 0 0 0 57510
  9 36 12 23 0 0 0 0 0 57510
 10 36 12 23 0 0 0 0 0 57510
-summed over the 4 seeds, a way a row (keep all, failed task, + 4 passed, + all passed, + validation tasks): training answered (of 144), held-out (of 48), held-out gain, regressions, kept, rejected, tokens, entries, training answered at the rounds' starts:
-128 41 25 43 127  0 2240629  94 785
-141 44 28  8  90 21 2341274  99 775
-141 43 27  7  86 23 2814335 101 788
-138 40 24  0  75 46 5213462  98 765
-126 41 25  0  73 74 8145269  95 674
-all-pass at the end, per cent: training (of 144), held-out (of 48); held-out gain over the start, per cent of 48:
-88 97 97 95 87
-85 91 89 83 85
-52 58 56 50 52
+summed over the 8 seeds, a way a row (keep all, failed task, + 4 passed, + all passed, + validation tasks): training answered (of 288), held-out (of 96), held-out gain, regressions, kept, rejected, tokens, entries, training answered at the rounds' starts:
+275 82 50 65 227   0  4499037 200 1593
+273 85 53 42 204  45  4735285 199 1491
+280 87 55 20 170  48  5618207 202 1568
+282 86 54  0 152  63  9099067 200 1572
+275 83 51  0 150 122 15393266 195 1444
+all-pass at the end, per cent: training (of 288), held-out (of 96); held-out gain over the start, per cent of 96:
+95 94 97 97 95
+85 88 90 89 86
+52 55 57 56 53
 regression rate, per cent of training tasks answered at a round's start that fail at its end:
-5 1 0 0 0
+4 2 1 0 0
 tokens a seed, thousands; held-out tasks gained per million tokens (integer part):
-560 585 703 1303 2036
-11 11 9 4 3
+562 591 702 1137 1924
+11 11 9 5 3
 entries at the end, against held-out gain (both summed over the seeds):
- 94 25
- 99 28
-101 27
- 98 24
- 95 25
+200 50
+199 53
+202 55
+200 54
+195 51
 ok: perfect diagnoses, every edit kept: every training and held-out task answered, in 5 rounds
 ok: keeping every edit, wrong diagnoses cause regressions; validating on every passed training task causes none
 ok: validation costs tokens: each stricter way spends more than the one before it
 ok: validating on every passed training task answers more training tasks than keeping every edit
-ok: no way of validating answers more held-out tasks than the cheapest, validating on the failed task alone
-ok: validating on the validation tasks too rejects the most edits and answers the fewest training tasks: a correct edit that collides with an earlier wrong label breaks passed tasks and is refused, and the wrong label, which nothing then exposes, stays
+ok: held-out success barely depends on the way: every way ends within 5 of 96 held-out tasks of every other
+ok: the strictest way rejects the most edits, at more than three times the tokens of keeping every edit
 6 checks, all passed

@@ -390,16 +390,26 @@ skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
    [DONE]: Learners (`le:`): edits as entry matrices (add or retire),
    a diagnosis from the reference (retire, join terms, rule 1, rule 2;
    one in four wrong by rule, a seed choosing which), rounds with five
-   ways of deciding on an edit. Experiment 22: perfect diagnoses learn
-   every task in 5 rounds; with wrong ones, keeping every edit
-   regresses (43 over 4 seeds) but repairs itself, validating on the
-   failed task alone gains the most held-out tasks (44 of 48) at 4%
-   more tokens, and stricter validation costs 2.3 to 3.6 times the
-   tokens and stalls on a latent wrong label that refuses correct edits.
+   ways of deciding on an edit. Experiment 22 (8 seeds, since step 5):
+   perfect diagnoses learn every task in 5 rounds; with wrong ones,
+   stricter validation cuts regressions (65 to 0) at up to 3.4 times
+   the tokens, but held-out success is within noise for every way (82
+   to 87 of 96); the strictest stalls on a latent wrong label that
+   makes correct edits break passed tasks.
 5. multi: split learners (by topic, failure, skill and at random) and
    a tree of them (depth 1 to 3, branching 2 or 3), reflection into
    memory; experiment 23, single against split learners at equal
    tokens and at equal rounds (wall clock); stalls and rework counted.
+   [DONE]: Learners' `l_eaves`, `m_erge` (union, duplicates and
+   conflicts counted), `t_ree` (epochs of leaves side by side), and
+   reflection (a rejected edit kept as a kind-5 memory entry, never
+   proposed again). Experiment 23, 8 seeds: no split beats one learner
+   on held-out tasks at equal rounds or tokens (the paper's gain is
+   not reproduced: a scripted learner has no context limit); leaves
+   are 9 times faster in the first 2 rounds; duplicates grow with the
+   leaves (37 to 321), unchecked merges regress and conflict, 27
+   leaves stall most; reflection that never forgets costs a single
+   learner 32 training and 9 held-out tasks.
 6. merge: merging children's revisions as its own step: duplicates
    removed, conflicts detected, the merged repository checked against
    a regression suite before it is accepted (else the parent's kept),

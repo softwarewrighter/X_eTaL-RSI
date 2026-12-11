@@ -1,10 +1,10 @@
 #!/usr/bin/env xetal
 ## Learners in use: how strict validation stalls. A learner keeps an
 ## edit only if no passed training or validation task breaks. After 5
-## rounds (seed 0, one diagnosis in four wrong) an early wrong diagnosis
-## has labeled two of concept 8's terms (22, 24) as concept 1. Nothing
-## exposes it; but the correct edits for concept 1's own terms would
-## join the two concepts, break passed tasks, and are refused. Run with
+## rounds (seed 0, one diagnosis in four wrong) a wrong diagnosis in
+## round 2 has labeled two of concept 8's terms (22, 23) as concept 1.
+## Nothing exposes it; but the correct edits for concept 1's own terms
+## would join the two concepts, break 8 passed tasks, and are refused. Run with
 ## "just demo-lib Learners stall".
 
 "co:" u_se< "Corpus"
@@ -21,7 +21,7 @@ TH := (3 co:i_n T) le:s_ubset T
 RH := D co:t_ruth TH
 S := (TL, RL, TV, RV)
 prices := (400, 10, 40, 30, 3, 15)
-(K, r) := (D, prices, (4, 99, 4, 0, 2, 300)) le:l_earn (kn:e_mpty @, 5, S, (TH, RH))
+(K, r) := (D, prices, (4, 99, 4, 0, 2, 300, 0)) le:l_earn (kn:e_mpty @, 5, S, (TH, RH))
 "rounds: round, training answered, held-out, entries, proposed, kept, rejected, kept that broke, regressions, tokens:"
 r
 "the entries (kind, key, value, source, version, status), then the key's true concept:"

@@ -43,12 +43,18 @@ pass := 0 = (E0, D) le:e_rrors (TL, RL)
 PV := w_here 0 = (E0, D) le:e_rrors (TV, RV)
 (prices, D, S) le:v_alidate (E0, u:d_x (E0, 1, 0), 1, w_here pass, PV)
 (prices, D, S) le:v_alidate (E0, u:d_x (E0, 1, 1), 1, w_here pass, PV)
-"one round keeping every edit (task 3's wrong label 1 joins concept 8 to task 2's concept 1), then one validating on every passed task:"
-(Ka, ra) := (D, prices, (4, 0, 4, 0, 0, 300)) le:r_ound (E0, 1, S)
+"one round keeping every edit, then one validating on every passed task:"
+(Ka, ra) := (D, prices, (4, 0, 4, 0, 0, 300, 0)) le:r_ound (E0, 1, S)
 ra
 kn:r_ows Ka
-(Kb, rb) := (D, prices, (4, 99, 4, 0, 1, 300)) le:r_ound (E0, 1, S)
+(Kb, rb) := (D, prices, (4, 99, 4, 0, 1, 300, 0)) le:r_ound (E0, 1, S)
 rb
 "five rounds, perfect diagnoses, every edit kept:"
-(Kc, rc) := (D, prices, (4, 0, 0, 0, 0, 300)) le:l_earn (E0, 5, S, (TH, RH))
+(Kc, rc) := (D, prices, (4, 0, 0, 0, 0, 300, 0)) le:l_earn (E0, 5, S, (TH, RH))
 rc
+"leaves for the first 12 training tasks, 4 leaves, by topic, skill, failure, random:"
+m_ix '{ rule -> 12 t_ake (rule, 4, E0, D) le:l_eaves (TL, RL) } m_ap 1 2 3 4
+"split learners: 2 epochs of 2 rounds, 4 leaves at random, with reflection:"
+(Kt, rt) := (D, prices, (4, 99, 4, 0, 1, 300, 1), (4, 4, 2, 2)) le:t_ree (E0, (TL, RL), (TH, RH))
+rt
+le:m_emory Kt

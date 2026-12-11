@@ -34,8 +34,8 @@ another's. Five ways of deciding on an edit:
 | + all passed | and no passed training task fails |
 | + validation | and no passed task of the 12 validation tasks fails either |
 
-Which diagnoses are wrong depends on a seed; each way runs with seeds
-0 to 3 and the results are summed. The 12 held-out tasks are scored
+Which diagnoses are wrong is a hash of the task and the round, mixed
+with a seed; each way runs with 8 seeds and the results are summed. The 12 held-out tasks are scored
 every round and never shown. The learning metrics, reported by every
 later experiment: all-pass a round (training and held-out), gain over
 the start, regression rate (training tasks answered at a round's start
@@ -52,46 +52,39 @@ just test-exp 22         # check its baseline
 
 ## Results
 
-Summed over the 4 seeds (training of 144, held-out of 48; every way
+Summed over the 8 seeds (training of 288, held-out of 96; every way
 starts at 1 training and 4 held-out tasks a seed):
 
-| Way | Training | Held-out | Held-out gain | Regressions | Kept | Rejected | Tokens (thousands) | Entries |
-| --- | -------- | -------- | ------------- | ----------- | ---- | -------- | ------------------ | ------- |
-| keep all | 128 | 41 | 25 | 43 | 127 | 0 | 2241 | 94 |
-| failed task | 141 | 44 | 28 | 8 | 90 | 21 | 2341 | 99 |
-| + 4 passed | 141 | 43 | 27 | 7 | 86 | 23 | 2814 | 101 |
-| + all passed | 138 | 40 | 24 | 0 | 75 | 46 | 5213 | 98 |
-| + validation | 126 | 41 | 25 | 0 | 73 | 74 | 8145 | 95 |
+| Way | Training | Held-out | Held-out gain | Regressions | Kept | Rejected | Tokens (thousands) | Tokens, x keep all |
+| --- | -------- | -------- | ------------- | ----------- | ---- | -------- | ------------------ | ------------------ |
+| keep all | 275 | 82 | 50 | 65 | 227 | 0 | 4499 | 1.0 |
+| failed task | 273 | 85 | 53 | 42 | 204 | 45 | 4735 | 1.05 |
+| + 4 passed | 280 | 87 | 55 | 20 | 170 | 48 | 5618 | 1.25 |
+| + all passed | 282 | 86 | 54 | 0 | 152 | 63 | 9099 | 2.0 |
+| + validation | 275 | 83 | 51 | 0 | 150 | 122 | 15393 | 3.4 |
 
-Held-out tasks gained per million tokens: 11, 11, 9, 4, 3.
+Held-out tasks gained per million tokens: 11, 11, 9, 5, 3. Entries at
+the end: 195 to 202 (summed), against the 23 a seed a perfect learner
+needs.
 
 - With perfect diagnoses and every edit kept, the learner answers all
   36 training and all 12 held-out tasks by round 5, with 23 entries:
   the learner works; the rest is what wrong diagnoses do.
-- Keeping every edit is cheapest but unstable: 43 regressions (5% of
-  the training tasks answered at a round's start), and with three
-  seeds it is still editing at round 10, two of them with regressions
-  in that round. It also repairs itself: a wrong
-  join shows up as extras on later tasks, and a diagnosis retires it.
-- Validating on the failed task alone removes most regressions (8)
-  for 4% more tokens and gives the most held-out tasks (44 of 48,
-  gain 28). No stricter way does better on held-out.
-- Validating on every passed training task removes all regressions,
-  at more than twice the tokens, and gains fewer held-out tasks (24).
-  Adding the validation tasks rejects the most edits (74) and answers
-  the fewest training tasks (126), at 3.6 times the tokens.
-- Why strictness stalls (`demos/stall.xtl` in Learners): an early wrong
-  diagnosis labels two of concept 8's terms as concept 1. Alone it
-  breaks nothing, so every check passes it. Later the correct edits
-  for concept 1's own terms would join the two concepts, break up to
-  10 passed tasks, and are refused; the wrong label, which nothing
-  then exposes, stays. Keeping every edit lets the join happen, which
-  exposes it, and it is retired. A validator that only forbids
-  regressions protects a latent error.
-- Repository size barely separates the ways (94 to 101 entries
-  summed, against the 23 a perfect learner needs a seed): wrong
-  entries are retired, not removed, and the rest are near duplicates
-  under other labels.
+- What validation reliably buys is fewer regressions: 65, 42, 20,
+  then none once every passed training task is checked (a regression
+  rate of 4%, 2%, 1%, 0). What it reliably costs is tokens: up to 3.4
+  times keeping every edit.
+- What it does not reliably buy is held-out success: every way ends
+  within 5 of 96 held-out tasks of every other (82 to 87), noise at
+  this size. Keeping every edit repairs itself: a wrong join shows up
+  as extras on later tasks and a diagnosis retires it.
+- The strictest way rejects the most edits (122), and stalls
+  (`demos/stall.xtl` in Learners): a wrong diagnosis labels two of
+  concept 8's terms as concept 1. Alone it breaks nothing, so every
+  check passes it. Later the correct edits for concept 1's own terms
+  would join the two concepts, break 8 passed tasks, and are refused;
+  the wrong label, which nothing exposes, stays. A validator that only
+  forbids regressions protects a latent error.
 
 Six claims are checked by the program (`k:t_est`) and pass.
 
@@ -100,7 +93,7 @@ Six claims are checked by the program (`k:t_est`) and pass.
 - The learner and its errors are scripted: one kind of wrong
   diagnosis (a concept's label), at one rate, chosen by a rule. A
   model's errors are of more kinds and not independent of the task.
-- One corpus, 4 seeds of which diagnoses are wrong, 10 rounds.
+- One corpus, 8 seeds of which diagnoses are wrong, 10 rounds.
 - The validator only forbids regressions; it cannot see a latent
   error, and nothing here tries to (a regression suite that grows, or
   a merge step, is experiment 24's).
