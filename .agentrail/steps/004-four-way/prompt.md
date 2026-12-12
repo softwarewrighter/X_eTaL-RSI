@@ -1,0 +1,1 @@
+Saga 7 step 4: four-way and hybrid: fixed, Exo (adaptive harness), Recursa (adaptive knowledge) and both on one workload (experiment 40: additive, redundant or in conflict?), and each improving the other's learning (experiment 41).

@@ -1,0 +1,1 @@
+Saga 7 step 2: learning to learn: learners' memories of their own learning (which splits paid, which edits regressed, why an edit was refused) change how later rounds split and edit; a memory that expires or records why; experiment 25 against Saga 6's learners (equal tokens, held-out, regressions).

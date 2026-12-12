@@ -1,0 +1,1 @@
+Saga 7 step 3: knowledge compilation: a learned procedure that recurs (a sequence of repository reads and filters) becomes an executable tool (Exo's synthesis applied to Recursa's knowledge), reviewed by the Guardian; experiment 26: cost and success with and without compiled tools, transfer to held-out tasks.

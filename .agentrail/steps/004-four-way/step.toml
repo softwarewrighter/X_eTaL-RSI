@@ -1,0 +1,8 @@
+number = 4
+slug = "four-way"
+status = "pending"
+description = "Saga 7 step 4: four-way and hybrid: fixed, Exo (adaptive harness), Recursa (a..."
+role = "production"
+context_files = []
+created_at = "2026-12-11T16:49:13"
+commits = []
