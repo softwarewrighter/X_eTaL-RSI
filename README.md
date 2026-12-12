@@ -145,7 +145,9 @@ locally, and `just publish` makes it the `gh-pages` branch that GitHub
 Pages serves (each page is checked in headless Chrome first). The pages
 share `shared/microscope`, which runs the pinned X_eTaL in the browser.
 
-`just` lists the tasks; `just gate` is the pre-commit gate. Work is
+`just` lists the tasks; `just check` is the fast check before each
+commit, and `just push` pushes and then runs the full gate, `just gate`
+(the slow experiments too). Work is
 planned as agentrail sagas (`agentrail status`); the decisions are in
 [docs/plan.md](docs/plan.md), and what this repository needs from
 X_eTaL is in [docs/xetal-asks.md](docs/xetal-asks.md). Changes are

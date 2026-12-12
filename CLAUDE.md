@@ -360,7 +360,12 @@ a safety net for what is not yet committed.
 Decided with the user (2026-12-02). Checks run at two speeds: fast
 ones before each commit, slow ones (the full gate, every golden, the
 pages) nightly or when a step closes, and a test failure those find
-may be fixed forward. Two checks are never deferred. Before any commit
+may be fixed forward. Here (the user, 2026-12-11): `just check`, the
+gate without the slow experiments (`scripts/slow-experiments.txt`,
+those over 30 seconds), before each commit; the full gate after each
+push (`just push` pushes, then runs `just gate`), earlier than
+nightly; a failure it finds is fixed forward, in the next commit. Two
+checks are never deferred. Before any commit
 or push, in every Rust workspace the change touches (a component, a
 demo's or a page's web crate, a trainer, a tool):
 
@@ -478,7 +483,8 @@ Read before working:
 
 ## Every step ends with
 
-1. Tests exist for what the step delivered, and `just gate` passes.
+1. Tests exist for what the step delivered, and `just check` passes
+   (the full `just gate` runs after the push, step 5).
 2. Docs updated: README (libraries, experiments, status), the
    library's or experiment's README, `CHANGES.md`, `docs/plan.md`,
    `docs/xetal-asks.md` as needed.
@@ -486,7 +492,7 @@ Read before working:
    unexpected).
 4. A detailed commit to `main`, including `.agentrail/`.
 5. `agentrail complete`, commit the `.agentrail/` change it makes,
-   push.
+   `just push` (push, then the full gate; fix forward).
 6. Report: what was pushed, the next step(s), blockers, questions,
    and asks for the user or the other X_eTaL repos.
 
@@ -494,7 +500,8 @@ Read before working:
 
 ```bash
 just                      # list recipes
-just gate                 # pre-commit gate
+just check                # the fast check, before each commit
+just push                 # push, then the full gate (just gate)
 agentrail status          # current saga state
 agentrail next            # current step + context
 agentrail plan            # the saga plan

@@ -1,0 +1,5 @@
+# Experiments the fast check (just check) skips: those over 30 seconds.
+# The full gate (just gate; just push runs it after pushing) runs all.
+22-learner
+23-multi
+24-merge

@@ -7,8 +7,17 @@ set positional-arguments
 default:
     @just --list
 
-# The pre-commit gate
+# The full gate: everything, the slow experiments too (just push runs it after pushing)
 gate:
+    scripts/gate.sh
+
+# The fast check before each commit: the gate without the slow experiments (scripts/slow-experiments.txt)
+check:
+    scripts/gate.sh --fast
+
+# Push, then run the full gate; a failure it finds is fixed forward
+push:
+    git push
     scripts/gate.sh
 
 # American spellings only (the checker checks itself first)

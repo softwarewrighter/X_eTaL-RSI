@@ -1,6 +1,6 @@
 number = 1
 slug = "budget"
-status = "pending"
+status = "in-progress"
 description = "Saga 7 step 1: split the gate: a fast check (just check: everything but the s..."
 role = "production"
 context_files = []

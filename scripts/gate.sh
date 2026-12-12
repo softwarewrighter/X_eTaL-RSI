@@ -4,11 +4,14 @@
 # the pages' shell and web apps (native tests, wasm32; just pages and
 # just browser-check put them in a real browser, as just publish does),
 # the recording harness's tests (tools/propose),
-# spelling (American), ASCII-only markdown.
-#   scripts/gate.sh
+# spelling (American), ASCII-only markdown. With --fast (just check,
+# before each commit) the slow experiments (scripts/slow-experiments.txt)
+# are skipped; the full gate runs after each push (just push).
+#   scripts/gate.sh [--fast]
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
+fast=""; [ "${1:-}" = --fast ] && fast=1
 step() { printf '==> %s\n' "$*"; }
 step "the pinned X_eTaL"
 scripts/check-xetal.sh
@@ -18,13 +21,18 @@ scripts/py scripts/check-asks.py
 step "the libraries"
 scripts/test-libs.sh
 scripts/doc-test.sh
-step "the experiments"
-scripts/test-experiments.sh
-step "the pages: the shared shell and each web app (native tests, wasm32)"
+if [ -n "$fast" ]; then
+  step "the experiments, but the slow ones ($(grep -v '^#' scripts/slow-experiments.txt | tr '\n' ' '))"
+  scripts/test-experiments.sh $(scripts/experiments.sh fast)
+else
+  step "the experiments"
+  scripts/test-experiments.sh
+fi
+step "the pages: the shared shell and each web app (native tests in release, where X_eTaL runs fast; wasm32)"
 (cd shared/microscope && cargo test -q >/dev/null 2>&1 && cargo check -q --target wasm32-unknown-unknown) || { echo "FAIL: shared/microscope"; exit 1; }
 for w in experiments/*/web; do
   [ -f "$w/Cargo.toml" ] || continue
-  (cd "$w" && cargo test -q >/dev/null 2>&1 && cargo check -q --target wasm32-unknown-unknown) || { (cd "$w" && cargo test -q); echo "FAIL: $w"; exit 1; }
+  (cd "$w" && cargo test -q --release >/dev/null 2>&1 && cargo check -q --target wasm32-unknown-unknown) || { (cd "$w" && cargo test -q --release); echo "FAIL: $w"; exit 1; }
   echo "ok: $w"
 done
 step "the tools: tools/propose (the recording harness of experiment 10: its parser and prompt)"
@@ -39,4 +47,4 @@ step "markdown"
 md=(README.md CHANGES.md docs/plan.md docs/xetal-asks.md docs/related.md docs/report.md shared/microscope/README.md)
 for f in docs/papers/*.md tools/*/README.md libs/*/README.md libs/*/docs/README.md experiments/*/README.md; do [ -e "$f" ] && md+=("$f"); done
 for f in "${md[@]}"; do sw-markdown-checker -f "$f" >/dev/null || { sw-markdown-checker -f "$f"; exit 1; }; done
-echo "gate: ok"
+echo "gate: ok${fast:+ (fast: the slow experiments not run; just gate runs them)}"

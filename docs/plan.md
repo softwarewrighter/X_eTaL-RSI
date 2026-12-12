@@ -26,7 +26,8 @@ improving agents (ICL, ICRL, XSkill, RLM, the Ralph loop, agentrail-rs,
 all-together-now). Development is driven by agentrail sagas (one
 active saga in `.agentrail/`, finished sagas archived to
 `.agentrail-archive/`), as in the sibling repos. Every step ends with
-the gate (`just gate`), docs updated (`README.md`, `CHANGES.md`, this
+the fast check (`just check`; the full gate, `just gate`, after the
+push), docs updated (`README.md`, `CHANGES.md`, this
 plan, `docs/xetal-asks.md`, the library's or experiment's README), a
 sane `.gitignore`, a detailed commit to `main` (with the `.agentrail/`
 changes), `agentrail complete`, and a push.
