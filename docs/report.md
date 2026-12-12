@@ -1,4 +1,4 @@
-# Report: experiments 01 to 07, 10 and 11
+# Report: experiments 01 to 07, 10, 11 and 20 to 24
 
 What the deterministic experiments in this repository show about
 self-improving harnesses, hypothesis by hypothesis, negative results
@@ -7,7 +7,9 @@ this page draws them together. The architecture studied is Exo
 (Krentsel, Ratnasamy, Stoica, Casado, Goyal; "Exo: An Architecture
 for Self-Improving Systems at Runtime",
 [arXiv 2611.00463](https://arxiv.org/abs/2611.00463)); the hypotheses
-are the research's, listed in [plan.md](plan.md).
+are the research's, listed in [plan.md](plan.md). Experiments 20 to 24
+follow a third paper, Recursa, whose questions are its own; they have
+a section of their own below.
 
 ## What was run
 
@@ -46,6 +48,11 @@ The world, the expert doing the work and the prices stay simulated.
 | 07 | [guardian](../experiments/07-guardian/README.md) | layered checks stop each defect at its own layer; "it builds" lets them through |
 | 10 | [small models](../experiments/10-small-models/README.md) | small local models can propose tools that save, given enough compute a token; the fluent control proposes worse ones; counting still beats every model |
 | 11 | [self-improving memory](../experiments/11-self-improving-memory/README.md) | a record of attempts by problem pays on recurring work, mostly in reviews not rerun; an entry's context cuts both ways |
+| 20 | [harness](../experiments/20-harness/README.md) | a composed program reads a fifth of the input tokens of one call per operation; part of the knowledge can be worse than none |
+| 21 | [bootstrap](../experiments/21-bootstrap/README.md) | a navigation index halves what searches list and changes no answer, but the tokens barely move; an index read off the surface undoes learned scope |
+| 22 | [single learner](../experiments/22-learner/README.md) | stricter validation removes regressions at up to 3.4 times the tokens; held-out success barely moves; the strictest stalls on a latent error |
+| 23 | [split learners](../experiments/23-multi/README.md) | leaves learn faster early but end no better than one learner; duplicates grow with the leaves; reflection that never forgets hurts |
+| 24 | [merge](../experiments/24-merge/README.md) | checked merges never regress; checking the whole merge is worst; child by child pays with many small leaves, loses with two large ones |
 
 ## Hypotheses
 
@@ -175,6 +182,67 @@ code, or no fixed vocabulary); that comparison is not run. One prompt,
 one recording a configuration and temperature, and one seed: the
 spread is unknown.
 
+## Recursa: experiments 20 to 24
+
+Recursa (Zhu, Lin, Shi, Lin, Zhou; "Recursa: Toward Recursively
+Self-Improving Foundation Model Systems",
+[arXiv 2611.04035](https://arxiv.org/abs/2611.04035)) improves a
+knowledge repository, not a harness: learners solve training tasks,
+diagnose failures, edit the repository and validate each edit; split
+learners learn side by side and their revisions are merged. It reports
+held-out all-pass rising from 30% to 55% on a legal benchmark, and
+split learners well above a single one.
+
+Here the domain is a fictional firm (Corpus): 120 documents, concepts
+written under several terms, practice groups that a document's keywords
+sometimes misname, superseded versions, and 60 tasks with exact
+answers (36 training, 12 validation, 12 held-out). The repository
+(Knowledge) is data: term-to-concept entries and two inclusion rules,
+each with its source and version; a scripted solver reads it. The
+learners (Learners) are fixed code; their diagnoses are scripted and,
+one time in four, wrong by rule: a concept labeled as another, which
+joins two concepts when the label is taken. Results over seeds are
+summed (8 in experiments 22 to 24).
+
+- **The harness (20).** A composed program, Recursa's REPL, reads a
+  fifth of the input tokens a call per operation reads, for the same
+  answers, and less as results grow longer. Knowing only the synonyms
+  answers fewer held-out tasks than knowing nothing: a wider search
+  with nothing to rule out what it finds.
+- **Bootstrapping (21).** An index built from the engagement records
+  halves what searches list and changes no answer, as the paper found,
+  but the tokens barely move, since reading the index is a turn. An
+  index read off the documents' keywords lists more than none and
+  costs 23 of 60 answers once scope has been learned: a bootstrap that
+  reads the materials at face value can undo learning.
+- **Validation (22).** Perfect diagnoses learn every task in 5 rounds.
+  With wrong ones, what validation reliably buys is fewer regressions
+  (65, 42, 20, then none) and what it costs is tokens (up to 3.4
+  times); held-out success is within noise for every way (82 to 87 of
+  96). The strictest stalls: a wrong label that breaks nothing alone is
+  accepted, and later the correct edits that would expose it break
+  passed tasks and are refused. A validator that only forbids
+  regressions protects a latent error. With 4 seeds the ranking on
+  held-out tasks came out reversed; 8 showed it was noise.
+- **Split learners (23), a negative result.** No split answers more
+  held-out tasks than one learner, at equal rounds or at equal tokens.
+  Leaves are faster early (about 9 times the training tasks after 2
+  rounds), because L leaves diagnose 4 L failures a round, but with 36
+  tasks one learner is not short of rounds. What makes split learners
+  pay in the paper, a model's context too small for all the failures,
+  is not modeled. Leaves waste work: duplicates grow with the leaves
+  (37 to 321), unchecked merges regress and conflict, 27 leaves stall.
+  Reflection that remembers rejected edits forever costs a single
+  learner 32 training and 9 held-out tasks: an edit refused for the
+  moment is refused for good.
+- **Merging (24).** A regression suite (the training tasks answered
+  before the leaves learned) stops every regression, by construction,
+  but what it costs depends on the tree. Checking the whole merge is
+  worst: one bad leaf loses every leaf's learning. Checking child by
+  child beats union with 8 small leaves (87 against 84 held-out) at
+  2.9 times the tokens, and loses to union with 2 large ones, where a
+  refused leaf is half of what an epoch learned and is refused again.
+
 ## Across the experiments
 
 - **The economics decide.** Every improvement is a cost now for a
@@ -200,6 +268,13 @@ spread is unknown.
   proposals went through the same loop, Guardian and cost meter as the
   synthesizer's, deterministically (10). The proposer's quality moved
   production; its error rate moved the cost of review.
+- **Checking has a shape.** Validating edits (22) and checking merges
+  (24) both trade regressions for tokens, and both can refuse what is
+  right: a check that only forbids regressions cannot see a latent
+  error and blocks the edit that would expose it. How much a check
+  loses depends on how much it refuses at once.
+- **More seeds than seem needed.** At this size one task is several
+  points; experiment 22's ranking reversed between 4 seeds and 8.
 - **Policy as data works without `execute`.** Tools, optimizers and
   context rules were all arrays read by fixed code; the guardian, the
   journal and the cost meter stayed out of the policy's reach (plan
@@ -219,11 +294,15 @@ spread is unknown.
   revisions.
 - H4 and H8 need a model writing X_eTaL policies, against an
   unstructured arm; H5's rate needs the same.
+- Experiments 20 to 24 script the learners: one kind of wrong
+  diagnosis, at one rate; no context limit; exact references for every
+  training task, and exact practice tasks.
 - Experiment 11's problem is a number read from the journal, matched
   exactly; SIM's is a hypothesis a model writes and matches, and a
   wrong match is a failure this world cannot have.
 
 ## Live pages
 
-Experiments 01, 04, 05, 10 and 11 run in the browser, computed by the same
+Experiments 01, 04, 05, 10, 11 and 24 (Recursa's learners, one seed at
+a time) run in the browser, computed by the same
 X_eTaL programs: <https://softwarewrighter.github.io/X_eTaL-RSI/>.

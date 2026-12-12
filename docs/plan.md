@@ -342,7 +342,7 @@ A model-written variant (the proposer names the problem in words and
 decides which entry a diagnosis matches, as in the paper) belongs to
 Saga 3's host harness.
 
-## Saga 6 -- recursa  [IN PROGRESS]
+## Saga 6 -- recursa  [DONE 2026-12-11]
 
 Recursa (Zhu, Lin, Shi, Lin, Zhou, Alibaba, "Recursa: Toward
 Recursively Self-Improving Foundation Model Systems",
@@ -425,16 +425,29 @@ skills, learning how to learn and the X_eTaL-coding domain are Saga 7.
    84 held-out of 96) at 2.9 times the tokens; with 2 leaves every
    check loses to union (a refused leaf is half the epoch's learning,
    and the same leaf is refused again).
-7. page and report: a live page and the results in `docs/report.md`.
+7. page and report [DONE]: experiment 24's live page, Recursa's
+   learners in the browser (one seed: leaves, split, merge, validation,
+   wrong diagnoses, reflection; the repository with provenance, wrong
+   joins lit), tested natively against experiment 24; the Recursa
+   section of `docs/report.md`; the Recursa page's results.
 
-## Saga 7 -- compile  [PROPOSED]
+## Saga 7 -- compile  [PLANNED]
 
-Beyond the paper, from `docs/research2.pdf`; no step starts before
-Saga 6 is done:
+Beyond the paper, from `docs/research2.pdf`, and what Saga 6 left
+open: split learners did not pay without a context limit (23), a
+memory that never forgets locked out correct edits (23), a check that
+only forbids regressions protected a latent error (22, 24), and the
+gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
+
+0. budget: a learner that reads at most n failures a diagnosis (a
+   context limit), so experiment 23 can ask whether split learners pay
+   when one learner cannot see everything; and the slow experiments
+   moved to the nightly check (CLAUDE.md's two speeds).
 
 1. learning to learn: learners' memories of their own learning (which
    splits paid, which edits regressed) change how later rounds split
-   and edit; experiment 25.
+   and edit, and a memory that expires or records why an edit was
+   refused; experiment 25.
 2. knowledge compilation: a learned procedure that recurs becomes an
    executable tool (Exo's synthesis applied to Recursa's skills),
    reviewed by the Guardian; experiment 26.

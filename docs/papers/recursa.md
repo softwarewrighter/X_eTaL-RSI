@@ -60,15 +60,15 @@ learner's reflections. All three keep the model fixed, validate a
 change before keeping it, and keep an append-only history, so the
 shared libraries (Journal, Guardian, Econ, Memory) serve all three.
 
-## Here (planned: Sagas 6 and 7)
+## Here (experiments 20 to 24 done; Saga 7 planned)
 
 The analysis this plan follows, a conversation proposing experiments
 and keeping both papers in one repository, is
 [docs/research2.pdf](../research2.pdf) (archival, not normative).
 
 The Workshop has no knowledge gap: every route can be read from the
-work. Recursa needs a domain of documents. The plan is a deterministic
-one, a fictional firm as arrays: matters with practice groups,
+work. Recursa needs a domain of documents: here a deterministic one
+([Corpus](../../libs/Corpus/docs/README.md)), a fictional firm as arrays: matters with practice groups,
 documents with types, dates, versions that supersede each other, and
 concepts written under several terms, with tasks whose exact answer
 sets are computed from the corpus (no judge model). Its errors are the
@@ -79,16 +79,20 @@ taken for the current one.
 The solver is scripted, and what it does depends on the knowledge
 repository, which is data (plan A1): term-to-concept entries,
 inclusion rules, a navigation index, each with its source and the
-version that added it. Learners are fixed code that edits that data,
-validated against held-out tasks by the Guardian.
+version that added it ([Knowledge](../../libs/Knowledge/docs/README.md)).
+Learners are fixed code that edits that data
+([Learners](../../libs/Learners/docs/README.md)): a diagnosis from a
+training task's reference, wrong one time in four by rule; validation
+on the failed task and passed tasks; split learners and their merges.
+Held-out tasks are only scored.
 
 | # | Experiment | Question |
 | - | ---------- | -------- |
-| 20 | harness | do composed programs keep the context smaller than one call per operation? |
-| 21 | bootstrap | does a navigation index cut search cost, and does it change accuracy? |
-| 22 | single learner | does solve, diagnose, edit, validate raise held-out success, and what does validation cost? |
-| 23 | multi-learner | do split learners beat one, at equal tokens and equal rounds, and how should the tasks be split (topic, failure, skill, random; depth and branching)? learning waste (stalls, rework) counted |
-| 24 | merge | what does each merge rule keep and lose, and does a regression suite catch the merges that undo a child's gains? |
+| 20 | [harness](../../experiments/20-harness/README.md) | do composed programs keep the context smaller than one call per operation? Yes: a fifth of the input tokens; and the synonyms alone answer fewer held-out tasks than nothing |
+| 21 | [bootstrap](../../experiments/21-bootstrap/README.md) | does a navigation index cut search cost, and does it change accuracy? It halves what searches list and changes no answer (as the paper), but the tokens barely move; an index read off the keywords undoes learned scope |
+| 22 | [single learner](../../experiments/22-learner/README.md) | does solve, diagnose, edit, validate raise held-out success, and what does validation cost? From 4 to 10 or 11 of 12; stricter validation removes regressions at up to 3.4 times the tokens and does not move held-out success; the strictest stalls on a latent error |
+| 23 | [split learners](../../experiments/23-multi/README.md) | do split learners beat one? Not here (not reproduced): faster early, no better at 10 rounds or at equal tokens; duplicates grow with the leaves; reflection that never forgets hurts |
+| 24 | [merge](../../experiments/24-merge/README.md) | what does each merge rule keep and lose? A regression suite stops every regression; checking the whole merge is worst; child by child pays with many small leaves, loses with two large ones. [Live page](https://softwarewrighter.github.io/X_eTaL-RSI/24-merge/) |
 | 25 | learning to learn | do memories of past learning make later rounds cheaper or better? (Saga 7) |
 | 26 | knowledge compilation | does a recurring learned procedure, made a tool, cut cost without losing success? (Saga 7) |
 | 27 | X_eTaL coding | does a learner stop repeating a class of mistakes on unseen programs, with the compiler and tests as feedback? (Saga 7) |
@@ -96,6 +100,7 @@ validated against held-out tasks by the Guardian.
 | 41 | hybrid | each improving the other's learning (Saga 7) |
 
 **Not reproduced:** a model writing skills and reflections in prose,
-noisy feedback from a judge model, and real parallelism. Diagnosis
-here is exact unless an experiment adds noise on purpose. A
-model-backed variant uses the recorded real-model harness of Saga 3.
+noisy feedback from a judge model, a context limit, and real
+parallelism. Diagnosis here is exact except for one kind of wrong
+diagnosis added on purpose. A model-backed variant uses the recorded
+real-model harness of Saga 3.

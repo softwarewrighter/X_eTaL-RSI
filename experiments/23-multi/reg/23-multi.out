@@ -1,5 +1,5 @@
 Experiment 23: Split learners
-seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens; a single learner, then 8 leaves at random:
+seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens, merges rejected; a single learner, then 8 leaves at random:
 0  1  4  0 0 0 0 0 0 0      0 0
 1  2  3 12 6 2 0 0 0 0 103086 0
 2 13  5 18 6 2 0 0 0 0 157244 0

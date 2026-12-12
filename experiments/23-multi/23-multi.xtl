@@ -43,7 +43,7 @@ u:r_un := { (rule, L, reflect, w, epochs) ->
 
 ### One seed, epoch by epoch
 
-"seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens; a single learner, then 8 leaves at random:"
+"seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens, merges rejected; a single learner, then 8 leaves at random:"
 u:r_un (1, 1, 0, 0, E)
 u:r_un (4, 8, 0, 0, E)
 

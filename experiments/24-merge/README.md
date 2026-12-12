@@ -45,6 +45,22 @@ just run-exp 24          # the experiment and its checked claims (about 90 secon
 just test-exp 24         # check its baseline
 ```
 
+## Live page
+
+[Recursa's learners in the browser](https://softwarewrighter.github.io/X_eTaL-RSI/24-merge/)
+(`web/`): one seed at a time, with the leaves, the split, the merge
+rule, how a leaf validates, how often a diagnosis is wrong, and
+reflection as settings; tasks answered epoch by epoch, what the leaves
+did and wasted, and the repository they built, each entry with the
+training task it was learned from and the epoch that added it, wrong
+joins lit. Its program is shown and is the one it runs; `web/tests`
+checks it against this experiment's seed-0 runs.
+
+```bash
+just pages 24            # build it into pages/24-merge/
+just browser-check 24    # X_eTaL ran in headless Chrome
+```
+
 ## Results
 
 Summed over the 8 seeds (training of 288, held-out of 96):

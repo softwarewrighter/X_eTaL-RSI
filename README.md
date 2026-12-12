@@ -87,7 +87,7 @@ reflect (planned: a fictional firm's documents, with exact answers).
 | 21 | [bootstrap](experiments/21-bootstrap/README.md): a navigation index and practice tasks from the corpus; the records' index halves what searches list and changes no answer, but the tokens barely move, and an index read off the keywords undoes learned scope | done |
 | 22 | [single learner](experiments/22-learner/README.md): solve, diagnose, edit, validate; stricter validation removes regressions at up to 3.4 times the tokens, held-out success barely moves, and the strictest stalls on a latent error | done |
 | 23 | [split learners](experiments/23-multi/README.md): split learners and learner trees against one, learning waste, reflection; faster early, no better at the end, duplicates and regressions grow with the leaves | done |
-| 24 | [merge](experiments/24-merge/README.md): split learners' revisions merged by union or behind a regression suite; child by child pays with many small leaves, every check loses with two large ones | done |
+| 24 | [merge](experiments/24-merge/README.md): split learners' revisions merged by union or behind a regression suite; child by child pays with many small leaves, every check loses with two large ones; the page runs Recursa's learners one seed at a time | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/24-merge/) |
 | 25 | learning to learn: memories of past learning | planned |
 | 26 | knowledge compilation: a learned procedure made a tool | planned |
 | 27 | X_eTaL coding: compiler and tests as feedback | planned |
