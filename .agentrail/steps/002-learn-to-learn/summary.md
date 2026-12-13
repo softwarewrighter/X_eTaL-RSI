@@ -1,0 +1,1 @@
+Learners memory records why (did not improve / broke) and reflect modes 0-4; experiment 26: harm of lasting memory is all in did-not-improve edits; forgetting on kept edit matches no memory at 95% tokens; memory saves tokens not tasks; split-memory not tried.
