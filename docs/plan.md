@@ -451,10 +451,15 @@ gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
    rounds and tokens, and the tighter the limit the more leaves it
    takes (at 6, held-out 79, 81, 83, 87% for 1, 2, 4, 8 leaves).
 
-1. learning to learn: learners' memories of their own learning (which
-   splits paid, which edits regressed) change how later rounds split
-   and edit, and a memory that expires or records why an edit was
-   refused; experiment 26.
+1. learning to learn [DONE]: a memory entry records why its edit was
+   refused (its task did not improve, or it broke a passed task), and
+   Learners' reflect field chooses what is remembered (nothing, every
+   rejection, broke only, did not improve only, until an edit is kept).
+   Experiment 26: the harm of remembering for good is all in edits
+   whose task did not improve; forgetting once an edit is kept answers
+   exactly what no memory answers for 5% fewer tokens; memory saves
+   tokens, not tasks. Not tried: remembering which splits paid or which
+   kept edits regressed (open).
 2. knowledge compilation: a learned procedure that recurs becomes an
    executable tool (Exo's synthesis applied to Recursa's skills),
    reviewed by the Guardian; experiment 27.

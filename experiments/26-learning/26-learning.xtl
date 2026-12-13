@@ -1,0 +1,121 @@
+#!/usr/bin/env xetal
+## 26 Learning to learn: what a learner remembers of its rejected edits
+##
+## Run with "just run-exp 26". A deterministic simulation: the firm
+## (Corpus), the scripted solver (Knowledge) and scripted learners
+## (Learners) whose diagnoses are wrong one time in four by rule.
+## Tokens are priced, not measured.
+##
+## Experiment 23 found that a learner remembering every rejected edit
+## forever, never proposing it again, answers fewer tasks: an edit
+## rejected for the moment stays refused. Here a memory records why an
+## edit was refused (its task did not improve, or it broke a passed
+## task), and what is remembered varies: nothing (Saga 6's learner);
+## every rejection for good; only those that broke a passed task; only
+## those whose task did not improve; every rejection until an edit is
+## kept (the repository has changed, so "not now" may have become
+## "now"). Each with one learner and with 4 leaves at random, merged by
+## union, 5 epochs of 2 rounds as in experiment 23. Eight seeds choose
+## which diagnoses are wrong; results are summed over them.
+
+"Experiment 26: Learning to learn"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+prices := (400, 10, 40, 30, 3, 15)
+E := 5
+modes := 0 1 2 3 4
+shapes := 1 4
+seeds := 0 1000 2000 3000 4000 5000 6000 7000
+## L leaves at random, remembering by mode m, seed w: the repository
+## and the report, epoch by epoch.
+u:r_un := { (L, m, w) -> (D, prices, (4, 99, 4, w, 1, 300, m, 0), (4, L, E, 2, 1)) le:t_ree (kn:e_mpty @, (TL, RL, TV, RV), (TH, RH)) }
+u:r_eport := { (L, m, w) ->
+  (K, r) := u:r_un (L, m, w)
+  r
+}
+
+### One seed
+
+"seed 0, one learner: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens, merges rejected; remembering nothing, every rejection for good, every rejection until an edit is kept:"
+u:r_eport (1, 0, 0)
+u:r_eport (1, 1, 0)
+u:r_eport (1, 4, 0)
+"the memory at the end, every rejection for good (kind 5, key the edit's signature, value why: 1 its task did not improve, 2 it broke a passed task; source task, round, status):"
+u:m_emories := { m ->
+  (K, r) := u:r_un (1, m, 0)
+  (n, k, v, s, e, t) := K
+  r_avel (w_here n = 5) s_elect kn:r_ows K
+}
+u:m_emories 1
+
+### Every arm, every seed
+
+## Saga 6's learners (remembering nothing), a shape a block, a seed a report.
+base := m_ix '{ L -> m_ix '{ w -> u:r_eport (L, 0, w) } m_ap seeds } m_ap shapes
+## Held-out answered by Saga 6's learner of the si-th shape, seed k,
+## once it has spent t tokens: at the first epoch whose running total
+## reaches t (its last if it never does).
+u:a_t := { (si, k, t) ->
+  r := k s_elect si s_elect base
+  spent := '+ s_\ 11 s_elect_2 r
+  at := 1 + '+ r_/ spent < t
+  3 s_elect r_avel ((E + 1) m_in at) s_elect r
+}
+## A run's measures: training and held-out answered at the end, kept,
+## rejected, regressions, stalls, duplicates, conflicts, tokens, and
+## Saga 6's learner's held-out answered at the same tokens.
+u:m_easure := { (si, k, r) ->
+  last := r_avel (E + 1) s_elect r
+  t := '+ r_/ 11 s_elect_2 r
+  (2 3 s_elect last) c_at (m_ix '{ j -> '+ r_/ j s_elect_2 r } m_ap 5 6 7 8 9 10 11) c_at u:a_t (si, k, t)
+}
+## An arm (a shape, then a mode), summed over the seeds.
+u:a_rm := { i ->
+  si := 1 + (i - 1) d_iv 5
+  m := (1 + (i - 1) m_od 5) s_elect modes
+  m = 0 ? '+ r_/ m_ix '{ k -> u:m_easure (si, k, k s_elect si s_elect base) } m_ap r_ange 8
+  '+ r_/ m_ix '{ k -> u:m_easure (si, k, u:r_eport (si s_elect shapes, m, k s_elect seeds)) } m_ap r_ange 8
+}
+M := m_ix '{ i -> u:a_rm i } m_ap r_ange 10
+"summed over the 8 seeds, an arm a row (one learner, then 4 leaves; each remembering nothing, every rejection, those that broke a task, those whose task did not improve, every rejection until an edit is kept): training answered (of 288), held-out (of 96), kept, rejected, regressions, stalls, duplicates, conflicts, tokens, Saga 6's learner's held-out at the same tokens:"
+M
+
+### By memory
+
+G := 2 5 r_eshape 1 s_elect_2 M
+H := 2 5 r_eshape 2 s_elect_2 M
+S := 2 5 r_eshape 6 s_elect_2 M
+C := 2 5 r_eshape 9 s_elect_2 M
+X := 2 5 r_eshape 10 s_elect_2 M
+"held-out answered, per cent of 96, a shape a row (one learner, 4 leaves), a column a memory (none, every rejection, broke, did not improve, until an edit is kept):"
+(100 * H) d_iv 96
+"training answered, per cent of 288:"
+(100 * G) d_iv 288
+"tokens over Saga 6's learner's (remembering nothing), per cent:"
+(100 * C) d_iv m_ix '{ x -> 5 r_eshape x } m_ap 1 s_elect_2 C
+"Saga 6's learner's held-out at each arm's tokens, per cent of 96:"
+(100 * X) d_iv 96
+
+### The claims, checked
+
+one := r_avel 1 s_elect H
+four := r_avel 2 s_elect H
+g1 := r_avel 1 s_elect G
+x1 := "remembering every rejection for good costs one learner tasks (experiment 23 again)" k:t_est (((2 s_elect one) < 1 s_elect one) c_at (2 s_elect g1) < 1 s_elect g1) k:i_s 1 1
+x2 := "the harm is in the edits whose task did not improve: remembering only those costs as much, remembering only those that broke a passed task far less" k:t_est (((4 s_elect one) <= 2 s_elect one) c_at ((4 s_elect g1) <= 2 s_elect g1) c_at ((3 s_elect one) > 2 s_elect one) c_at (3 s_elect g1) > 2 s_elect g1) k:i_s 1 1 1 1
+x3 := "remembering only edits that broke a passed task is one learner's cheapest memory" k:t_est ((3 s_elect r_avel 1 s_elect C) = 'm_in r_/ r_avel 1 s_elect C) k:i_s 1
+x4 := "forgetting once an edit is kept answers exactly what remembering nothing answers, one learner or 4 leaves, for fewer tokens" k:t_est ((r_avel (5 s_elect_2 H) = 1 s_elect_2 H) c_at (r_avel (5 s_elect_2 G) = 1 s_elect_2 G) c_at r_avel (5 s_elect_2 C) < 1 s_elect_2 C) k:i_s 1 1 1 1 1 1
+x5 := "at equal tokens no memory answers more held-out tasks than Saga 6's learner: memory saves tokens, not tasks" k:t_est (r_avel H <= X) k:i_s 1 1 1 1 1 1 1 1 1 1
+x6 := "a lasting memory makes leaves stall more; forgetting once an edit is kept does not" k:t_est (((2 3 4 s_elect r_avel 2 s_elect S) > 1 s_elect r_avel 2 s_elect S) c_at (5 s_elect r_avel 2 s_elect S) <= 1 s_elect r_avel 2 s_elect S) k:i_s 1 1 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6

@@ -212,10 +212,15 @@ h:b_reaks := { (prices, K, D) (T, R, P) ->
 ## one time in e (0: never), which ones set by a hash of the task's
 ## concept, term, group and type and of the round's number plus w (the
 ## same task is wrong in the same round however the tasks are split;
-## a seed is a multiple of 1000 in w, and a later start adds to it). If reflect is
-## 1, a rejected edit is written into K as a memory entry (kind 5, key
-## its signature), and no diagnosis proposes it again: it proposes the
-## next edit that applies. (K after, a row: proposed, kept, rejected,
+## a seed is a multiple of 1000 in w, and a later start adds to it).
+## reflect is what a learner remembers of its rejected edits (0:
+## nothing): a rejected edit is written into K as a memory entry (kind
+## 5, key its signature, value why: 1 its task did not improve, 2 it
+## broke a passed task), and no diagnosis proposes it again while the
+## entry is active: it proposes the next edit that applies. 1: every
+## rejected edit, for good; 2: only those that broke a passed task; 3:
+## only those whose task did not improve; 4: every rejected edit until
+## an edit is kept (the repository has changed: the memory is retired). (K after, a row: proposed, kept, rejected,
 ## kept that broke a validated task, tokens). A diagnosis costs the
 ## prompt (with the memory's entries), dq tokens written, and the
 ## documents answered and referenced, listed.
@@ -250,8 +255,9 @@ l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect, n)) (K, i, (TL, RL, T
     some := 0 < t_ally E
     (keep, broken, vt) := (prices, D, (TL, RL, TV, RV)) l:v_alidate (Ka, E, f, P2, PV)
     kept := some & (check = 0) | keep
-    note := reflect & some & n_ot kept
-    Kb := h:a_fter (Ka, E, kept, note, f, i)
+    why := 1 + broken > 0
+    note := some & (n_ot kept) & ((reflect = 1) | (reflect = 4) | ((reflect = 2) & why = 2) | (reflect = 3) & why = 1)
+    Kb := h:a_fter (Ka, E, kept, note, f, i, why, reflect = 4)
     (Kb, j + 1, acc + some c_at kept c_at (some & n_ot kept) c_at (kept & broken > 0) c_at dt + (check > 0) * some * vt)
   } p_ower (K, 1, 0 0 0 0 0)
   (K2, row + 0 0 0 0 1 * solve)
@@ -266,11 +272,15 @@ h:t_urn := { (L, c, at) ->
 }
 
 ## K with E if ok; else, if note, K with a memory of E's rejection.
-h:a_fter := { (K, E, ok, note, f, i) ->
+h:a_fter := { (K, E, ok, note, f, i, why, forget) ->
+  ok & forget ? h:f_orget (K l:a_pply E)
   ok ? K l:a_pply E
-  note ? K kn:a_dd 5 c_at (l:s_ignature E) c_at 1 c_at f c_at i c_at 1
+  note ? K kn:a_dd 5 c_at (l:s_ignature E) c_at why c_at f c_at i c_at 1
   K
 }
+
+## K with its memory entries retired (the repository has changed).
+h:f_orget := { (n, k, v, s, r, t) -> (n, k, v, s, r, t & n != 5) }
 
 ## `(D, prices, config) l_earn (K, R, (TL, RL, TV, RV), (TH, RH))`: R
 ## rounds of r_ound from K on the learning tasks, the held-out tasks TH

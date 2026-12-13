@@ -1,0 +1,52 @@
+Experiment 26: Learning to learn
+seed 0, one learner: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens, merges rejected; remembering nothing, every rejection for good, every rejection until an edit is kept:
+0  1  4  0 0 0 0 0 0 0      0 0
+1  2  3 12 6 2 0 0 0 0 103086 0
+2 13  5 18 6 2 0 0 0 0 157244 0
+3 29 11 20 6 0 0 0 0 0 270414 0
+4 36 12 23 3 0 0 0 0 0 266958 0
+5 36 12 23 0 0 0 0 0 0 115020 0
+0  1  4  0 0 0 0 0 0 0      0 0
+1  2  3 12 6 2 0 0 0 0 103166 0
+2 13  5 18 6 2 0 0 0 0 157514 0
+3 27  9 20 4 1 0 0 0 0 243420 0
+4 33 10 21 3 1 0 0 0 0 303887 0
+5 34 10 22 1 1 0 1 0 0 226732 0
+0  1  4  0 0 0 0 0 0 0      0 0
+1  2  3 12 6 2 0 0 0 0 103106 0
+2 13  5 18 6 2 0 0 0 0 157274 0
+3 29 11 20 6 0 0 0 0 0 270414 0
+4 36 12 23 3 0 0 0 0 0 266958 0
+5 36 12 23 0 0 0 0 0 0 115020 0
+the memory at the end, every rejection for good (kind 5, key the edit's signature, value why: 1 its task did not improve, 2 it broke a passed task; source task, round, status):
+5 1030110101 1 2 1 1 5 1010210302 1 6 1 1 5 1030210102 1 2 2 1 5 1230800000 1 3 2 1 5 1020110101 2 12 3 1 5 1230112201 2 7 4 1 5 1240112301 2 3 5 1
+summed over the 8 seeds, an arm a row (one learner, then 4 leaves; each remembering nothing, every rejection, those that broke a task, those whose task did not improve, every rejection until an edit is kept): training answered (of 288), held-out (of 96), kept, rejected, regressions, stalls, duplicates, conflicts, tokens, Saga 6's learner's held-out at the same tokens:
+283 88 154  61  0  9   0  0 8595666 88
+251 79 148  45  0 14   0  0 7650333 87
+277 87 153  44  0  9   0  0 7624507 88
+251 79 147  66  0 14   0  0 8691868 88
+283 88 155  57  0  9   0  1 8206573 88
+280 86 293 142 27 26 124 19 7818117 86
+273 85 278  90 26 52 110 19 7174345 86
+274 85 287  99 26 38 128 19 7293949 86
+281 86 283 135 27 42 107 19 7702594 86
+280 86 293 110 27 25 124 23 7434010 86
+held-out answered, per cent of 96, a shape a row (one learner, 4 leaves), a column a memory (none, every rejection, broke, did not improve, until an edit is kept):
+91 82 90 82 91
+89 88 88 89 89
+training answered, per cent of 288:
+98 87 96 87 98
+97 94 95 97 97
+tokens over Saga 6's learner's (remembering nothing), per cent:
+100 89 88 101 95
+100 91 93  98 95
+Saga 6's learner's held-out at each arm's tokens, per cent of 96:
+91 90 91 91 91
+89 89 89 89 89
+ok: remembering every rejection for good costs one learner tasks (experiment 23 again)
+ok: the harm is in the edits whose task did not improve: remembering only those costs as much, remembering only those that broke a passed task far less
+ok: remembering only edits that broke a passed task is one learner's cheapest memory
+ok: forgetting once an edit is kept answers exactly what remembering nothing answers, one learner or 4 leaves, for fewer tokens
+ok: at equal tokens no memory answers more held-out tasks than Saga 6's learner: memory saves tokens, not tasks
+ok: a lasting memory makes leaves stall more; forgetting once an edit is kept does not
+6 checks, all passed

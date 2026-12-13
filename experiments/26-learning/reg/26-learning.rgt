@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../26-learning.xtl"
+exit_code = 0

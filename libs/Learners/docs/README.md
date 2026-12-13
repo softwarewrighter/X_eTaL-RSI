@@ -71,10 +71,19 @@ tokens each), and a learner with more failed tasks than `n` is
 overloaded: a diagnosis is wrong one time in `e n / failed` (at least
 2) instead of one in `e`. A single learner carries all its failures in
 its context; a leaf carries only its own.
-With `reflect` 1 a rejected edit is written into the repository as a
-memory entry (kind 5, key its `s_ignature`) and is never proposed
-again: the diagnosis proposes the next edit that applies. Memory never
-forgets: an edit rejected for the moment stays refused. Tokens are priced
+`reflect` is what a learner remembers of its rejected edits. A
+remembered edit is written into the repository as a memory entry (kind
+5, key its `s_ignature`, value why: 1 its task did not improve, 2 it
+broke a passed task) and is not proposed again while the entry is
+active: the diagnosis proposes the next edit that applies.
+
+| `reflect` | Remembered |
+| --------- | ---------- |
+| 0 | nothing |
+| 1 | every rejected edit, for good (an edit rejected for the moment stays refused) |
+| 2 | only edits that broke a passed task, for good |
+| 3 | only edits whose task did not improve, for good |
+| 4 | every rejected edit, until an edit is kept (the repository has changed; the memory is retired) | Tokens are priced
 with Knowledge's prices: solving is a composed program per task
 (mode 2); a diagnosis reads the prompt and lists the documents answered
 and referenced; validation solves every task it checks.

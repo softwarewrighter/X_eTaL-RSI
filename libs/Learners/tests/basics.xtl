@@ -71,3 +71,9 @@ re
 nf := t_ally w_here 0 < (E0, D) le:e_rrors (TL, RL)
 nf
 ((5 s_elect rf) - 5 s_elect ra) = 4 * 300 * nf
+"what a learner remembers, five rounds validating on every passed task: training and held-out answered at the end, then the active memory entries, for every rejection, only those that broke a passed task, only those whose task did not improve, every rejection until an edit is kept:"
+u:r_emember := { m ->
+  (K, r) := (D, prices, (4, 99, 4, 0, 1, 300, m, 0)) le:l_earn (E0, 5, S, (TH, RH))
+  (2 3 s_elect r_avel 6 s_elect r) c_at le:m_emory K
+}
+m_ix '{ m -> u:r_emember m } m_ap 1 2 3 4

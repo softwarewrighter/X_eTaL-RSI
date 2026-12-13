@@ -72,3 +72,8 @@ a context limit of 8 failed tasks: a round reads every failure (300 tokens each)
 the first round's reading, over the same round without a limit: 300 tokens for each failed task:
 35
 1
+what a learner remembers, five rounds validating on every passed task: training and held-out answered at the end, then the active memory entries, for every rejection, only those that broke a passed task, only those whose task did not improve, every rejection until an edit is kept:
+25 9 4
+25 9 1
+25 9 3
+25 9 2
