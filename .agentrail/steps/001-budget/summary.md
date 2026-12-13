@@ -1,0 +1,1 @@
+Gate in two speeds (just check before commit ~2 min, just push then full gate; page tests in release). Learners context limit (8th config field; n=0 unchanged). Experiment 25: no limit one learner best; under limits 24/12/6 splitting pays at equal rounds and tokens; tighter limit needs more leaves. Planned experiments renumbered 26-28.
