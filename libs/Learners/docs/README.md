@@ -64,7 +64,13 @@ One diagnosis in `e` is wrong (0: none), which ones set by a hash of
 the task (concept, term, group, type) and of the round's number plus
 `w`: the same task is wrong in the same round however the tasks are
 split; a seed is a multiple of 1000 in `w`. The configuration is `(b,
-s, e, w, check, dq, reflect)`; `dq` is the tokens a diagnosis writes.
+s, e, w, check, dq, reflect, n)`; `dq` is the tokens a diagnosis
+writes. `n` is a context limit in failed tasks (0: none). With one, a
+diagnosis reads every failed task of the round (its trajectory, `dq`
+tokens each), and a learner with more failed tasks than `n` is
+overloaded: a diagnosis is wrong one time in `e n / failed` (at least
+2) instead of one in `e`. A single learner carries all its failures in
+its context; a leaf carries only its own.
 With `reflect` 1 a rejected edit is written into the repository as a
 memory entry (kind 5, key its `s_ignature`) and is never proposed
 again: the diagnosis proposes the next edit that applies. Memory never

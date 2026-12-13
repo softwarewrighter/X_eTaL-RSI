@@ -11,6 +11,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-12
+
+- 13:48 `exp` A context limit and experiment 25, context limit (Saga 7 step 1). Learners' configuration gains an eighth field, n: a diagnosis reads every failed task of the round (300 tokens each), and a learner with more failures than n is overloaded, its diagnoses wrong one in 4 n / failed (at least 2) instead of one in 4; n = 0 is the learner as before (experiments 22 to 24 and the page unchanged; Learners' types reblessed, basics extended, both diffs reviewed). Experiment 25: limits none, 24, 12, 6 by 1, 2, 4, 8 leaves at random, 8 seeds, 7 claims. With no limit one learner is best (experiment 23 again); under every limit splitting pays at equal rounds and at equal tokens; the tighter the limit, the more leaves it takes (at 6, held-out 79, 81, 83, 87% for 1, 2, 4, 8 leaves). The overload is a rule chosen here, said in the README. In the slow list (about 3 minutes). The planned experiments renumbered: learning to learn 26, compilation 27, X_eTaL coding 28.
+
 ## 2026-12-11
 
 - 20:09 `chore` The gate in two speeds (the user, 2026-12-11): `just check` before each commit, the gate without the experiments over 30 seconds (22, 23, 24: about 4 minutes; scripts/slow-experiments.txt, scripts/experiments.sh fast); `just push` pushes, then runs the full `just gate`, a failure fixed forward. The pages' native tests run in release, where X_eTaL runs fast (157 to 27 seconds). The fast check takes about 2 minutes, from 4:19 (and the full gate about 6 minutes, from 8). CLAUDE.md, README and plan say so.

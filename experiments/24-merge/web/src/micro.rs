@@ -81,7 +81,7 @@ prices := (400, 10, 40, 30, 3, 15)
 ## A leaf: 4 diagnoses a round, one in {e} wrong (0: never), seed {w};
 ## an edit kept by check {check} on its task and {s} passed tasks;
 ## reflection {reflect}.
-leaf := (4, {s}, {e}, {w}, {check}, 300, {reflect})
+leaf := (4, {s}, {e}, {w}, {check}, 300, {reflect}, 0)
 ## The tree: {leaves} leaves split by rule {split}, merged by rule {merge}.
 tree := ({split}, {leaves}, {EPOCHS}, {ROUNDS}, {merge})
 (K, report) := (D, prices, leaf, tree) le:t_ree (kn:e_mpty @, (TL, RL, TV, RV), (TH, RH))

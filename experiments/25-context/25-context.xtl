@@ -1,0 +1,118 @@
+#!/usr/bin/env xetal
+## 25 Context limit: split learners when one learner cannot hold every failure
+##
+## Run with "just run-exp 25". A deterministic simulation: the firm
+## (Corpus), the scripted solver (Knowledge) and scripted learners
+## (Learners) whose diagnoses are wrong one time in four by rule, more
+## often when a learner is overloaded. Tokens are priced, not measured.
+##
+## Experiment 23 found split learners no better than one; its learners
+## had no context limit. Recursa's case for splitting is that one
+## learner reading every failure overflows its context. Here a learner
+## has a context limit n: a diagnosis reads every failed task of the
+## round (300 tokens each), and a learner with more failed tasks than n
+## is overloaded, its diagnoses wrong one time in 4 n / failed (at least
+## 2) instead of one in 4. A single learner carries all 36 training
+## tasks' failures; a leaf carries its own. Arms: limits none, 24, 12
+## and 6, each with one learner and 2, 4 and 8 leaves at random, merged
+## by union, 5 epochs of 2 rounds as in experiment 23. Eight seeds
+## choose which diagnoses are wrong; results are summed over them.
+
+"Experiment 25: Context limit"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+prices := (400, 10, 40, 30, 3, 15)
+E := 5
+limits := 0 24 12 6
+leaves := 1 2 4 8
+seeds := 0 1000 2000 3000 4000 5000 6000 7000
+## L leaves at random under limit n, seed w: the report, epoch by epoch.
+u:r_un := { (L, n, w) ->
+  (K, r) := (D, prices, (4, 99, 4, w, 1, 300, 0, n), (4, L, E, 2, 1)) le:t_ree (kn:e_mpty @, (TL, RL, TV, RV), (TH, RH))
+  r
+}
+
+### One seed, epoch by epoch
+
+"seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens, merges rejected; one learner with no limit, one learner at limit 6, 8 leaves at limit 6:"
+u:r_un (1, 0, 0)
+u:r_un (1, 6, 0)
+u:r_un (8, 6, 0)
+
+### Every arm, every seed
+
+## The single learner's runs, a limit a block, a seed a report.
+single := m_ix '{ n -> m_ix '{ w -> u:r_un (1, n, w) } m_ap seeds } m_ap limits
+## Held-out answered by the single learner at the li-th limit, seed k,
+## once it has spent t tokens: at the first epoch whose running total
+## reaches t (its last if it never does).
+u:a_t := { (li, k, t) ->
+  r := k s_elect li s_elect single
+  spent := '+ s_\ 11 s_elect_2 r
+  at := 1 + '+ r_/ spent < t
+  3 s_elect r_avel ((E + 1) m_in at) s_elect r
+}
+## A run's measures: training and held-out answered at the end, kept,
+## rejected, regressions, stalls, duplicates, conflicts, tokens, the
+## same limit's single learner's held-out answered at the same tokens,
+## and training answered after the first epoch (2 rounds).
+u:m_easure := { (li, k, r) ->
+  last := r_avel (E + 1) s_elect r
+  t := '+ r_/ 11 s_elect_2 r
+  (2 3 s_elect last) c_at (m_ix '{ j -> '+ r_/ j s_elect_2 r } m_ap 5 6 7 8 9 10 11) c_at (u:a_t (li, k, t)) c_at 2 s_elect r_avel 2 s_elect r
+}
+## An arm (a limit, then 1, 2, 4 or 8 leaves), summed over the seeds.
+u:a_rm := { i ->
+  li := 1 + (i - 1) d_iv 4
+  L := (1 + (i - 1) m_od 4) s_elect leaves
+  L = 1 ? '+ r_/ m_ix '{ k -> u:m_easure (li, k, k s_elect li s_elect single) } m_ap r_ange 8
+  '+ r_/ m_ix '{ k -> u:m_easure (li, k, u:r_un (L, li s_elect limits, k s_elect seeds)) } m_ap r_ange 8
+}
+M := m_ix '{ i -> u:a_rm i } m_ap r_ange 16
+"summed over the 8 seeds, an arm a row (limit none, 24, 12, 6; each with 1, 2, 4, 8 leaves): training answered (of 288), held-out (of 96), kept, rejected, regressions, stalls, duplicates, conflicts, tokens, the same limit's single learner's held-out at the same tokens, training answered after 2 rounds:"
+M
+
+### By limit
+
+H := 4 4 r_eshape 2 s_elect_2 M
+G := 4 4 r_eshape 1 s_elect_2 M
+C := 4 4 r_eshape 9 s_elect_2 M
+X := 4 4 r_eshape 10 s_elect_2 M
+"held-out answered, per cent of 96, a limit a row (none, 24, 12, 6), a column a tree (1, 2, 4, 8 leaves):"
+(100 * H) d_iv 96
+"training answered, per cent of 288:"
+(100 * G) d_iv 288
+"the same limit's single learner's held-out at each tree's tokens, per cent of 96:"
+(100 * X) d_iv 96
+"tokens over the same limit's single learner's, per cent:"
+(100 * C) d_iv m_ix '{ x -> 4 r_eshape x } m_ap 1 s_elect_2 C
+
+### The claims, checked
+
+## Held-out answered by the best tree under the i-th limit, over one learner's.
+u:b_est := { i ->
+  h := r_avel i s_elect H
+  ('m_ax r_/ 2 3 4 s_elect h) > 1 s_elect h
+}
+one := 1 s_elect_2 H
+eight := 4 s_elect_2 H
+last := r_avel 4 s_elect H
+x1 := "with no limit no tree answers more held-out tasks than one learner (experiment 23 again)" k:t_est (('m_ax r_/ 2 3 4 s_elect r_avel 1 s_elect H) <= 1 s_elect one) k:i_s 1
+x2 := "under every limit some tree answers more held-out tasks than one learner" k:t_est (m_ix '{ i -> u:b_est i } m_ap 2 3 4) k:i_s 1 1 1
+x3 := "under every limit every tree answers more held-out tasks than one learner at the same tokens" k:t_est (r_avel (2 3 4 s_elect_2 2 3 4 s_elect H) > 2 3 4 s_elect_2 2 3 4 s_elect X) k:i_s 1 1 1 1 1 1 1 1 1
+x4 := "the tighter the limit, the fewer held-out tasks one learner answers" k:t_est ((1 2 3 s_elect one) > 2 3 4 s_elect one) k:i_s 1 1 1
+x5 := "the tighter the limit, the more leaves it takes: at limit 6 held-out answered rises with every doubling of the leaves" k:t_est ((1 2 3 s_elect last) < 2 3 4 s_elect last) k:i_s 1 1 1
+x6 := "8 leaves are never overloaded at these limits: the same tasks answered under every one" k:t_est ((('m_ax r_/ eight) = 'm_in r_/ eight) c_at ('m_ax r_/ 4 s_elect_2 G) = 'm_in r_/ 4 s_elect_2 G) k:i_s 1 1
+x7 := "4 and 8 leaves spend fewer tokens than one learner under every limit, none included" k:t_est (r_avel (3 4 s_elect_2 C) < m_ix '{ x -> 2 r_eshape x } m_ap 1 s_elect_2 C) k:i_s 1 1 1 1 1 1 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7

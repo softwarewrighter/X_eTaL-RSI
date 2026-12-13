@@ -56,3 +56,19 @@ split learners: 2 epochs of 2 rounds, 4 leaves at random, with reflection:
 0  1 4  0  0  0 0 0  0 0      0 0
 1 25 9 23 21  8 0 0 13 0 183758 0
 2 27 9 24  6 10 0 2  0 0 474752 2
+a context limit of 8 failed tasks: a round reads every failure (300 tokens each); five rounds keeping every edit, overloaded (more failures than 8: diagnoses wrong one in 2, not 4), then at limit 99 (every failure read, never overloaded):
+0  1 4  0 0 0 0 0 0     0
+1  2 1  8 4 4 0 0 0 81445
+2  3 1 12 4 4 0 0 0 87889
+3  6 2 16 4 4 0 0 1 90592
+4 13 3 20 4 4 0 0 0 93691
+5 16 3 22 4 4 0 0 0 88512
+0  1  4  0 0 0 0 0 0     0
+1  2  1  8 4 4 0 0 0 81445
+2  7  2 15 4 4 0 0 0 87393
+3 15  3 19 3 3 0 0 0 88890
+4 27  8 20 4 4 0 0 0 84083
+5 35 12 24 4 4 0 0 0 68949
+the first round's reading, over the same round without a limit: 300 tokens for each failed task:
+35
+1

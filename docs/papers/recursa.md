@@ -60,7 +60,7 @@ learner's reflections. All three keep the model fixed, validate a
 change before keeping it, and keep an append-only history, so the
 shared libraries (Journal, Guardian, Econ, Memory) serve all three.
 
-## Here (experiments 20 to 24 done; Saga 7 planned)
+## Here (experiments 20 to 25 done; Saga 7 in progress)
 
 The analysis this plan follows, a conversation proposing experiments
 and keeping both papers in one repository, is
@@ -93,14 +93,15 @@ Held-out tasks are only scored.
 | 22 | [single learner](../../experiments/22-learner/README.md) | does solve, diagnose, edit, validate raise held-out success, and what does validation cost? From 4 to 10 or 11 of 12; stricter validation removes regressions at up to 3.4 times the tokens and does not move held-out success; the strictest stalls on a latent error |
 | 23 | [split learners](../../experiments/23-multi/README.md) | do split learners beat one? Not here (not reproduced): faster early, no better at 10 rounds or at equal tokens; duplicates grow with the leaves; reflection that never forgets hurts |
 | 24 | [merge](../../experiments/24-merge/README.md) | what does each merge rule keep and lose? A regression suite stops every regression; checking the whole merge is worst; child by child pays with many small leaves, loses with two large ones. [Live page](https://softwarewrighter.github.io/X_eTaL-RSI/24-merge/) |
-| 25 | learning to learn | do memories of past learning make later rounds cheaper or better? (Saga 7) |
-| 26 | knowledge compilation | does a recurring learned procedure, made a tool, cut cost without losing success? (Saga 7) |
-| 27 | X_eTaL coding | does a learner stop repeating a class of mistakes on unseen programs, with the compiler and tests as feedback? (Saga 7) |
+| 25 | [context limit](../../experiments/25-context/README.md) | do split learners pay when one learner cannot hold every failure? With no limit, no (23 again); under any limit, yes, at equal rounds and tokens; the tighter the limit, the more leaves it takes. The overload is a rule chosen here |
+| 26 | learning to learn | do memories of past learning make later rounds cheaper or better? (Saga 7) |
+| 27 | knowledge compilation | does a recurring learned procedure, made a tool, cut cost without losing success? (Saga 7) |
+| 28 | X_eTaL coding | does a learner stop repeating a class of mistakes on unseen programs, with the compiler and tests as feedback? (Saga 7) |
 | 40 | four-way | fixed, Exo (adaptive harness), Recursa (adaptive knowledge) and both, on one workload: additive, redundant or in conflict? (Saga 7) |
 | 41 | hybrid | each improving the other's learning (Saga 7) |
 
 **Not reproduced:** a model writing skills and reflections in prose,
-noisy feedback from a judge model, a context limit, and real
-parallelism. Diagnosis here is exact except for one kind of wrong
+noisy feedback from a judge model, real parallelism, and a context
+limit measured from a model (experiment 25's is a rule). Diagnosis here is exact except for one kind of wrong
 diagnosis added on purpose. A model-backed variant uses the recorded
 real-model harness of Saga 3.

@@ -26,7 +26,7 @@ so that papers can be compared on the same workloads and combined.
 | ----- | ------------- | ----------- |
 | [Exo](docs/papers/exo.md) (arXiv 2611.00463) | the harness: tools, policies, and the optimizer that revises them | 01 to 07, 10 |
 | [SIM](docs/papers/sim.md) (arXiv 2611.18856) | the optimizer's record of what it tried, carried to new work | 11 |
-| [Recursa](docs/papers/recursa.md) (arXiv 2611.04035) | the knowledge repository: instructions, skills, memory, learned by recursive learners | 20 to 24 done; 25 to 29 planned (Saga 7) |
+| [Recursa](docs/papers/recursa.md) (arXiv 2611.04035) | the knowledge repository: instructions, skills, memory, learned by recursive learners | 20 to 25 done; 26 to 29 planned (Saga 7) |
 
 Comparisons and hybrids are experiments 40 to 49.
 [docs/papers](docs/papers/README.md) says what belongs here and how a
@@ -88,9 +88,10 @@ reflect (planned: a fictional firm's documents, with exact answers).
 | 22 | [single learner](experiments/22-learner/README.md): solve, diagnose, edit, validate; stricter validation removes regressions at up to 3.4 times the tokens, held-out success barely moves, and the strictest stalls on a latent error | done |
 | 23 | [split learners](experiments/23-multi/README.md): split learners and learner trees against one, learning waste, reflection; faster early, no better at the end, duplicates and regressions grow with the leaves | done |
 | 24 | [merge](experiments/24-merge/README.md): split learners' revisions merged by union or behind a regression suite; child by child pays with many small leaves, every check loses with two large ones; the page runs Recursa's learners one seed at a time | done, [live](https://softwarewrighter.github.io/X_eTaL-RSI/24-merge/) |
-| 25 | learning to learn: memories of past learning | planned |
-| 26 | knowledge compilation: a learned procedure made a tool | planned |
-| 27 | X_eTaL coding: compiler and tests as feedback | planned |
+| 25 | [context limit](experiments/25-context/README.md): split learners when one learner cannot hold every failure; with no limit one learner is best, under any limit splitting pays, and the tighter the limit the more leaves it takes | done |
+| 26 | learning to learn: memories of past learning | planned |
+| 27 | knowledge compilation: a learned procedure made a tool | planned |
+| 28 | X_eTaL coding: compiler and tests as feedback | planned |
 | 40 | four-way: fixed, Exo, Recursa and both on one workload | planned |
 | 41 | hybrid: each improving the other's learning | planned |
 
@@ -120,7 +121,7 @@ whether the improver itself improves.
 | [Memory](libs/Memory/docs/README.md) | the optimizer's record of its attempts by problem (self-improving memory, SIM) | done |
 | [Corpus](libs/Corpus/docs/README.md) | a fictional firm's documents, tasks and practice tasks with exact answers (Recursa's domain): versions, synonyms, scope | done |
 | [Knowledge](libs/Knowledge/docs/README.md) | a knowledge repository as columns (terms, rules, navigation indexes, with source, version, status) and the scripted solver that reads it, its costs both ways | done |
-| [Learners](libs/Learners/docs/README.md) | the learners over Knowledge: solve, diagnose, edit, validate, round after round; split learners and their merge; reflection into memory | done |
+| [Learners](libs/Learners/docs/README.md) | the learners over Knowledge: solve, diagnose, edit, validate, round after round; split learners and their merge; reflection into memory; a context limit | done |
 
 ## Development
 

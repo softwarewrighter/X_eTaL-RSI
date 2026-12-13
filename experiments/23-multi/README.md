@@ -112,6 +112,7 @@ Seven claims are checked by the program (`k:t_est`) and pass.
 - What makes split learners pay in the paper, a model's context too
   small for all the failures at once, is not modeled: a scripted
   learner reads any number of tasks. Here they gain only speed.
+  Experiment 25 adds a context limit, and under one splitting pays.
 - Union merges check nothing; experiment 24 checks them against a
   regression suite.
 - Reflection is the simplest memory (rejected edits, forever); a

@@ -201,7 +201,7 @@ h:b_reaks := { (prices, K, D) (T, R, P) ->
 
 ### The learner
 
-## `(D, prices, (b, s, e, w, check, dq, reflect)) r_ound (K, i, (TL, RL, TV, RV))`:
+## `(D, prices, (b, s, e, w, check, dq, reflect, n)) r_ound (K, i, (TL, RL, TV, RV))`:
 ## one round of the leaf learner, round i, on the learning tasks TL with
 ## references RL: solve them all; diagnose up to b failed tasks (taken
 ## in turn, from a place that moves with the round), one after another
@@ -219,9 +219,20 @@ h:b_reaks := { (prices, K, D) (T, R, P) ->
 ## kept that broke a validated task, tokens). A diagnosis costs the
 ## prompt (with the memory's entries), dq tokens written, and the
 ## documents answered and referenced, listed.
-l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect)) (K, i, (TL, RL, TV, RV)) ->
+##
+## n is a context limit (0: none). With one, a diagnosis reads every
+## failed task of the round, its trajectory dq tokens, and a learner
+## with more failed tasks than n is overloaded: a diagnosis is wrong
+## one time in (e n / failed), at least 2, instead of one in e (a
+## diagnosis never wrong stays so). A single learner on many tasks
+## carries them all; a leaf carries its own.
+l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect, n)) (K, i, (TL, RL, TV, RV)) ->
   (p0, pe, pc, pd, pa, pq) := prices
   pass := ((K, D) l:e_rrors (TL, RL)) = 0
+  nf := t_ally w_here n_ot pass
+  over := (n > 0) & nf > n
+  e2 := (over * e m_in 2 m_ax (e * n) d_iv 1 m_ax nf) + (n_ot over) * e
+  read := (n > 0) * dq * nf
   F2 := h:t_urn (w_here n_ot pass, b, (i - 1) * b)
   P2 := h:t_urn (w_here pass, s, (i - 1) * s)
   PV := w_here (check = 2) & 0 = (K, D) l:e_rrors (TV, RV)
@@ -232,10 +243,10 @@ l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect)) (K, i, (TL, RL, TV, 
     want := r_avel f s_elect RL
     tk := ((2 s_elect task) * 31) + ((3 s_elect task) * 7) + ((4 s_elect task) * 3) + 5 s_elect task
     hx := (((tk * 7919) + (i + w) * 104729) m_od 10007) * 48271
-    wrong := (e > 0) & 0 = (hx m_od 10007) m_od 1 m_ax e
+    wrong := (e2 > 0) & 0 = (hx m_od 10007) m_od 1 m_ax e2
     E := (Ka, D) l:d_iagnose (1 d_rop task, want, wrong, f, i)
     (got, trace) := (Ka, D) kn:s_olve 1 d_rop task
-    dt := (p0 + pe * (kn:p_rompt Ka) + l:m_emory Ka) + dq + pd * ('+ r_/ got) + '+ r_/ want
+    dt := (p0 + pe * (kn:p_rompt Ka) + l:m_emory Ka) + read + dq + pd * ('+ r_/ got) + '+ r_/ want
     some := 0 < t_ally E
     (keep, broken, vt) := (prices, D, (TL, RL, TV, RV)) l:v_alidate (Ka, E, f, P2, PV)
     kept := some & (check = 0) | keep
@@ -408,14 +419,14 @@ h:p_ick := { (ok, a, b) ->
 ## edits kept, rejected, regressions over the epoch, stalls (leaf rounds
 ## with a failed task and no edit kept), duplicates, conflicts, tokens,
 ## merges rejected (leaves, or the whole merge).
-l:t_ree := { (D, prices, (b, s, e, w, check, dq, reflect), (rule, L, E, r, mr)) (K0, (TL, RL, TV, RV), (TH, RH)) ->
+l:t_ree := { (D, prices, (b, s, e, w, check, dq, reflect, n), (rule, L, E, r, mr)) (K0, (TL, RL, TV, RV), (TH, RH)) ->
   a_ll := { K -> 0 = (K, D) l:e_rrors (TL, RL) }
   h_eld := { K -> '+ r_/ 0 = (K, D) l:e_rrors (TH, RH) }
   start := 0 c_at ('+ r_/ a_ll K0) c_at (h_eld K0) c_at (kn:p_rompt K0) c_at 0 0 0 0 0 0 0 0
   sets := (TL, RL, TV, RV)
   (K, x, rows) := E '{ (Ke, ep, acc) ->
     leaf := (rule, L, Ke, D) l:l_eaves (TL, RL)
-    cfg := (b, s, e, w + r * ep - 1, check, dq, reflect)
+    cfg := (b, s, e, w + r * ep - 1, check, dq, reflect, n)
     SL := w_here a_ll Ke
     SV := w_here (mr = 4) & 0 = (Ke, D) l:e_rrors (TV, RV)
     (Km, j, st) := L '{ (Ka, j, tot) ->

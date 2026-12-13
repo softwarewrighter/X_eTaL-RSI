@@ -440,24 +440,30 @@ memory that never forgets locked out correct edits (23), a check that
 only forbids regressions protected a latent error (22, 24), and the
 gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
 
-0. budget: a learner that reads at most n failures a diagnosis (a
-   context limit), so experiment 23 can ask whether split learners pay
-   when one learner cannot see everything; and the slow experiments
-   moved to the nightly check (CLAUDE.md's two speeds).
+0. budget [DONE]: the gate in two speeds (the user, 2026-12-11):
+   `just check` before each commit (the experiments over 30 seconds
+   skipped, the pages' tests in release: about 2 minutes), `just push`
+   then the full gate, failures fixed forward. A context limit in
+   Learners (the configuration's eighth field: a diagnosis reads every
+   failed task; more than n overloads a learner, its diagnoses wrong
+   more often), and experiment 25: with no limit one learner is best
+   (23 again); under limits 24, 12 and 6 splitting pays at equal
+   rounds and tokens, and the tighter the limit the more leaves it
+   takes (at 6, held-out 79, 81, 83, 87% for 1, 2, 4, 8 leaves).
 
 1. learning to learn: learners' memories of their own learning (which
    splits paid, which edits regressed) change how later rounds split
    and edit, and a memory that expires or records why an edit was
-   refused; experiment 25.
+   refused; experiment 26.
 2. knowledge compilation: a learned procedure that recurs becomes an
    executable tool (Exo's synthesis applied to Recursa's skills),
-   reviewed by the Guardian; experiment 26.
+   reviewed by the Guardian; experiment 27.
 3. four-way and hybrid: fixed, Exo, Recursa and both on one workload
    (experiment 40: additive, redundant or in conflict?), and each
    improving the other's learning (experiment 41).
 4. X_eTaL coding: the first real domain, a learner writing X_eTaL with
    the compiler, the type checker and tests as feedback, recorded and
-   replayed as in Saga 3; experiment 27.
+   replayed as in Saga 3; experiment 28.
 5. page and report.
 
 ## Open questions

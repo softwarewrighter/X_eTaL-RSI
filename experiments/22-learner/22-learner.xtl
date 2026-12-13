@@ -37,7 +37,7 @@ R := 10
 ## + 4 passed; + all passed; + the validation tasks.
 ways := 5 2 r_eshape 0 0 0 1 4 1 99 1 99 2
 u:r_un := { (s, check, e, w) ->
-  (K, r) := (D, prices, (4, s, e, w, check, 300, 0)) le:l_earn (kn:e_mpty @, R, S, (TH, RH))
+  (K, r) := (D, prices, (4, s, e, w, check, 300, 0, 0)) le:l_earn (kn:e_mpty @, R, S, (TH, RH))
   r
 }
 

@@ -21,7 +21,7 @@ TH := (3 co:i_n T) le:s_ubset T
 RH := D co:t_ruth TH
 S := (TL, RL, TV, RV)
 prices := (400, 10, 40, 30, 3, 15)
-(K, r) := (D, prices, (4, 99, 4, 0, 2, 300, 0)) le:l_earn (kn:e_mpty @, 5, S, (TH, RH))
+(K, r) := (D, prices, (4, 99, 4, 0, 2, 300, 0, 0)) le:l_earn (kn:e_mpty @, 5, S, (TH, RH))
 "rounds: round, training answered, held-out, entries, proposed, kept, rejected, kept that broke, regressions, tokens:"
 r
 "the entries (kind, key, value, source, version, status), then the key's true concept:"

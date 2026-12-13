@@ -1,0 +1,65 @@
+Experiment 25: Context limit
+seed 0: epoch, training answered, held-out answered, entries, kept, rejected, regressions, stalls, duplicates, conflicts, tokens, merges rejected; one learner with no limit, one learner at limit 6, 8 leaves at limit 6:
+0  1  4  0 0 0 0 0 0 0      0 0
+1  2  3 12 6 2 0 0 0 0 103086 0
+2 13  5 18 6 2 0 0 0 0 157244 0
+3 29 11 20 6 0 0 0 0 0 270414 0
+4 36 12 23 3 0 0 0 0 0 266958 0
+5 36 12 23 0 0 0 0 0 0 115020 0
+0  1 4  0 0 0 0 0 0 0      0 0
+1  3 1 13 7 1 0 0 0 0 187772 0
+2 23 8 20 7 1 0 0 0 1 282470 0
+3 32 8 22 3 5 0 0 0 0 490751 0
+4 32 8 22 0 8 0 2 0 0 546580 0
+5 32 8 22 0 8 0 2 0 0 546580 0
+0  1  4  0  0  0 0 0  0 0      0 0
+1 28 11 27 34 12 0 1 25 0 274805 0
+2 29 12 24 13  1 1 0  0 0 234686 0
+3 36 12 25  9  1 0 0  4 3 195066 0
+4 36 12 25  0  0 0 0  0 0 117900 0
+5 36 12 25  0  0 0 0  0 0 117900 0
+summed over the 8 seeds, an arm a row (limit none, 24, 12, 6; each with 1, 2, 4, 8 leaves): training answered (of 288), held-out (of 96), kept, rejected, regressions, stalls, duplicates, conflicts, tokens, the same limit's single learner's held-out at the same tokens, training answered after 2 rounds:
+283 88 154  61  0  9   0  0  8595666 88  21
+271 86 236 114 12 21  37 17 10165159 88 157
+280 86 293 142 27 26 124 19  7818117 87 209
+280 84 467 106 23 17 242 35  7031764 87 212
+271 81 143 124  0 16   0  3 12696031 81  23
+271 86 236 114 12 21  37 17 11171359 81 157
+280 86 293 142 27 26 124 19  8600217 79 209
+280 84 467 106 23 17 242 35  7653364 79 212
+271 78 144 111  0 17   0  3 12151366 78  23
+270 82 273 105 18 13  24 29 11532021 78 133
+280 86 293 142 27 26 124 19  8600217 76 209
+280 84 467 106 23 17 242 35  7653364 76 212
+270 76 143 117  0 17   0  3 12349502 76  23
+261 78 262 165 28 25  23 33 12928568 76 140
+250 80 434 142 52 19 107 67 10270126 76 139
+280 84 467 106 23 17 242 35  7653364 76 212
+held-out answered, per cent of 96, a limit a row (none, 24, 12, 6), a column a tree (1, 2, 4, 8 leaves):
+91 89 89 87
+84 89 89 87
+81 85 89 87
+79 81 83 87
+training answered, per cent of 288:
+98 94 97 97
+94 94 97 97
+94 93 97 97
+93 90 86 97
+the same limit's single learner's held-out at each tree's tokens, per cent of 96:
+91 91 90 90
+84 84 82 82
+81 81 79 79
+79 79 79 79
+tokens over the same limit's single learner's, per cent:
+100 118 90 81
+100  87 67 60
+100  94 70 62
+100 104 83 61
+ok: with no limit no tree answers more held-out tasks than one learner (experiment 23 again)
+ok: under every limit some tree answers more held-out tasks than one learner
+ok: under every limit every tree answers more held-out tasks than one learner at the same tokens
+ok: the tighter the limit, the fewer held-out tasks one learner answers
+ok: the tighter the limit, the more leaves it takes: at limit 6 held-out answered rises with every doubling of the leaves
+ok: 8 leaves are never overloaded at these limits: the same tasks answered under every one
+ok: 4 and 8 leaves spend fewer tokens than one learner under every limit, none included
+7 checks, all passed

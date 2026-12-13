@@ -38,7 +38,7 @@ prices := (400, 10, 40, 30, 3, 15)
 E := 5
 seeds := 0 1000 2000 3000 4000 5000 6000 7000
 u:r_un := { (rule, L, mr, w) ->
-  (D, prices, (4, 99, 4, w, 1, 300, 0), (rule, L, E, 2, mr)) le:t_ree (kn:e_mpty @, S, (TH, RH))
+  (D, prices, (4, 99, 4, w, 1, 300, 0, 0), (rule, L, E, 2, mr)) le:t_ree (kn:e_mpty @, S, (TH, RH))
 }
 
 ### One seed, epoch by epoch
