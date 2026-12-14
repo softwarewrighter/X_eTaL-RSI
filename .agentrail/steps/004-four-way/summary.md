@@ -1,0 +1,1 @@
+Experiment 40 four-way: answers additive (Exo changes none, Recursa 10->73%), tokens super-additive (tools save more on learned knowledge), stale tools conflict, review on change needed. w_ork mode param. Experiment 41 split to its own step 5.
