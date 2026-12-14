@@ -1,0 +1,1 @@
+Knowledge compiled tools (c_ompile, r_un, w_ork, r_eview); experiment 27: tools save ~5% only when loaded on call (19% more in every prompt), review pays back after ~1300 tasks, specific tools don't transfer without review, stale tools 58% and re-review 83%.
