@@ -1,0 +1,33 @@
+Experiment 40: Four-way
+seed 0, an arm a row (fixed, Exo, Recursa, both, both with tools kept, Exo and both reviewing every tool before every batch): practice tasks answered (of 200), tokens of the work, of learning, of reviews, all tokens, held-out answered at the end (of 12):
+ 21  462909      0       0  462909  4
+ 21  262139      0  106534  368673  4
+156 1343098 912722       0 2255820 12
+156  485178 912722  617582 2015482 12
+118  921639 912722   38306 1872667  8
+ 21  262139      0 1768568 2030707  4
+156  485178 912722 2797298 4195198 12
+summed over the 8 seeds (practice of 1600, held-out of 96):
+ 168  3703272       0        0  3703272 32
+ 168  2097112       0   852272  2949384 32
+1168 11595818 8595666        0 20191484 88
+1168  4230468 8595666  5071584 17897718 88
+ 946  7859615 8595666   316402 16771683 59
+ 168  2097112       0 14148544 16245656 32
+1168  4230468 8595666 22857816 35683950 88
+practice answered, per cent of 1600; held-out at the end, per cent of 96; all tokens over the fixed system's, per cent:
+10 10 73 73 59 10 73
+33 33 91 91 61 33 91
+100 79 545 483 452 438 963
+what each adds over the fixed system, practice answered then all tokens (Exo, Recursa, both), then both less the sum of the two, answers and tokens (0: additive):
+0 1000 1000
+-753888 16488212 14194446
+0
+-1539878
+ok: Exo changes no answer and spends fewer tokens than the fixed system
+ok: Recursa answers more practice and held-out tasks, for more tokens (learning, and work that lists more documents)
+ok: both answer exactly what Recursa answers, for fewer tokens
+ok: answers add up exactly, and tokens more than add up: tools save more on a learned repository than on an empty one
+ok: in conflict when tools are kept as learning goes on: fewer practice and held-out tasks than both
+ok: reviewing every tool before every batch costs more than the tools save, for Exo and for both
+6 checks, all passed

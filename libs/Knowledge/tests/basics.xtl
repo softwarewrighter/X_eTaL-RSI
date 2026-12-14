@@ -87,16 +87,16 @@ pt
 pg
 py
 "the 60 tasks with no tools, with general tools in every prompt, loaded when called, with specific tools loaded when called (answered exactly, tool calls, tokens):"
-'+ r_/ (cp, none, G, D) kn:w_ork (T, RT, 0)
-'+ r_/ (cp, gen, G, D) kn:w_ork (T, RT, 1)
-'+ r_/ (cp, gen, G, D) kn:w_ork (T, RT, 0)
-'+ r_/ (cp, spec, G, D) kn:w_ork (T, RT, 0)
+'+ r_/ (cp, none, G, D) kn:w_ork (T, RT, 0, 2)
+'+ r_/ (cp, gen, G, D) kn:w_ork (T, RT, 1, 2)
+'+ r_/ (cp, gen, G, D) kn:w_ork (T, RT, 0, 2)
+'+ r_/ (cp, spec, G, D) kn:w_ork (T, RT, 0, 2)
 "the review: general tools all kept, most specific ones rejected (kept, rejected, tokens), and what is left answers every task:"
 (gr, sg) := (cp, G, D) kn:r_eview (gen, T)
 sg
 (sr, ss) := (cp, G, D) kn:r_eview (spec, T)
 ss
-'+ r_/ (cp, sr, G, D) kn:w_ork (T, RT, 0)
+'+ r_/ (cp, sr, G, D) kn:w_ork (T, RT, 0, 2)
 "task 1 (3 9 2 0 1) answered by its term's specific tool, then by the solver (got, tool used):"
 t1k := 3 9 2 0 1
 (g1t, u1, t1) := (spec, G, D) kn:r_un t1k

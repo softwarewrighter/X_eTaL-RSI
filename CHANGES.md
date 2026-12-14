@@ -11,6 +11,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-14
+
+- 09:51 `exp` Four-way, experiment 40 (Saga 7 step 4): fixed, Exo (tools compiled from the work so far, reviewed on change), Recursa (learning), both, both with tools kept, and Exo and both reviewing every tool every batch, on a stream of 10 batches of 20 practice tasks done a call per operation, 8 seeds, 6 claims. Answers add up exactly (Exo changes none; Recursa 10% to 73% practice, 33% to 91% held-out); tokens more than add up (tools save the learned repository 2.29 million, the empty one 0.75); tools kept as learning goes on conflict with it (59% and 61%); reviewing everything every batch costs more than the tools save. Knowledge's w_ork takes a mode for tasks without a tool (mode 2 as before: experiment 27 and the tests unchanged, the type reblessed). Experiment 41 (hybrid) moved to its own step. In the slow list (about a minute).
+
 ## 2026-12-13
 
 - 18:17 `exp` Knowledge compilation (Saga 7 step 3): Knowledge's c_ompile (a tool for each term asked by at least k tasks: the solver's procedure frozen, general or specific), r_un, w_ork (tools in every prompt or loaded when called; a call written instead of the composed program) and r_eview (a shadow layer, as the Guardian's); experiment 27, 8 arms by 8 seeds on 200 new practice tasks and the held-out ones, 6 claims. A tool saves only the composed program: 5% fewer tokens loaded when called, 19% more carried in every prompt; the review pays back after about 1300 tasks; general tools answer what the repository answers, specific ones unreviewed 44% against 86% (review rejects 72 of 80); tools compiled after 2 epochs go stale (58%), reviewed again 83%. Knowledge's tests, types and reference page extended (new lines only).

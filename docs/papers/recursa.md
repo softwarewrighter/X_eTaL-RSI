@@ -97,7 +97,7 @@ Held-out tasks are only scored.
 | 26 | [learning to learn](../../experiments/26-learning/README.md) | do memories of past learning make later rounds cheaper or better? Cheaper, not better: remembering refused edits for good hurts only through edits whose task did not improve; forgetting once an edit is kept answers as much for 5% fewer tokens; at equal tokens no memory answers more |
 | 27 | [knowledge compilation](../../experiments/27-compile/README.md) | does a recurring learned procedure, made a tool, cut cost without losing success? Only a little: a composed program already saves most; loaded when called a tool saves about 5% (in every prompt it costs 19% more); general tools transfer, specific ones do not; tools left behind by learning go stale, and a review catches most |
 | 28 | X_eTaL coding | does a learner stop repeating a class of mistakes on unseen programs, with the compiler and tests as feedback? (Saga 7) |
-| 40 | four-way | fixed, Exo (adaptive harness), Recursa (adaptive knowledge) and both, on one workload: additive, redundant or in conflict? (Saga 7) |
+| 40 | [four-way](../../experiments/40-four-way/README.md) | fixed, Exo (adaptive harness), Recursa (adaptive knowledge) and both, on one stream of work: answers add up exactly (the harness changes none), tokens more than add up (tools save more on learned knowledge), and they conflict when tools are not compiled again as the knowledge changes |
 | 41 | hybrid | each improving the other's learning (Saga 7) |
 
 **Not reproduced:** a model writing skills and reflections in prose,

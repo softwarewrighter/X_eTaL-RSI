@@ -469,9 +469,17 @@ gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
    tools do not transfer (44% against 86% unreviewed; review rejects
    72 of 80); tools left as learning goes on go stale (58%), and a
    second review brings back 83%.
-3. four-way and hybrid: fixed, Exo, Recursa and both on one workload
-   (experiment 40: additive, redundant or in conflict?), and each
-   improving the other's learning (experiment 41).
+3. four-way [DONE]: Knowledge's w_ork prices a task without a tool in
+   either mode. Experiment 40, a stream of 10 batches of 20 practice
+   tasks: answers add up exactly (Exo changes none, Recursa takes 10%
+   to 73%); tokens more than add up (tools save a learned repository
+   2.3 million tokens, an empty one 0.75); tools kept as learning goes
+   on conflict with it (59% against 73%); reviewing every tool every
+   batch costs more than the tools save.
+3a. hybrid, experiment 41, its own step: knowledge improving the
+   harness (tools per concept, serving synonyms) and the harness
+   improving learning (the work's record choosing which failures are
+   diagnosed first, or tools making validation cheaper).
 4. X_eTaL coding: the first real domain, a learner writing X_eTaL with
    the compiler, the type checker and tests as feedback, recorded and
    replayed as in Saga 3; experiment 28.

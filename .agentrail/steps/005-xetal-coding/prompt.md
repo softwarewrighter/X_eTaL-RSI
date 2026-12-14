@@ -1,1 +1,0 @@
-Saga 7 step 5: X_eTaL coding, the first real domain: a learner writing X_eTaL with the compiler, the type checker and tests as feedback, recorded and replayed as in Saga 3 (no live model in the gate); experiment 28: does it stop repeating a class of mistakes on unseen programs?

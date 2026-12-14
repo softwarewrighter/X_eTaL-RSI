@@ -89,7 +89,7 @@ its final result and answers.
 | `(prices, K, D) kn:c_osts (mode, T)` | `(...) -> (Int, tasks) -> Int` | the same for every task, a row each |
 | `K kn:c_ompile (T, k, general)` | `(...) -> (tasks, Int, Int) -> tools` | a compiled tool for every term asked by at least `k` tasks of `T` |
 | `(tools, K, D) kn:r_un task` | `(...) -> Int -> (Int, Int, Int)` | a task answered by its term's tool if there is one, else by the solver: (got, tool used, trace) |
-| `(prices, tools, K, D) kn:w_ork (T, R, all)` | `(...) -> (tasks, Int, Int) -> Int` | every task done with the tools: (answered exactly, tool used, tokens) a row each |
+| `(prices, tools, K, D) kn:w_ork (T, R, all, mode)` | `(...) -> (tasks, Int, Int, Int) -> Int` | every task done with the tools, a task without one solved in `c_ost`'s mode: (answered exactly, tool used, tokens) a row each |
 | `(prices, K, D) kn:r_eview (tools, T)` | `(...) -> (tools, tasks) -> (tools, Int)` | the shadow check: the tools whose answers agree with the solver's on every task of `T` that would call them, and (kept, rejected, tokens) |
 
 The exports' types are pinned in `../tests/types.rgt`.

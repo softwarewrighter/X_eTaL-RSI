@@ -1,0 +1,125 @@
+#!/usr/bin/env xetal
+## 40 Four-way: a fixed system, Exo, Recursa and both on one stream of work
+##
+## Run with "just run-exp 40". A deterministic simulation: the firm
+## (Corpus), the scripted solver and its compiled tools (Knowledge) and
+## scripted learners (Learners) whose diagnoses are wrong one time in
+## four by rule. Tokens are priced, not measured.
+##
+## Exo improves the harness, Recursa the knowledge. Here both act on one
+## stream of work: 10 batches of 20 new practice tasks, every task done
+## by a call per operation unless a tool serves it. Before each batch:
+## Recursa's learner learns one epoch (2 rounds on the 36 training
+## tasks, an edit kept if its task improves and no passed task breaks),
+## for the first 5 batches; Exo compiles a tool for every term asked by
+## at least 2 of the tasks seen so far (general tools, loaded when
+## called), from the repository as it stands, reviewed by the shadow
+## layer on those tasks. Arms: fixed (neither); Exo (tools, nothing
+## learned); Recursa (learning, no tools); both (learning, tools
+## compiled again before every batch); both with tools kept (compiled
+## once, before batch 2, and kept as learning went on). Every token is
+## counted: the work, the learning, the reviews. Eight seeds; results
+## summed.
+
+"Experiment 40: Four-way"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+W := co:p_ractice 200
+RW := D co:t_ruth W
+prices := (400, 10, 40, 30, 3, 15)
+seeds := 0 1000 2000 3000 4000 5000 6000 7000
+none := (kn:e_mpty @) kn:c_ompile (TL, 999, 1)
+## One epoch of learning before batch b, seed w, if the arm learns: (the
+## repository after, its tokens).
+u:l_earn := { (K, w, b, learn) ->
+  (learn = 0) | b > 5 ? (K, 0)
+  (K2, r) := (D, prices, (4, 99, 4, w + 2 * b - 1, 1, 300, 0, 0), (4, 1, 1, 2, 1)) le:t_ree (K, (TL, RL, TV, RV), (TH, RH))
+  (K2, 11 s_elect r_avel 2 s_elect r)
+}
+## The tools before batch b: mode 0 none; 1 compiled again before every
+## batch, a tool reviewed when it is new or the repository has changed
+## (learned this batch); 2 compiled once, before batch 2, then kept; 3
+## compiled again and every tool reviewed before every batch. (tools,
+## review tokens).
+u:t_ools := { (K, tools, b, mode, changed) ->
+  (mode = 0) | b = 1 ? (none, 0)
+  (mode = 2) & b > 2 ? (tools, 0)
+  seen := (r_ange 20 * b - 1) le:s_ubset W
+  t := K kn:c_ompile (seen, 2, 1)
+  (mode = 1) & (n_ot changed) & b > 2 ? u:n_ew (K, tools, t, seen)
+  (kept, st) := (prices, K, D) kn:r_eview (t, seen)
+  (kept, 3 s_elect st)
+}
+## The tools t kept from tools and those new in t reviewed: the
+## repository has not changed since tools were reviewed.
+u:n_ew := { (K, (Ko, (po, go, yo), gl), (Kt, (pt, pg, py), gt), seen) ->
+  nw := w_here n_ot pt m_ember? po
+  (kn2, st) := (prices, K, D) kn:r_eview ((Kt, (nw s_elect pt, nw s_elect pg, nw s_elect py), gt), seen)
+  (Kk, (pk, gk, yk), g2) := kn2
+  ((Kt, (po c_at pk, go c_at gk, yo c_at yk), gt), 3 s_elect st)
+}
+## An arm on the stream, seed w: practice tasks answered (of 200),
+## tokens of the work, of learning and of reviews, all tokens, and the
+## held-out tasks answered at the end with the final tools (of 12).
+u:r_un := { (learn, mode, w) ->
+  (K, tools, b, acc) := 10 '{ (Ka, ta, ba, aa) ->
+    (Kb, lt) := u:l_earn (Ka, w, ba, learn)
+    (tb, rt) := u:t_ools (Kb, ta, ba, mode, lt > 0)
+    i := (r_ange 20) + 20 * ba - 1
+    A := (prices, tb, Kb, D) kn:w_ork (i le:s_ubset W, i s_elect RW, 0, 1)
+    (Kb, tb, ba + 1, aa + ('+ r_/ 1 s_elect_2 A) c_at ('+ r_/ 3 s_elect_2 A) c_at lt c_at rt)
+  } p_ower (kn:e_mpty @, none, 1, 0 0 0 0)
+  H := (prices, tools, K, D) kn:w_ork (TH, RH, 0, 1)
+  acc c_at ('+ r_/ 2 3 4 s_elect acc) c_at '+ r_/ 1 s_elect_2 H
+}
+arms := 7 2 r_eshape 0 0 0 1 1 0 1 1 1 2 0 3 1 3
+
+### One seed
+
+"seed 0, an arm a row (fixed, Exo, Recursa, both, both with tools kept, Exo and both reviewing every tool before every batch): practice tasks answered (of 200), tokens of the work, of learning, of reviews, all tokens, held-out answered at the end (of 12):"
+M0 := m_ix '{ a -> u:r_un ((1 s_elect r_avel a s_elect arms), (2 s_elect r_avel a s_elect arms), 0) } m_ap r_ange 7
+M0
+
+### Every seed
+
+u:a_rm := { a -> '+ r_/ m_ix '{ w -> u:r_un ((1 s_elect r_avel a s_elect arms), (2 s_elect r_avel a s_elect arms), w) } m_ap seeds }
+M := m_ix '{ a -> u:a_rm a } m_ap r_ange 7
+"summed over the 8 seeds (practice of 1600, held-out of 96):"
+M
+A := 1 s_elect_2 M
+C := 5 s_elect_2 M
+H := 6 s_elect_2 M
+"practice answered, per cent of 1600; held-out at the end, per cent of 96; all tokens over the fixed system's, per cent:"
+(100 * A) d_iv 1600
+(100 * H) d_iv 96
+(100 * C) d_iv 1 s_elect C
+"what each adds over the fixed system, practice answered then all tokens (Exo, Recursa, both), then both less the sum of the two, answers and tokens (0: additive):"
+ga := (2 3 4 s_elect A) - 1 s_elect A
+gc := (2 3 4 s_elect C) - 1 s_elect C
+ga
+gc
+(3 s_elect ga) - (1 s_elect ga) + 2 s_elect ga
+(3 s_elect gc) - (1 s_elect gc) + 2 s_elect gc
+
+### The claims, checked
+
+ia := (3 s_elect ga) - (1 s_elect ga) + 2 s_elect ga
+ic := (3 s_elect gc) - (1 s_elect gc) + 2 s_elect gc
+x1 := "Exo changes no answer and spends fewer tokens than the fixed system" k:t_est (((2 s_elect A) = 1 s_elect A) c_at ((2 s_elect H) = 1 s_elect H) c_at (2 s_elect C) < 1 s_elect C) k:i_s 1 1 1
+x2 := "Recursa answers more practice and held-out tasks, for more tokens (learning, and work that lists more documents)" k:t_est (((3 s_elect A) > 1 s_elect A) c_at ((3 s_elect H) > 1 s_elect H) c_at (3 s_elect C) > 1 s_elect C) k:i_s 1 1 1
+x3 := "both answer exactly what Recursa answers, for fewer tokens" k:t_est (((4 s_elect A) = 3 s_elect A) c_at ((4 s_elect H) = 3 s_elect H) c_at (4 s_elect C) < 3 s_elect C) k:i_s 1 1 1
+x4 := "answers add up exactly, and tokens more than add up: tools save more on a learned repository than on an empty one" k:t_est ((ia = 0) c_at ic < 0) k:i_s 1 1
+x5 := "in conflict when tools are kept as learning goes on: fewer practice and held-out tasks than both" k:t_est (((5 s_elect A) < 4 s_elect A) c_at (5 s_elect H) < 4 s_elect H) k:i_s 1 1
+x6 := "reviewing every tool before every batch costs more than the tools save, for Exo and for both" k:t_est (((6 s_elect C) > 1 s_elect C) c_at (7 s_elect C) > 3 s_elect C) k:i_s 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6

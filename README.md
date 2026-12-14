@@ -92,7 +92,7 @@ reflect (planned: a fictional firm's documents, with exact answers).
 | 26 | [learning to learn](experiments/26-learning/README.md): what a learner remembers of its rejected edits; the harm of remembering for good is all in edits whose task did not improve, forgetting once an edit is kept answers as much for fewer tokens, and memory saves tokens, not tasks | done |
 | 27 | [knowledge compilation](experiments/27-compile/README.md): the solver's recurring procedure compiled into a tool; it saves only the composed program (about 5% when loaded on call, 19% more in every prompt), general tools transfer and specific ones do not, tools left behind by learning go stale and a review catches most | done |
 | 28 | X_eTaL coding: compiler and tests as feedback | planned |
-| 40 | four-way: fixed, Exo, Recursa and both on one workload | planned |
+| 40 | [four-way](experiments/40-four-way/README.md): fixed, Exo, Recursa and both on one stream of work; answers add up exactly, tokens more than add up, and stale tools conflict with learning | done |
 | 41 | hybrid: each improving the other's learning | planned |
 
 What the experiments show, hypothesis by hypothesis and with their

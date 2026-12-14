@@ -268,24 +268,27 @@ h:s_olved := { (K, D, task, u) ->
   (got, u, trace)
 }
 
-## `(prices, tools, K, D) w_ork (T, R, all)`: the tasks T, references
-## R, done with the tools: a row per task (answered exactly, a tool
-## used, tokens). A tool's description costs two entries' price: if all
-## is 1 every prompt carries every tool; if 0 only the tool a task calls
-## is loaded (found by the task's term). Without a tool a task is a
-## composed program (c_ost's mode 2); with one the model writes a call
-## (c tokens) instead of the program.
-l:w_ork := { ((p0, e, c, d, a, q), tools, K, D) ((tc, tt, tg, ty, ts), R, all) ->
+## `(prices, tools, K, D) w_ork (T, R, all, mode)`: the tasks T,
+## references R, done with the tools: a row per task (answered exactly,
+## a tool used, tokens). A tool's description costs two entries' price:
+## if all is 1 every prompt (every turn) carries every tool; if 0 only
+## the tool a task calls is loaded (found by the task's term). A task
+## with a tool is two turns, the model writing a call (c tokens); a task
+## without one is solved in c_ost's mode (1 a call per operation, 2 a
+## composed program).
+l:w_ork := { ((p0, e, c, d, a, q), tools, K, D) ((tc, tt, tg, ty, ts), R, all, mode) ->
   (Ks, (pt, pg, py), general) := tools
-  P := p0 + e * (l:p_rompt K) + 2 * all * t_ally pt
+  lt := (2 * e) * all * t_ally pt
+  P := p0 + e * l:p_rompt K
   TR := o_\ (5 c_at t_ally tc) r_eshape tc c_at tt c_at tg c_at ty c_at ts
   m_ix '{ i ->
     (got, u, trace) := (tools, K, D) l:r_un r_avel i s_elect TR
     n := '+ r_/ got
-    prog := c + (q * t_ally trace) * 1 - u
     ex := '& r_/ got = r_avel i s_elect R
-    load := (4 * e) * u * 1 - all
-    ex c_at u c_at (2 * P) + load + (2 * prog) + (d * n) + a * n
+    cs := ((p0, e, c, d, a, q), K) l:c_ost (mode, trace, n)
+    alone := ('+ r_/ 2 3 s_elect cs) + lt * 1 s_elect cs
+    called := (2 * P + lt) + (4 * e * 1 - all) + (2 * c) + (d * n) + a * n
+    ex c_at u c_at (u * called) + (1 - u) * alone
   } m_ap r_ange t_ally tc
 }
 

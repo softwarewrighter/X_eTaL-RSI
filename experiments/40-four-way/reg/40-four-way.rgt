@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run ../40-four-way.xtl"
+exit_code = 0

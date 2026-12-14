@@ -52,8 +52,8 @@ u:l_earned := { (e, w) ->
 ## rejected by review, review tokens.
 u:m_easure := { (tools, K, all, st) ->
   (Ks, (pt, pg, py), general) := tools
-  A := (prices, tools, K, D) kn:w_ork (W, RW, all)
-  B := (prices, tools, K, D) kn:w_ork (TH, RH, all)
+  A := (prices, tools, K, D) kn:w_ork (W, RW, all, 2)
+  B := (prices, tools, K, D) kn:w_ork (TH, RH, all, 2)
   ('+ r_/ 1 s_elect_2 A) c_at ('+ r_/ 1 s_elect_2 B) c_at ('+ r_/ 3 s_elect_2 A) c_at ('+ r_/ 2 s_elect_2 A) c_at (t_ally pt) c_at 2 3 s_elect st
 }
 u:s_eed := { w ->
