@@ -60,7 +60,7 @@ learner's reflections. All three keep the model fixed, validate a
 change before keeping it, and keep an append-only history, so the
 shared libraries (Journal, Guardian, Econ, Memory) serve all three.
 
-## Here (experiments 20 to 26 done; Saga 7 in progress)
+## Here (experiments 20 to 27 done; Saga 7 in progress)
 
 The analysis this plan follows, a conversation proposing experiments
 and keeping both papers in one repository, is
@@ -95,7 +95,7 @@ Held-out tasks are only scored.
 | 24 | [merge](../../experiments/24-merge/README.md) | what does each merge rule keep and lose? A regression suite stops every regression; checking the whole merge is worst; child by child pays with many small leaves, loses with two large ones. [Live page](https://softwarewrighter.github.io/X_eTaL-RSI/24-merge/) |
 | 25 | [context limit](../../experiments/25-context/README.md) | do split learners pay when one learner cannot hold every failure? With no limit, no (23 again); under any limit, yes, at equal rounds and tokens; the tighter the limit, the more leaves it takes. The overload is a rule chosen here |
 | 26 | [learning to learn](../../experiments/26-learning/README.md) | do memories of past learning make later rounds cheaper or better? Cheaper, not better: remembering refused edits for good hurts only through edits whose task did not improve; forgetting once an edit is kept answers as much for 5% fewer tokens; at equal tokens no memory answers more |
-| 27 | knowledge compilation | does a recurring learned procedure, made a tool, cut cost without losing success? (Saga 7) |
+| 27 | [knowledge compilation](../../experiments/27-compile/README.md) | does a recurring learned procedure, made a tool, cut cost without losing success? Only a little: a composed program already saves most; loaded when called a tool saves about 5% (in every prompt it costs 19% more); general tools transfer, specific ones do not; tools left behind by learning go stale, and a review catches most |
 | 28 | X_eTaL coding | does a learner stop repeating a class of mistakes on unseen programs, with the compiler and tests as feedback? (Saga 7) |
 | 40 | four-way | fixed, Exo (adaptive harness), Recursa (adaptive knowledge) and both, on one workload: additive, redundant or in conflict? (Saga 7) |
 | 41 | hybrid | each improving the other's learning (Saga 7) |

@@ -11,6 +11,10 @@ Categories: `feat` new capability, `fix` a bug or wrong behavior,
 `design` a decision recorded, `plan` saga planning and reordering,
 `chore` agentrail bookkeeping (step complete, saga archive).
 
+## 2026-12-13
+
+- 18:17 `exp` Knowledge compilation (Saga 7 step 3): Knowledge's c_ompile (a tool for each term asked by at least k tasks: the solver's procedure frozen, general or specific), r_un, w_ork (tools in every prompt or loaded when called; a call written instead of the composed program) and r_eview (a shadow layer, as the Guardian's); experiment 27, 8 arms by 8 seeds on 200 new practice tasks and the held-out ones, 6 claims. A tool saves only the composed program: 5% fewer tokens loaded when called, 19% more carried in every prompt; the review pays back after about 1300 tasks; general tools answer what the repository answers, specific ones unreviewed 44% against 86% (review rejects 72 of 80); tools compiled after 2 epochs go stale (58%), reviewed again 83%. Knowledge's tests, types and reference page extended (new lines only).
+
 ## 2026-12-12
 
 - 19:37 `exp` Learning to learn: Learners' memory records why an edit was refused (value 1 its task did not improve, 2 it broke a passed task) and reflect chooses what is remembered (0 nothing, 1 every rejection for good, 2 broke only, 3 did not improve only, 4 every rejection until an edit is kept); experiment 26 (Saga 7 step 2): one learner and 4 leaves by memory, 8 seeds, 6 claims. The harm of remembering for good is all in edits whose task did not improve (82% held-out either way, against 91% with none; broke only keeps 90% at 88% of the tokens); forgetting once an edit is kept answers exactly what no memory answers for 5% fewer tokens; at equal tokens no memory answers more held-out tasks. Reblessed after review: Learners' types (reflect a number), basics (new lines only), experiment 23's 4-leaf reflection arm (duplicates 113 to 110, tokens +850: memories of the same edit refused for different reasons are no longer duplicates). In the slow list (about 1.5 minutes).

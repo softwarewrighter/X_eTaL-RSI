@@ -1,0 +1,112 @@
+#!/usr/bin/env xetal
+## 27 Knowledge compilation: a recurring procedure made a tool
+##
+## Run with "just run-exp 27". A deterministic simulation: the firm
+## (Corpus), the scripted solver (Knowledge) and scripted learners
+## (Learners) whose diagnoses are wrong one time in four by rule.
+## Tokens are priced, not measured.
+##
+## Exo synthesizes tools from repeated work; here the same is done to
+## Recursa's knowledge. A learner learns as in experiment 23 (one
+## learner, 5 epochs of 2 rounds). Then for every term asked by at least
+## 2 of the 36 training tasks, the solver's procedure for it (the terms
+## searched, the rules, the indexes, as the repository stands) is
+## compiled into a tool: the model calls it instead of writing the
+## composed program, and each tool's description costs two entries'
+## price. A general tool takes the task's practice group and type; a
+## specific one keeps those of the task it came from. A review (a
+## shadow layer, as the Guardian's) runs each tool beside the solver on
+## the training tasks that would call it and keeps it only if every
+## answer agrees. The work: 200 new practice tasks and the 12 held-out
+## ones. Arms: composed programs (no tools); one call per operation;
+## general tools in every prompt; general tools loaded only when a task
+## calls one; specific tools reviewed; specific tools unreviewed; tools
+## compiled after 2 epochs and left as learning went on; the same
+## reviewed again at the end. Eight seeds; results summed.
+
+"Experiment 27: Knowledge compilation"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+W := co:p_ractice 200
+RW := D co:t_ruth W
+prices := (400, 10, 40, 30, 3, 15)
+seeds := 0 1000 2000 3000 4000 5000 6000 7000
+## The repository one learner has after e epochs, seed w.
+u:l_earned := { (e, w) ->
+  (K, r) := (D, prices, (4, 99, 4, w, 1, 300, 0, 0), (4, 1, e, 2, 1)) le:t_ree (kn:e_mpty @, (TL, RL, TV, RV), (TH, RH))
+  K
+}
+## An arm's measures: practice tasks answered exactly (of 200), held-out
+## (of 12), the practice tasks' tokens, tool calls, tools, tools
+## rejected by review, review tokens.
+u:m_easure := { (tools, K, all, st) ->
+  (Ks, (pt, pg, py), general) := tools
+  A := (prices, tools, K, D) kn:w_ork (W, RW, all)
+  B := (prices, tools, K, D) kn:w_ork (TH, RH, all)
+  ('+ r_/ 1 s_elect_2 A) c_at ('+ r_/ 1 s_elect_2 B) c_at ('+ r_/ 3 s_elect_2 A) c_at ('+ r_/ 2 s_elect_2 A) c_at (t_ally pt) c_at 2 3 s_elect st
+}
+u:s_eed := { w ->
+  K := u:l_earned (5, w)
+  K2 := u:l_earned (2, w)
+  none := K kn:c_ompile (TL, 999, 1)
+  gen := K kn:c_ompile (TL, 2, 1)
+  spec := K kn:c_ompile (TL, 2, 0)
+  (genr, sg) := (prices, K, D) kn:r_eview (gen, TL)
+  (specr, ss) := (prices, K, D) kn:r_eview (spec, TL)
+  (Ko, (po, go, yo), gl) := spec
+  old := K2 kn:c_ompile (TL, 2, 1)
+  (oldr, so) := (prices, K2, D) kn:r_eview (old, TL)
+  (again, sa) := (prices, K, D) kn:r_eview (oldr, TL)
+  r1 := u:m_easure (none, K, 0, 0 0 0)
+  call := '+ r_/ r_avel 2 3 s_elect_2 (prices, K, D) kn:c_osts (1, W)
+  r2 := (1 2 s_elect r1) c_at call c_at 0 0 0 0
+  r3 := u:m_easure (genr, K, 1, sg)
+  r4 := u:m_easure (genr, K, 0, sg)
+  r5 := u:m_easure (specr, K, 0, ss)
+  r6 := u:m_easure (spec, K, 0, (t_ally po) c_at 0 0)
+  r7 := u:m_easure (oldr, K, 0, so)
+  r8 := u:m_easure (again, K, 0, so + sa)
+  8 7 r_eshape r1 c_at r2 c_at r3 c_at r4 c_at r5 c_at r6 c_at r7 c_at r8
+}
+
+### One seed
+
+"seed 0, an arm a row (composed programs; one call per operation; general tools in every prompt; general tools loaded when called; specific tools reviewed; specific tools unreviewed; tools from epoch 2; the same reviewed again): practice tasks answered (of 200), held-out (of 12), practice tokens, tool calls, tools, rejected by review, review tokens:"
+u:s_eed 0
+
+### Every seed
+
+M := '+ r_/ m_ix '{ w -> u:s_eed w } m_ap seeds
+"summed over the 8 seeds (practice of 1600, held-out of 96):"
+M
+"practice tokens over composed programs', per cent:"
+(100 * 3 s_elect_2 M) d_iv 3 s_elect r_avel 1 s_elect M
+"practice tasks answered, per cent of 1600, and held-out, of 96:"
+(100 * 1 s_elect_2 M) d_iv 1600
+(100 * 2 s_elect_2 M) d_iv 96
+
+### The claims, checked
+
+A := 1 s_elect_2 M
+H := 2 s_elect_2 M
+C := 3 s_elect_2 M
+J := 6 s_elect_2 M
+V := 7 s_elect_2 M
+x1 := "one call per operation costs more than 4 times composed programs, for the same answers" k:t_est (((2 s_elect C) > 4 * 1 s_elect C) c_at ((2 s_elect A) = 1 s_elect A) c_at (2 s_elect H) = 1 s_elect H) k:i_s 1 1 1
+x2 := "general tools pass review and answer exactly what composed programs answer" k:t_est (((3 4 s_elect A) = 2 r_eshape 1 s_elect A) c_at ((3 4 s_elect H) = 2 r_eshape 1 s_elect H) c_at (3 s_elect J) = 0) k:i_s 1 1 1 1 1
+x3 := "carried in every prompt general tools cost more than composed programs; loaded when called, less" k:t_est (((3 s_elect C) > 1 s_elect C) c_at (4 s_elect C) < 1 s_elect C) k:i_s 1 1
+x4 := "on 200 tasks a seed the review costs more than the tools save" k:t_est (((4 s_elect C) + 4 s_elect V) > 1 s_elect C) k:i_s 1
+x5 := "review rejects most specific tools and so keeps the answers; unreviewed, specific tools answer under 60% of the practice tasks and fewer held-out ones" k:t_est (((5 s_elect J) > 8 * 5 s_elect 5 s_elect_2 M) c_at ((5 s_elect A) = 1 s_elect A) c_at ((10 * 6 s_elect A) < 6 * 1 s_elect A) c_at (6 s_elect H) < 1 s_elect H) k:i_s 1 1 1 1
+x6 := "tools compiled after 2 epochs and left as learning went on answer fewer tasks; reviewed again at the end, most but not all come back" k:t_est (((7 s_elect A) < 8 s_elect A) c_at ((8 s_elect A) < 1 s_elect A) c_at ((7 s_elect H) < 8 s_elect H) c_at (8 s_elect H) < 1 s_elect H) k:i_s 1 1 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6

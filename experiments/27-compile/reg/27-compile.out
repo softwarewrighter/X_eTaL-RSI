@@ -1,0 +1,31 @@
+Experiment 27: Knowledge compilation
+seed 0, an arm a row (composed programs; one call per operation; general tools in every prompt; general tools loaded when called; specific tools reviewed; specific tools unreviewed; tools from epoch 2; the same reviewed again): practice tasks answered (of 200), held-out (of 12), practice tokens, tool calls, tools, rejected by review, review tokens:
+185 12  319795   0  0 0      0
+185 12 1505915   0  0 0      0
+185 12  382665 103 10 0  86640
+185 12  306785 103 10 0  86640
+185 12  319575   2  1 9  86358
+ 98  8  303419 103 10 0      0
+111 10  303881 103 10 0  77370
+177 11  317673  14  1 9 162075
+summed over the 8 seeds (practice of 1600, held-out of 96):
+1381 88  2609086   0  0  0       0
+1381 88 12616486   0  0  0       0
+1381 88  3109286 824 80  0  706650
+1381 88  2502246 824 80  0  706650
+1381 88  2607086  16  8 72  704493
+ 715 61  2477166 824 80  0       0
+ 931 70  2486076 824 80  0  639438
+1341 83  2574196 252 23 57 1335162
+practice tokens over composed programs', per cent:
+100 483 119 95 99 94 95 98
+practice tasks answered, per cent of 1600, and held-out, of 96:
+86 86 86 86 86 44 58 83
+91 91 91 91 91 63 72 86
+ok: one call per operation costs more than 4 times composed programs, for the same answers
+ok: general tools pass review and answer exactly what composed programs answer
+ok: carried in every prompt general tools cost more than composed programs; loaded when called, less
+ok: on 200 tasks a seed the review costs more than the tools save
+ok: review rejects most specific tools and so keeps the answers; unreviewed, specific tools answer under 60% of the practice tasks and fewer held-out ones
+ok: tools compiled after 2 epochs and left as learning went on answer fewer tasks; reviewed again at the end, most but not all come back
+6 checks, all passed

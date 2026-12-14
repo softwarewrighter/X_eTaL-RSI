@@ -460,9 +460,15 @@ gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
    exactly what no memory answers for 5% fewer tokens; memory saves
    tokens, not tasks. Not tried: remembering which splits paid or which
    kept edits regressed (open).
-2. knowledge compilation: a learned procedure that recurs becomes an
-   executable tool (Exo's synthesis applied to Recursa's skills),
-   reviewed by the Guardian; experiment 27.
+2. knowledge compilation [DONE]: Knowledge compiles the solver's
+   procedure for a recurring term into a tool (general or specific),
+   runs work with tools listed in every prompt or loaded when called,
+   and reviews tools with a shadow layer. Experiment 27: a tool saves
+   only the composed program (about 5%, loaded when called; 19% more in
+   every prompt); the review pays back after about 1300 tasks; specific
+   tools do not transfer (44% against 86% unreviewed; review rejects
+   72 of 80); tools left as learning goes on go stale (58%), and a
+   second review brings back 83%.
 3. four-way and hybrid: fixed, Exo, Recursa and both on one workload
    (experiment 40: additive, redundant or in conflict?), and each
    improving the other's learning (experiment 41).

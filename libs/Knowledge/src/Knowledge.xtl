@@ -223,3 +223,94 @@ l:c_osts := { (prices, K, D) (mode, (tc, tt, tg, ty, ts)) ->
     (prices, K) l:c_ost (mode, trace, '+ r_/ got)
   } m_ap r_ange t_ally tc
 }
+
+### Compiled tools
+
+## A compiled tool is a procedure the solver keeps repeating, frozen:
+## for one term, the solver as the repository stood when the tool was
+## compiled (its terms searched, rules and indexes). A model calls it
+## with the task instead of writing the program. Tools are
+## (Ks, (terms, groups, types), general): Ks the repository compiled
+## from; a tool per term, with the group and type of the task it was
+## compiled from; general 1 if a tool takes the task's group and type as
+## arguments, 0 if it keeps its own (a specific tool).
+
+## `K c_ompile (T, k, general)`: a tool for every term asked by at
+## least k of the tasks T, from the first task that asks it.
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> (Ks, (pt, pg, py), general) := (kn:g_iven @) kn:c_ompile (co:t_asks @, 3, 1)
+## >> pt
+## 3 1 23 16 19 10 2 22 7 13
+l:c_ompile := { K ((tc, tt, tg, ty, ts), k, general) ->
+  terms := u_nique tt
+  n := m_ix '{ x -> '+ r_/ tt = x } m_ap terms
+  pt := (w_here n >= k) s_elect terms
+  0 = t_ally pt ? (K, (pt, pt, pt), general)
+  src := m_ix '{ x -> f_irst w_here tt = x } m_ap pt
+  (K, (pt, src s_elect tg, src s_elect ty), general)
+}
+
+## `(tools, K, D) r_un task`: a task (a row of five) answered by its
+## term's tool if there is one, else by the solver on K: (got, 1 if a
+## tool answered, trace).
+l:r_un := { ((Ks, (pt, pg, py), general), K, D) task ->
+  x := 2 s_elect task
+  0 = x m_ember? pt ? h:s_olved (K, D, task, 0)
+  j := f_irst w_here pt = x
+  g := (general * 3 s_elect task) + (1 - general) * j s_elect pg
+  y := (general * 4 s_elect task) + (1 - general) * j s_elect py
+  h:s_olved (Ks, D, (1 s_elect task) c_at x c_at g c_at y c_at 5 s_elect task, 1)
+}
+
+h:s_olved := { (K, D, task, u) ->
+  (got, trace) := (K, D) l:s_olve task
+  (got, u, trace)
+}
+
+## `(prices, tools, K, D) w_ork (T, R, all)`: the tasks T, references
+## R, done with the tools: a row per task (answered exactly, a tool
+## used, tokens). A tool's description costs two entries' price: if all
+## is 1 every prompt carries every tool; if 0 only the tool a task calls
+## is loaded (found by the task's term). Without a tool a task is a
+## composed program (c_ost's mode 2); with one the model writes a call
+## (c tokens) instead of the program.
+l:w_ork := { ((p0, e, c, d, a, q), tools, K, D) ((tc, tt, tg, ty, ts), R, all) ->
+  (Ks, (pt, pg, py), general) := tools
+  P := p0 + e * (l:p_rompt K) + 2 * all * t_ally pt
+  TR := o_\ (5 c_at t_ally tc) r_eshape tc c_at tt c_at tg c_at ty c_at ts
+  m_ix '{ i ->
+    (got, u, trace) := (tools, K, D) l:r_un r_avel i s_elect TR
+    n := '+ r_/ got
+    prog := c + (q * t_ally trace) * 1 - u
+    ex := '& r_/ got = r_avel i s_elect R
+    load := (4 * e) * u * 1 - all
+    ex c_at u c_at (2 * P) + load + (2 * prog) + (d * n) + a * n
+  } m_ap r_ange t_ally tc
+}
+
+## `(prices, K, D) r_eview (tools, T)`: the shadow check, a reviewer's
+## layer: each tool runs beside the solver on K on every task of T that
+## would call it, and is kept only if every answer agrees. (the tools
+## kept, (kept, rejected, tokens)): the tokens of both runs, each a
+## composed program's.
+l:r_eview := { (prices, K, D) ((Ks, (pt, pg, py), general), (tc, tt, tg, ty, ts)) ->
+  z := t_ally pt
+  z = 0 ? ((Ks, (pt, pg, py), general), 0 0 0)
+  TR := o_\ (5 c_at t_ally tc) r_eshape tc c_at tt c_at tg c_at ty c_at ts
+  V := m_ix '{ j ->
+    one := (Ks, (1 r_eshape j s_elect pt, 1 r_eshape j s_elect pg, 1 r_eshape j s_elect py), general)
+    S := m_ix '{ i ->
+      task := r_avel i s_elect TR
+      (g1, u, t1) := (one, K, D) l:r_un task
+      (g2, t2) := (K, D) l:s_olve task
+      c1 := (prices, K) l:c_ost (2, t1, '+ r_/ g1)
+      c2 := (prices, K) l:c_ost (2, t2, '+ r_/ g2)
+      ('& r_/ g1 = g2) c_at '+ r_/ 2 3 s_elect c1 + c2
+    } m_ap w_here tt = j s_elect pt
+    ('& r_/ 1 s_elect_2 S) c_at '+ r_/ 2 s_elect_2 S
+  } m_ap r_ange z
+  ok := 1 s_elect_2 V
+  keep := w_here ok
+  ((Ks, (keep s_elect pt, keep s_elect pg, keep s_elect py), general), ('+ r_/ ok) c_at (z - '+ r_/ ok) c_at '+ r_/ 2 s_elect_2 V)
+}

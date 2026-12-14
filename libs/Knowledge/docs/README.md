@@ -87,8 +87,28 @@ its final result and answers.
 | `(K, D) kn:a_nswers T` | `(...) -> tasks -> Int` | every task's answer, a row per task (as Corpus's `t_ruth`) |
 | `(prices, K) kn:c_ost (mode, trace, n)` | `(...) -> (Int, Int, Int) -> Int` | turns, input tokens, output tokens for one task |
 | `(prices, K, D) kn:c_osts (mode, T)` | `(...) -> (Int, tasks) -> Int` | the same for every task, a row each |
+| `K kn:c_ompile (T, k, general)` | `(...) -> (tasks, Int, Int) -> tools` | a compiled tool for every term asked by at least `k` tasks of `T` |
+| `(tools, K, D) kn:r_un task` | `(...) -> Int -> (Int, Int, Int)` | a task answered by its term's tool if there is one, else by the solver: (got, tool used, trace) |
+| `(prices, tools, K, D) kn:w_ork (T, R, all)` | `(...) -> (tasks, Int, Int) -> Int` | every task done with the tools: (answered exactly, tool used, tokens) a row each |
+| `(prices, K, D) kn:r_eview (tools, T)` | `(...) -> (tools, tasks) -> (tools, Int)` | the shadow check: the tools whose answers agree with the solver's on every task of `T` that would call them, and (kept, rejected, tokens) |
 
 The exports' types are pinned in `../tests/types.rgt`.
+
+### Compiled tools
+
+A compiled tool is a procedure the solver keeps repeating, frozen: for
+one term, the solver as the repository stood when the tool was
+compiled. Tools are `(Ks, (terms, groups, types), general)`: `Ks` the
+repository compiled from, a tool per term with the group and type of
+the task it came from, and `general` 1 if a tool takes the task's
+group and type as arguments (0: a specific tool keeps its own). A model
+calls a tool with the task instead of writing the composed program,
+writing a call (the call's price) instead of the program. A tool's
+description costs two entries' price, in every prompt (`all` 1) or only
+in the prompt of a task that calls it (`all` 0, found by the task's
+term). `r_eview` is a shadow layer, as the Guardian's: a tool runs
+beside the solver on every task that would call it and is kept only if
+every answer agrees, each run priced as a composed program.
 
 ## Examples
 

@@ -1,6 +1,6 @@
 number = 3
 slug = "compile"
-status = "pending"
+status = "in-progress"
 description = "Saga 7 step 3: knowledge compilation: a learned procedure that recurs (a sequ..."
 role = "production"
 context_files = []
