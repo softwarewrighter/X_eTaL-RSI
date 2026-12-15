@@ -1,0 +1,137 @@
+#!/usr/bin/env xetal
+## 41 Hybrid: the harness and the knowledge, each improving the other's learning
+##
+## Run with "just run-exp 41". A deterministic simulation: the firm
+## (Corpus), the scripted solver and its compiled tools (Knowledge) and
+## scripted learners (Learners) whose diagnoses are wrong one time in
+## four by rule. Tokens are priced, not measured.
+##
+## Experiment 40's both, on its stream of work (10 batches of 20 new
+## practice tasks, a call per operation unless a tool serves it;
+## learning one epoch before each of the first 5 batches; tools compiled
+## before every batch from the tasks seen so far and reviewed on
+## change), and each side helping the other learn. Knowledge improving
+## the harness: a tool per concept the repository's term entries name
+## (Knowledge's c_oncepts), serving every synonym the repository has
+## learned, instead of a tool per term (c_ompile). The harness improving
+## learning: the harness records the terms the work has asked so far
+## (Knowledge's a_sked) and the learner diagnoses the failures the work
+## asks most about first (Learners' r_ound). Arms: both (experiment
+## 40's), concept tools, the record, the hybrid (both). The learning's
+## budget is the same in every arm (rounds, diagnoses, validation).
+## Eight seeds; results summed.
+
+"Experiment 41: Hybrid"
+"co:" u_se< "Corpus"
+"kn:" u_se< "Knowledge"
+"le:" u_se< "Learners"
+"k:" u_se< "Check"
+
+D := co:d_ocuments @
+T := co:t_asks @
+TL := (1 co:i_n T) le:s_ubset T
+RL := D co:t_ruth TL
+TV := (2 co:i_n T) le:s_ubset T
+RV := D co:t_ruth TV
+TH := (3 co:i_n T) le:s_ubset T
+RH := D co:t_ruth TH
+W := co:p_ractice 200
+RW := D co:t_ruth W
+prices := (400, 10, 40, 30, 3, 15)
+seeds := 0 1000 2000 3000 4000 5000 6000 7000
+none := (kn:e_mpty @) kn:c_ompile (TL, 999, 1)
+## One epoch of learning before batch b, seed w: (the repository after,
+## its tokens). With rec 1 the harness has recorded what the tasks seen
+## so far asked, and the learner diagnoses those failures first.
+u:l_earn := { (K, w, b, rec) ->
+  b > 5 ? (K, 0)
+  seen := (r_ange 20 * b - 1) le:s_ubset W
+  KR := u:r_ecord (K, seen, rec & b > 1)
+  (K2, r) := (D, prices, (4, 99, 4, w + 2 * b - 1, 1, 300, 0, 0), (4, 1, 1, 2, 1)) le:t_ree (KR, (TL, RL, TV, RV), (TH, RH))
+  (K2, 11 s_elect r_avel 2 s_elect r)
+}
+## K with the harness's record of the tasks seen, if on.
+u:r_ecord := { (K, seen, on) ->
+  on ? K kn:a_sked seen
+  K
+}
+## The tools before batch b, compiled again before every batch from the
+## tasks seen so far, a tool reviewed when it is new or the repository
+## has changed: per term (con 0) or per concept (con 1). (tools, review
+## tokens).
+u:t_ools := { (K, tools, b, con, changed) ->
+  b = 1 ? (none, 0)
+  seen := (r_ange 20 * b - 1) le:s_ubset W
+  t := u:c_ompile (K, seen, con)
+  (n_ot changed) & b > 2 ? u:n_ew (K, tools, t, seen)
+  (kept, st) := (prices, K, D) kn:r_eview (t, seen)
+  (kept, 3 s_elect st)
+}
+u:c_ompile := { (K, seen, con) ->
+  con ? K kn:c_oncepts (seen, 2, 1)
+  K kn:c_ompile (seen, 2, 1)
+}
+## The tools t kept from tools and those new in t reviewed: the
+## repository has not changed since tools were reviewed.
+u:n_ew := { (K, (Ko, (po, go, yo), gl), (Kt, (pt, pg, py), gt), seen) ->
+  nw := w_here n_ot pt m_ember? po
+  (kn2, st) := (prices, K, D) kn:r_eview ((Kt, (nw s_elect pt, nw s_elect pg, nw s_elect py), gt), seen)
+  (Kk, (pk, gk, yk), g2) := kn2
+  ((Kt, (po c_at pk, go c_at gk, yo c_at yk), gt), 3 s_elect st)
+}
+## An arm on the stream, seed w: practice tasks answered (of 200),
+## served by a tool (of 200), tokens of the work, of learning and of
+## reviews, all tokens, the held-out tasks answered at the end (of 12),
+## and the practice tasks answered in the first 5 batches (of 100,
+## while learning goes on).
+u:r_un := { (con, rec, w) ->
+  (K, tools, b, acc) := 10 '{ (Ka, ta, ba, aa) ->
+    (Kb, lt) := u:l_earn (Ka, w, ba, rec)
+    (tb, rt) := u:t_ools (Kb, ta, ba, con, lt > 0)
+    i := (r_ange 20) + 20 * ba - 1
+    A := (prices, tb, Kb, D) kn:w_ork (i le:s_ubset W, i s_elect RW, 0, 1)
+    ea := (ba < 6) * '+ r_/ 1 s_elect_2 A
+    (Kb, tb, ba + 1, aa + ('+ r_/ 1 s_elect_2 A) c_at ('+ r_/ 2 s_elect_2 A) c_at ('+ r_/ 3 s_elect_2 A) c_at lt c_at rt c_at ea)
+  } p_ower (kn:e_mpty @, none, 1, 0 0 0 0 0 0)
+  H := (prices, tools, K, D) kn:w_ork (TH, RH, 0, 1)
+  (5 t_ake acc) c_at ('+ r_/ 3 4 5 s_elect acc) c_at ('+ r_/ 1 s_elect_2 H) c_at 6 s_elect acc
+}
+arms := 4 2 r_eshape 0 0 1 0 0 1 1 1
+
+### One seed
+
+"seed 0, an arm a row (both, concept tools, the record, the hybrid): practice tasks answered (of 200), served by a tool, tokens of the work, of learning, of reviews, all tokens, held-out answered at the end (of 12), practice answered in the first 5 batches (of 100):"
+M0 := m_ix '{ a -> u:r_un ((1 s_elect r_avel a s_elect arms), (2 s_elect r_avel a s_elect arms), 0) } m_ap r_ange 4
+M0
+
+### Every seed
+
+u:a_rm := { a -> '+ r_/ m_ix '{ w -> u:r_un ((1 s_elect r_avel a s_elect arms), (2 s_elect r_avel a s_elect arms), w) } m_ap seeds }
+M := m_ix '{ a -> u:a_rm a } m_ap r_ange 4
+"summed over the 8 seeds (practice of 1600, held-out of 96, the first 5 batches of 800):"
+M
+A := 1 s_elect_2 M
+U := 2 s_elect_2 M
+C := 6 s_elect_2 M
+H := 7 s_elect_2 M
+F := 8 s_elect_2 M
+"practice answered, served by a tool, per cent of 1600; held-out at the end, per cent of 96; the first 5 batches answered, per cent of 800; all tokens over both's, per cent:"
+(100 * A) d_iv 1600
+(100 * U) d_iv 1600
+(100 * H) d_iv 96
+(100 * F) d_iv 800
+(100 * C) d_iv 1 s_elect C
+"what concept tools save, without the record and with it (tokens), and the tasks they serve that term tools do not:"
+L := 4 s_elect_2 M
+((1 s_elect C) - 2 s_elect C) c_at (3 s_elect C) - 4 s_elect C
+((2 s_elect U) - 1 s_elect U) c_at (4 s_elect U) - 3 s_elect U
+
+### The claims, checked
+
+x1 := "both is experiment 40's: 1168 practice, 88 held-out, 17897718 tokens" k:t_est ((1 s_elect A) c_at (1 s_elect H) c_at 1 s_elect C) k:i_s 1168 88 17897718
+x2 := "knowledge improving the harness: concept tools answer exactly what both answers, serve more of the work, for fewer tokens" k:t_est (((2 s_elect A) = 1 s_elect A) c_at ((2 s_elect H) = 1 s_elect H) c_at ((2 s_elect U) > 1 s_elect U) c_at (2 s_elect C) < 1 s_elect C) k:i_s 1 1 1 1
+x3 := "the harness improving learning: the record answers more while learning goes on, but spends more on learning and answers fewer held-out tasks" k:t_est (((3 s_elect F) > 1 s_elect F) c_at ((3 s_elect L) > 1 s_elect L) c_at (3 s_elect H) < 1 s_elect H) k:i_s 1 1 1
+x4 := "no gain at equal tokens from the record: more tokens than both, for 2 practice tasks of 1600" k:t_est (((3 s_elect C) > 1 s_elect C) c_at (3 s_elect A) - 1 s_elect A) k:i_s 1 2
+x5 := "the hybrid answers what the record answers, for fewer tokens than both" k:t_est (((4 s_elect A) = 3 s_elect A) c_at ((4 s_elect H) = 3 s_elect H) c_at (4 s_elect C) < 1 s_elect C) k:i_s 1 1 1
+x6 := "the two overlap: concept tools save less and serve fewer extra tasks with the record than without it" k:t_est ((((3 s_elect C) - 4 s_elect C) < (1 s_elect C) - 2 s_elect C) c_at ((4 s_elect U) - 3 s_elect U) < (2 s_elect U) - 1 s_elect U) k:i_s 1 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6

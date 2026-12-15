@@ -251,6 +251,38 @@ l:c_ompile := { K ((tc, tt, tg, ty, ts), k, general) ->
   (K, (pt, src s_elect tg, src s_elect ty), general)
 }
 
+## `K c_oncepts (T, k, general)`: a tool per concept: for every concept
+## the repository maps the terms of at least k of the tasks T to (their
+## first active term entry), a tool for each term the repository maps
+## to it, a synonym no task asked included; a term the repository maps
+## to nothing is a concept of its own, as in c_ompile. Each tool's group
+## and type from the first task of its concept.
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> (Ks, (pt, pg, py), general) := (kn:g_iven @) kn:c_oncepts (co:t_asks @, 9, 1)
+## >> pt
+## 1 2 3 10 11 12 22 23 24
+l:c_oncepts := { (n, kk, v, s, r, t) ((tc, tt, tg, ty, ts), kq, general) ->
+  K := (n, kk, v, s, r, t)
+  on := (n = 1) & t = 1
+  ky := m_ix '{ x -> h:c_oncept (on, kk, v, x) } m_ap tt
+  keys := u_nique ky
+  cnt := m_ix '{ x -> '+ r_/ ky = x } m_ap keys
+  fk := (w_here cnt >= kq) s_elect keys
+  0 = t_ally fk ? (K, (fk, fk, fk), general)
+  cand := s_ort u_nique tt c_at (w_here on) s_elect kk
+  ck := m_ix '{ x -> h:c_oncept (on, kk, v, x) } m_ap cand
+  sel := w_here ck m_ember? fk
+  pt := sel s_elect cand
+  src := m_ix '{ x -> f_irst w_here ky = x } m_ap sel s_elect ck
+  (K, (pt, src s_elect tg, src s_elect ty), general)
+}
+
+## A term's concept under the active term entries on: 100 plus the
+## concept its first entry names, or the term itself if none does.
+h:c_oncept := { (on, kk, v, x) -> f_irst ((w_here on & kk = x) s_elect 100 + v) c_at x }
+
+
 ## `(tools, K, D) r_un task`: a task (a row of five) answered by its
 ## term's tool if there is one, else by the solver on K: (got, 1 if a
 ## tool answered, trace).
@@ -294,7 +326,8 @@ l:w_ork := { ((p0, e, c, d, a, q), tools, K, D) ((tc, tt, tg, ty, ts), R, all, m
 
 ## `(prices, K, D) r_eview (tools, T)`: the shadow check, a reviewer's
 ## layer: each tool runs beside the solver on K on every task of T that
-## would call it, and is kept only if every answer agrees. (the tools
+## would call it, and is kept only if every answer agrees. A tool no
+## task of T calls has nothing to disagree with: it is kept, unrun. (the tools
 ## kept, (kept, rejected, tokens)): the tokens of both runs, each a
 ## composed program's.
 l:r_eview := { (prices, K, D) ((Ks, (pt, pg, py), general), (tc, tt, tg, ty, ts)) ->
@@ -302,6 +335,7 @@ l:r_eview := { (prices, K, D) ((Ks, (pt, pg, py), general), (tc, tt, tg, ty, ts)
   z = 0 ? ((Ks, (pt, pg, py), general), 0 0 0)
   TR := o_\ (5 c_at t_ally tc) r_eshape tc c_at tt c_at tg c_at ty c_at ts
   V := m_ix '{ j ->
+    0 = '+ r_/ tt = j s_elect pt ? 1 0
     one := (Ks, (1 r_eshape j s_elect pt, 1 r_eshape j s_elect pg, 1 r_eshape j s_elect py), general)
     S := m_ix '{ i ->
       task := r_avel i s_elect TR
@@ -316,4 +350,26 @@ l:r_eview := { (prices, K, D) ((Ks, (pt, pg, py), general), (tc, tt, tg, ty, ts)
   ok := 1 s_elect_2 V
   keep := w_here ok
   ((Ks, (keep s_elect pt, keep s_elect pg, keep s_elect py), general), ('+ r_/ ok) c_at (z - '+ r_/ ok) c_at '+ r_/ 2 s_elect_2 V)
+}
+
+### What the work asks
+
+## `K a_sked T`: the harness's record of what the work asks, written
+## into K: its earlier records (kind 6) retired, and a record for each
+## term the tasks T ask (key the term, value how many ask it; source
+## and version 0). The solver and the prompt never read a record; a
+## learner may (Learners' r_ound diagnoses the failures the work asks
+## most about first).
+## >> "kn:" u_se< "Knowledge"
+## >> "co:" u_se< "Corpus"
+## >> K := (kn:e_mpty @) kn:a_sked co:p_ractice 20
+## >> K kn:l_ookup (6, 7)
+## 2
+## >> kn:a_ctive (K kn:a_sked co:p_ractice 40)
+## 14
+l:a_sked := { (n, k, v, s, r, t) (tc, tt, tg, ty, ts) ->
+  terms := u_nique tt
+  z := t_ally terms
+  cnt := m_ix '{ x -> '+ r_/ tt = x } m_ap terms
+  (n c_at z r_eshape 6, k c_at terms, v c_at cnt, s c_at z r_eshape 0, r c_at z r_eshape 0, (t & n != 6) c_at z r_eshape 1)
 }

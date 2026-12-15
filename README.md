@@ -93,7 +93,7 @@ reflect (planned: a fictional firm's documents, with exact answers).
 | 27 | [knowledge compilation](experiments/27-compile/README.md): the solver's recurring procedure compiled into a tool; it saves only the composed program (about 5% when loaded on call, 19% more in every prompt), general tools transfer and specific ones do not, tools left behind by learning go stale and a review catches most | done |
 | 28 | X_eTaL coding: compiler and tests as feedback | planned |
 | 40 | [four-way](experiments/40-four-way/README.md): fixed, Exo, Recursa and both on one stream of work; answers add up exactly, tokens more than add up, and stale tools conflict with learning | done |
-| 41 | hybrid: each improving the other's learning | planned |
+| 41 | [hybrid](experiments/41-hybrid/README.md): each improving the other's learning; tools per concept serve 83% of the work, not 73%, for 6% fewer tokens; the work's record choosing what is learned first does not pay | done |
 
 What the experiments show, hypothesis by hypothesis and with their
 negative results, is in [docs/report.md](docs/report.md). The full

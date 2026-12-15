@@ -1,0 +1,27 @@
+Experiment 41: Hybrid
+seed 0, an arm a row (both, concept tools, the record, the hybrid): practice tasks answered (of 200), served by a tool, tokens of the work, of learning, of reviews, all tokens, held-out answered at the end (of 12), practice answered in the first 5 batches (of 100):
+156 146 485178 912722 617582 2015482 12 65
+156 166 372588 912722 614182 1899492 12 65
+160 146 503036 918815 623684 2045535 12 69
+160 168 374326 918815 623814 1916955 12 69
+summed over the 8 seeds (practice of 1600, held-out of 96, the first 5 batches of 800):
+1168 1168 4230468 8595666 5071584 17897718 88 494
+1168 1328 3186728 8595666 5080894 16863288 88 494
+1170 1168 4133613 9457278 4983458 18574349 86 499
+1170 1321 3200363 9457278 5010690 17668331 86 499
+practice answered, served by a tool, per cent of 1600; held-out at the end, per cent of 96; the first 5 batches answered, per cent of 800; all tokens over both's, per cent:
+73 73 73 73
+73 83 73 82
+91 91 89 89
+61 61 62 62
+100 94 103 98
+what concept tools save, without the record and with it (tokens), and the tasks they serve that term tools do not:
+1034430 906018
+160 153
+ok: both is experiment 40's: 1168 practice, 88 held-out, 17897718 tokens
+ok: knowledge improving the harness: concept tools answer exactly what both answers, serve more of the work, for fewer tokens
+ok: the harness improving learning: the record answers more while learning goes on, but spends more on learning and answers fewer held-out tasks
+ok: no gain at equal tokens from the record: more tokens than both, for 2 practice tasks of 1600
+ok: the hybrid answers what the record answers, for fewer tokens than both
+ok: the two overlap: concept tools save less and serve fewer extra tasks with the record than without it
+6 checks, all passed

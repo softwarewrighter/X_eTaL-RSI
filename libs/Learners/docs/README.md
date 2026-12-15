@@ -71,6 +71,13 @@ tokens each), and a learner with more failed tasks than `n` is
 overloaded: a diagnosis is wrong one time in `e n / failed` (at least
 2) instead of one in `e`. A single learner carries all its failures in
 its context; a leaf carries only its own.
+If the repository holds the harness's record of what the work asks
+(Knowledge's `a_sked`: kind 6 entries, a term and how many tasks of the
+work ask it), the failures the work asks most about are diagnosed
+first: each term's first failed task before any second (one edit may
+fix both), and within that the failures whose term the work asks most,
+ties in turn; the first `b` of them. With no record the order is the
+one above.
 `reflect` is what a learner remembers of its rejected edits. A
 remembered edit is written into the repository as a memory entry (kind
 5, key its `s_ignature`, value why: 1 its task did not improve, 2 it

@@ -103,3 +103,22 @@ t1k := 3 9 2 0 1
 (w_here g1t) c_at u1
 (g2t, u2, t2) := (none, G, D) kn:r_un t1k
 (w_here g2t) c_at u2
+"tools per concept from the given repository, every concept asked by at least 9 of the 60 tasks: the terms served (every synonym of the concept), then the tasks served, by term and by concept, of 60:"
+con := G kn:c_oncepts (T, 9, 1)
+(Kc, (ct, cg, cy), g2) := con
+ct
+'+ r_/ 2 s_elect_2 (cp, G kn:c_ompile (T, 9, 1), G, D) kn:w_ork (T, RT, 0, 2)
+'+ r_/ 2 s_elect_2 (cp, con, G, D) kn:w_ork (T, RT, 0, 2)
+"with nothing known a concept is its term: the same terms as c_ompile's (sorted):"
+(Ke, (et, eg, ey), g3) := (kn:e_mpty @) kn:c_oncepts (T, 2, 1)
+et
+s_ort pt
+"the harness's record of what the work asks: how many of 20 practice tasks ask term 7; recorded again, the old record retired (active, entries):"
+KA := (kn:e_mpty @) kn:a_sked co:p_ractice 20
+KA kn:l_ookup (6, 7)
+(kn:a_ctive KA) c_at kn:s_ize KA
+KB := KA kn:a_sked co:p_ractice 40
+(kn:a_ctive KB) c_at kn:s_ize KB
+"a record is not in the prompt and does not change an answer:"
+kn:p_rompt G kn:j_oin KA
+'& r_/ r_avel ((G kn:j_oin KA, D) kn:a_nswers T) = (G, D) kn:a_nswers T

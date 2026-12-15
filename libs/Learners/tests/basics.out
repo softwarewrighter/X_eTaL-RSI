@@ -77,3 +77,6 @@ what a learner remembers, five rounds validating on every passed task: training 
 25 9 1
 25 9 3
 25 9 2
+the harness's record of what the work asks: one round keeping every edit, the tasks its edits came from (source), with no record, then with a record of work asking only the terms of the last 6 training tasks (the failures asking them diagnosed first):
+1 2 3 4
+6 6 11 12 16 16

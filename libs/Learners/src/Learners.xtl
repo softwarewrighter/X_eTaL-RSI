@@ -231,6 +231,13 @@ h:b_reaks := { (prices, K, D) (T, R, P) ->
 ## one time in (e n / failed), at least 2, instead of one in e (a
 ## diagnosis never wrong stays so). A single learner on many tasks
 ## carries them all; a leaf carries its own.
+##
+## If K holds the harness's record of what the work asks (Knowledge's
+## a_sked), the failures the work asks most about are diagnosed first:
+## the failed tasks, in turn, one for each term first (a second failure
+## with the same term after every term's first: one edit may fix both),
+## each group ordered by how many tasks of the work ask its term (ties
+## kept in turn), the first b of them.
 l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect, n)) (K, i, (TL, RL, TV, RV)) ->
   (p0, pe, pc, pd, pa, pq) := prices
   pass := ((K, D) l:e_rrors (TL, RL)) = 0
@@ -238,7 +245,8 @@ l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect, n)) (K, i, (TL, RL, T
   over := (n > 0) & nf > n
   e2 := (over * e m_in 2 m_ax (e * n) d_iv 1 m_ax nf) + (n_ot over) * e
   read := (n > 0) * dq * nf
-  F2 := h:t_urn (w_here n_ot pass, b, (i - 1) * b)
+  fl := w_here n_ot pass
+  F2 := (b m_in t_ally fl) t_ake (K, TL) h:a_sked h:t_urn (fl, t_ally fl, (i - 1) * b)
   P2 := h:t_urn (w_here pass, s, (i - 1) * s)
   PV := w_here (check = 2) & 0 = (K, D) l:e_rrors (TV, RV)
   solve := ((prices, K, D) l:t_okens TL) + (check = 2) * (prices, K, D) l:t_okens TV
@@ -261,6 +269,19 @@ l:r_ound := { (D, prices, (b, s, e, w, check, dq, reflect, n)) (K, i, (TL, RL, T
     (Kb, j + 1, acc + some c_at kept c_at (some & n_ot kept) c_at (kept & broken > 0) c_at dt + (check > 0) * some * vt)
   } p_ower (K, 1, 0 0 0 0 0)
   (K2, row + 0 0 0 0 1 * solve)
+}
+
+## The failed tasks F (numbers into TL) ordered by the records in K:
+## each term's first failure before any second, and within that by how
+## many tasks of the work ask the term, most first, ties kept in order
+## (unchanged if K has no record).
+h:a_sked := { (K, (tc, tt, tg, ty, ts)) F ->
+  0 = t_ally F ? F
+  ft := F s_elect tt
+  wt := m_ix '{ x -> '+ r_/ K kn:l_ookup (6, x) } m_ap ft
+  oc := m_ix '{ j -> '+ r_/ ((j - 1) t_ake ft) = j s_elect ft } m_ap r_ange t_ally ft
+  on := K kn:h_as 6
+  (g_rade (on * oc * 100000) - wt) s_elect F
 }
 
 ## c items of L in turn, from place at (wrapping); all of L if c is at

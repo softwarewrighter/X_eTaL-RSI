@@ -476,10 +476,19 @@ gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
    2.3 million tokens, an empty one 0.75); tools kept as learning goes
    on conflict with it (59% against 73%); reviewing every tool every
    batch costs more than the tools save.
-3a. hybrid, experiment 41, its own step: knowledge improving the
-   harness (tools per concept, serving synonyms) and the harness
-   improving learning (the work's record choosing which failures are
-   diagnosed first, or tools making validation cheaper).
+3a. hybrid [DONE]: Knowledge's c_oncepts (a tool per concept the
+   repository names, serving every synonym it has learned) and a_sked
+   (the harness's record of what the work asks, kind 6 entries); a
+   learner with a record diagnoses the work's most asked failures first
+   (each term's first failure before any second). Experiment 41,
+   against experiment 40's both: concept tools serve 83% of the work
+   against 73%, for 6% fewer tokens and the same answers; the record
+   answers 5 more tasks of 800 while learning goes on but costs 10%
+   more learning and 2 held-out tasks: no gain at equal tokens (the
+   work and the training come from one generator). The hybrid answers
+   what the record answers for 1% fewer tokens than both. Not tried:
+   tools making validation cheaper (a tool cannot check an edit to the
+   repository it froze).
 4. X_eTaL coding: the first real domain, a learner writing X_eTaL with
    the compiler, the type checker and tests as feedback, recorded and
    replayed as in Saga 3; experiment 28.

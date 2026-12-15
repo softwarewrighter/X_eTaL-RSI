@@ -77,3 +77,9 @@ u:r_emember := { m ->
   (2 3 s_elect r_avel 6 s_elect r) c_at le:m_emory K
 }
 m_ix '{ m -> u:r_emember m } m_ap 1 2 3 4
+"the harness's record of what the work asks: one round keeping every edit, the tasks its edits came from (source), with no record, then with a record of work asking only the terms of the last 6 training tasks (the failures asking them diagnosed first):"
+u:s_ources := { K -> u_nique 4 s_elect_2 kn:r_ows K }
+u:s_ources Ka
+KW := E0 kn:a_sked (30 + r_ange 6) le:s_ubset TL
+(Kw, rw) := (D, prices, (4, 0, 4, 0, 0, 300, 0, 0)) le:r_ound (KW, 1, S)
+(w_here n_ot 0 = 4 s_elect_2 kn:r_ows Kw) s_elect 4 s_elect_2 kn:r_ows Kw

@@ -1,6 +1,6 @@
 number = 5
 slug = "hybrid"
-status = "pending"
+status = "in-progress"
 description = "Saga 7 step 5: hybrid, experiment 41: each improving the other's learning. Kn..."
 role = "production"
 context_files = []

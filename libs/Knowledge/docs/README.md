@@ -22,9 +22,9 @@ kind  key  value  source  version  status
 
 | Column | What |
 | ------ | ---- |
-| kind | 1 a term, 2 a rule, 3 an index line from the engagement records, 4 an index line read off the documents' keywords |
-| key | a term: the term; a rule: its number; an index line: a practice group |
-| value | a term: the concept it names; a rule: 1 on, 0 off; kind 3: a matter of the group; kind 4: a document listed under the group |
+| kind | 1 a term, 2 a rule, 3 an index line from the engagement records, 4 an index line read off the documents' keywords, 5 a learner's memory (Learners), 6 the harness's record of what the work asks |
+| key | a term: the term; a record: the term asked; a rule: its number; an index line: a practice group |
+| value | a term: the concept it names; a rule: 1 on, 0 off; kind 3: a matter of the group; kind 4: a document listed under the group; kind 6: how many tasks of the work ask the term |
 | source | the task the entry was learned from (0: given) |
 | version | the repository version that added it |
 | status | 1 active, 0 retired (nothing is removed) |
@@ -88,9 +88,11 @@ its final result and answers.
 | `(prices, K) kn:c_ost (mode, trace, n)` | `(...) -> (Int, Int, Int) -> Int` | turns, input tokens, output tokens for one task |
 | `(prices, K, D) kn:c_osts (mode, T)` | `(...) -> (Int, tasks) -> Int` | the same for every task, a row each |
 | `K kn:c_ompile (T, k, general)` | `(...) -> (tasks, Int, Int) -> tools` | a compiled tool for every term asked by at least `k` tasks of `T` |
+| `K kn:c_oncepts (T, k, general)` | `(...) -> (tasks, Int, Int) -> tools` | a tool per concept: for every concept the repository maps the terms of at least `k` tasks of `T` to, a tool for each term it maps there (synonyms not asked included); an unmapped term is its own concept |
 | `(tools, K, D) kn:r_un task` | `(...) -> Int -> (Int, Int, Int)` | a task answered by its term's tool if there is one, else by the solver: (got, tool used, trace) |
 | `(prices, tools, K, D) kn:w_ork (T, R, all, mode)` | `(...) -> (tasks, Int, Int, Int) -> Int` | every task done with the tools, a task without one solved in `c_ost`'s mode: (answered exactly, tool used, tokens) a row each |
-| `(prices, K, D) kn:r_eview (tools, T)` | `(...) -> (tools, tasks) -> (tools, Int)` | the shadow check: the tools whose answers agree with the solver's on every task of `T` that would call them, and (kept, rejected, tokens) |
+| `(prices, K, D) kn:r_eview (tools, T)` | `(...) -> (tools, tasks) -> (tools, Int)` | the shadow check: the tools whose answers agree with the solver's on every task of `T` that would call them, and (kept, rejected, tokens) (a tool no task of `T` calls is kept, unrun) |
+| `K kn:a_sked T` | `(...) -> tasks -> (...)` | the harness's record of what the work `T` asks: K with its earlier records retired and a kind 6 entry per term asked (how many ask it); never read by the solver or the prompt |
 
 The exports' types are pinned in `../tests/types.rgt`.
 
