@@ -153,3 +153,7 @@ toolchain-bump *version:
 # Record small local models proposing tools for experiment 10 (needs llama.cpp with Ouro support and the models; about 90 minutes): just record-models [LABEL...]
 record-models *labels:
     scripts/record-models.sh {{labels}}
+
+# Record a small local model writing X_eTaL for experiment 28 (needs llama.cpp and the model; about two hours): just record-coder [LABEL]
+record-coder *label:
+    scripts/record-coder.sh {{label}}

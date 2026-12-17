@@ -1,0 +1,79 @@
+#!/usr/bin/env xetal
+## 28 X_eTaL coding: a small model writes X_eTaL against the compiler,
+## the type checker and tests, recorded once and replayed.
+##
+## Run with "just run-exp 28". tools/coder (scripts/record-coder.sh)
+## asked Qwen3-1.7B, at temperature 0, seed 1, for 24 functions
+## (tasks.txt): 12 to train on, then 12 held out, each paired by skill
+## with one trained on. A task allows 3 attempts; a failed attempt's
+## feedback (the error, or which test printed what) goes into the next
+## prompt. After a training task with a failed attempt the model is
+## asked for a one-line lesson, kept if new. The held-out tasks are
+## asked twice: with no lessons (none) and with the lessons learned in
+## training (learned). Nothing here calls a model: this file replays
+## the table rec/qwen3-17.txt, a row per answer.
+## Columns: phase (1 train, 2 none, 3 learned), task, attempt (0 the
+## lesson request), class (below; for a lesson 1 if one was written),
+## lessons in the prompt, prompt tokens, completion tokens, tenths of a
+## second.
+## Classes (tools/coder/src/run.rs): 0 pass, 1 no program, 2 wrong
+## answer, 3 adjacent values, 4 syntax, 5 unknown name, 6 type, 7
+## rebind, 8 symbol needs a left argument, 9 another error, 10 timeout.
+
+"k:" u_se< "Check"
+
+### The recording
+
+rec := f_loor n_umbers @ i_nclude< "rec/qwen3-17.txt"
+T := (((t_ally rec) d_iv 8) c_at 8) r_eshape rec
+ph := 1 s_elect_2 T
+at := 3 s_elect_2 T
+cl := 4 s_elect_2 T
+pv := 0 c_at ((t_ally cl) - 1) t_ake cl
+"answers recorded, lessons asked for:"
+('+ r_/ at > 0) c_at '+ r_/ at = 0
+"the classes of the failed training attempts:"
+tc := s_ort u_nique ((0 < cl) & (ph = 1) & at > 0) r_eplicate cl
+tc
+"lessons kept (the count in the learned prompts):"
+'m_ax r_/ (ph = 3) r_eplicate 5 s_elect_2 T
+
+### The arms
+
+## The classes of a phase's first attempts, a task each.
+u:f_irsts := { p -> ((ph = p) & at = 1) r_eplicate cl }
+"first attempts' classes, train, none, learned:"
+u:f_irsts 1
+u:f_irsts 2
+u:f_irsts 3
+## A phase's line: tasks passed at the first attempt, passed within 3,
+## first attempts failing in a class seen in training, attempts,
+## retries, retries failing as the attempt before, prompt tokens,
+## completion tokens, seconds.
+u:l_ine := { p ->
+  a := (ph = p) & at > 0
+  r := a & at > 1
+  f := u:f_irsts p
+  t := '+ r_/ a r_eplicate T
+  ('+ r_/ f = 0) c_at ('+ r_/ a & cl = 0) c_at ('+ r_/ f m_ember? tc) c_at ('+ r_/ a) c_at ('+ r_/ r) c_at ('+ r_/ r & cl = pv) c_at (6 s_elect t) c_at (7 s_elect t) c_at (8 s_elect t) d_iv 10
+}
+"rows train, none, learned; columns first-attempt passes, passes, first attempts in a training class, attempts, retries, retries repeating, prompt tokens, completion tokens, seconds:"
+tot := 3 9 r_eshape (u:l_ine 1) c_at (u:l_ine 2) c_at u:l_ine 3
+tot
+
+### The claims, checked
+
+first := 1 s_elect_2 tot
+passed := 2 s_elect_2 tot
+repeat := 3 s_elect_2 tot
+retries := 5 s_elect_2 tot
+same := 6 s_elect_2 tot
+pt := 7 s_elect_2 tot
+x1 := "every held-out task is answered in both arms" k:t_est ((t_ally u:f_irsts 2) c_at t_ally u:f_irsts 3) k:i_s 12 12
+x2 := "training fails in six classes; 9 lessons are written, 8 of them new and kept" k:t_est ((t_ally tc) c_at ('+ r_/ (ph = 1) & (at = 0) & cl = 1) c_at 'm_ax r_/ (ph = 3) r_eplicate 5 s_elect_2 T) k:i_s 6 9 8
+x3 := "lessons do not raise the held-out passes within 3 attempts" k:t_est (1 d_rop passed) k:i_s 4 4
+x4 := "the learned arm passes one more held-out task at the first attempt" k:t_est (1 d_rop first) k:i_s 3 4
+x5 := "first attempts repeating a training class: 8 of 12 without lessons, 6 with" k:t_est (1 d_rop repeat) k:i_s 8 6
+x6 := "on held-out tasks most retries fail in the class just failed (15 of 17, 12 of 16), in training 7 of 18" k:t_est (((same * 2) > retries) c_at same) k:i_s 0 1 1 7 15 12
+x7 := "the lessons make the learned prompts longer" k:t_est ((3 s_elect pt) > 2 s_elect pt) k:i_s 1
+k:r_eport x1 k:a_nd x2 k:a_nd x3 k:a_nd x4 k:a_nd x5 k:a_nd x6 k:a_nd x7

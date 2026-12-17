@@ -1,0 +1,49 @@
+X_eTaL is an array language. Its rules:
+
+- A value is a number or an array of numbers. Numbers side by side form
+  an array: 1 2 3 is an array of three numbers.
+- A built-in function is a name with an underscore after its first
+  letter: r_ange, t_ally, s_elect. Symbols are functions too: + - * =
+  < > & |.
+- A function takes its argument on the right, and a dyadic one a left
+  argument too: r_ange 5 is 1 2 3 4 5; 2 s_elect 10 20 30 is 20.
+- Expressions are evaluated right to left, with no precedence:
+  2 * 3 + 1 is 2 * (3 + 1), which is 8. Use parentheses:
+  (2 * 3) + 1 is 7.
+- Arithmetic and comparisons work item by item: 1 2 3 * 2 is 2 4 6;
+  (1 2 3 4) > 2 is 0 0 1 1.
+- A reduction puts a quoted function before r_/ : '+ r_/ 1 2 3 4 is 10,
+  'm_ax r_/ 3 9 2 is 9. A running reduction uses s_\ :
+  '+ s_\ 1 2 3 is 1 3 6.
+- A user function is named like u:s_quare (a u: prefix, then a name with
+  an underscore after its first letter), and is defined once:
+    u:s_quare := { x -> x * x }
+  called as u:s_quare 1 2 3 (giving 1 4 9). A dyadic one:
+    u:p_ower := { b e -> '* r_/ e r_eshape b }
+  called as 2 u:p_ower 5 (giving 32).
+- Inside a function, a line name := value binds a name, once (a name
+  is never bound again), and the last line is the result. A guard
+  cond ? value returns value when cond is 1:
+    u:s_ign := { x ->
+      x > 0 ? 1
+      x < 0 ? n_eg 1
+      0
+    }
+- Negative numbers: n_eg 5 is -5 (a minus sign needs a left argument).
+
+Built-ins (x, y arrays or numbers; n a number):
+  r_ange n       1 2 ... n
+  t_ally x       how many items
+  n s_elect x    the item at position n (from 1); positions may be an array
+  n t_ake x      the first n items
+  n d_rop x      all but the first n items
+  r_ev x         reversed
+  x c_at y       x followed by y
+  w_here x       the positions of the 1s in x
+  s_ort x        ascending
+  u_nique x      without repeats
+  f_irst x       the first item
+  x m_od y       remainder; x d_iv y  division rounded down
+  x m_in y       smaller; x m_ax y  larger
+  n_ot x         1 for 0, 0 for 1
+  x m_ember? y   1 for each item of x found in y

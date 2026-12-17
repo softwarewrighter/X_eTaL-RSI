@@ -489,9 +489,21 @@ gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
    what the record answers for 1% fewer tokens than both. Not tried:
    tools making validation cheaper (a tool cannot check an edit to the
    repository it froze).
-4. X_eTaL coding: the first real domain, a learner writing X_eTaL with
-   the compiler, the type checker and tests as feedback, recorded and
-   replayed as in Saga 3; experiment 28.
+4. X_eTaL coding [DONE]: the first real domain, a learner writing
+   X_eTaL with the compiler, the type checker and tests as feedback,
+   recorded and replayed as in Saga 3; experiment 28. tools/coder asks
+   Qwen3-1.7B (temperature 0, seed 1) for 24 functions, 12 trained on
+   and 12 held out paired by skill, 3 attempts each with the error or
+   the failing test as feedback, and a one-line lesson after each
+   failed training task; the held-out tasks are asked with no lessons
+   and with the 8 learned. The lessons are generic and partly wrong;
+   held-out passes stay at 4 of 12 (first attempt 3 to 4), first
+   attempts in a training class 8 to 6: no evidence the model stops
+   repeating its mistakes. Borrowed syntax (commas between parameters,
+   C's ternary) recurs on 27 of 33 held-out retries; 16 of 87 attempts
+   spend all 8192 tokens thinking. coder check, in the gate, reruns
+   every recorded program. Not tried: lessons compiled from the error
+   classes (experiments 27, 40, 41) given to the model.
 5. page and report.
 
 ## Open questions

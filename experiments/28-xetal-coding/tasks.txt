@@ -1,0 +1,196 @@
+# Experiment 28's tasks: a function to write in X_eTaL each, its tests
+# (an expression and the line it must print) and a reference solution
+# (never shown to the model; `coder suite` checks that it passes).
+# 12 training tasks, then 12 held-out ones, paired by skill.
+
+task u:d_ouble train
+say: each number of a vector, times 2
+test: u:d_ouble 1 2 3
+want: 2 4 6
+test: u:d_ouble 5
+want: 10
+ref: u:d_ouble := { x -> x * 2 }
+
+task u:t_otal train
+say: the sum of a vector of numbers
+test: u:t_otal 1 2 3 4
+want: 10
+test: u:t_otal 7 8
+want: 15
+ref: u:t_otal := { x -> '+ r_/ x }
+
+task u:p_ositives train
+say: how many numbers of a vector are greater than 0
+test: u:p_ositives 0 3 0 5
+want: 2
+test: u:p_ositives 1 2 3
+want: 3
+ref: u:p_ositives := { x -> '+ r_/ x > 0 }
+
+task u:l_ast train
+say: the last number of a vector
+test: u:l_ast 4 5 6
+want: 6
+test: u:l_ast 9 1
+want: 1
+ref: u:l_ast := { x -> (t_ally x) s_elect x }
+
+task u:m_ean train
+say: the mean of a vector (its sum divided by how many numbers it has), rounded down
+test: u:m_ean 2 4 9
+want: 5
+test: u:m_ean 10 20
+want: 15
+ref: u:m_ean := { x -> ('+ r_/ x) d_iv t_ally x }
+
+task u:e_vens train
+say: the even numbers of a vector, in order
+test: u:e_vens 1 2 3 4 6
+want: 2 4 6
+test: u:e_vens 8 7 10
+want: 8 10
+ref: u:e_vens := { x -> (w_here 0 = x m_od 2) s_elect x }
+
+task u:s_pan train
+say: the largest number of a vector minus the smallest
+test: u:s_pan 3 9 2
+want: 7
+test: u:s_pan 5 5 6
+want: 1
+ref: u:s_pan := { x -> ('m_ax r_/ x) - 'm_in r_/ x }
+
+task u:s_umsq train
+say: the sum of the squares of a vector's numbers
+test: u:s_umsq 1 2 3
+want: 14
+test: u:s_umsq 4
+want: 16
+ref: u:s_umsq := { x -> '+ r_/ x * x }
+
+task u:p_lus train
+say: a dyadic function: its left argument plus its right argument
+test: 3 u:p_lus 4
+want: 7
+test: 10 u:p_lus 1 2
+want: 11 12
+ref: u:p_lus := { a b -> a + b }
+
+task u:f_act train
+say: the factorial of n (1 times 2 times ... times n)
+test: u:f_act 5
+want: 120
+test: u:f_act 3
+want: 6
+ref: u:f_act := { n -> '* r_/ r_ange n }
+
+task u:c_lamp train
+say: a dyadic function: each number of the right argument, but at most the left argument
+test: 5 u:c_lamp 3 7 9
+want: 3 5 5
+test: 2 u:c_lamp 1 2 3
+want: 1 2 2
+ref: u:c_lamp := { a x -> a m_in x }
+
+task u:r_unning train
+say: the running sums of a vector (each the sum of the numbers up to it)
+test: u:r_unning 1 2 3
+want: 1 3 6
+test: u:r_unning 5 5 5 5
+want: 5 10 15 20
+ref: u:r_unning := { x -> '+ s_\ x }
+
+task u:t_riple held
+say: each number of a vector, times 3
+test: u:t_riple 1 2 3
+want: 3 6 9
+test: u:t_riple 4
+want: 12
+ref: u:t_riple := { x -> x * 3 }
+
+task u:p_roduct held
+say: the product of a vector of numbers
+test: u:p_roduct 2 3 4
+want: 24
+test: u:p_roduct 5 1
+want: 5
+ref: u:p_roduct := { x -> '* r_/ x }
+
+task u:b_ig held
+say: how many numbers of a vector are greater than 10
+test: u:b_ig 5 12 20 3
+want: 2
+test: u:b_ig 11 11
+want: 2
+ref: u:b_ig := { x -> '+ r_/ x > 10 }
+
+task u:s_econd held
+say: the second number of a vector
+test: u:s_econd 4 5 6
+want: 5
+test: u:s_econd 9 1
+want: 1
+ref: u:s_econd := { x -> 2 s_elect x }
+
+task u:h_alf held
+say: each number of a vector divided by 2, rounded down
+test: u:h_alf 4 7 10
+want: 2 3 5
+test: u:h_alf 1
+want: 0
+ref: u:h_alf := { x -> x d_iv 2 }
+
+task u:o_dds held
+say: the odd numbers of a vector, in order
+test: u:o_dds 1 2 3 4 7
+want: 1 3 7
+test: u:o_dds 8 9 10
+want: 9
+ref: u:o_dds := { x -> (w_here 1 = x m_od 2) s_elect x }
+
+task u:t_op held
+say: the largest number of a vector
+test: u:t_op 3 9 2
+want: 9
+test: u:t_op 5 5 6
+want: 6
+ref: u:t_op := { x -> 'm_ax r_/ x }
+
+task u:c_ubes held
+say: the cube of each number of a vector
+test: u:c_ubes 1 2 3
+want: 1 8 27
+test: u:c_ubes 4
+want: 64
+ref: u:c_ubes := { x -> x * x * x }
+
+task u:t_imes held
+say: a dyadic function: its left argument times its right argument
+test: 3 u:t_imes 4
+want: 12
+test: 10 u:t_imes 1 2
+want: 10 20
+ref: u:t_imes := { a b -> a * b }
+
+task u:t_riangle held
+say: the sum of the numbers 1 to n
+test: u:t_riangle 5
+want: 15
+test: u:t_riangle 3
+want: 6
+ref: u:t_riangle := { n -> '+ r_/ r_ange n }
+
+task u:f_loor held
+say: a dyadic function: each number of the right argument, but at least the left argument
+test: 5 u:f_loor 3 7 9
+want: 5 7 9
+test: 2 u:f_loor 1 2 3
+want: 2 2 3
+ref: u:f_loor := { a x -> a m_ax x }
+
+task u:p_eaks held
+say: the running maxima of a vector (each the largest number up to it)
+test: u:p_eaks 1 3 2 5
+want: 1 3 3 5
+test: u:p_eaks 4 1 1
+want: 4 4 4
+ref: u:p_eaks := { x -> 'm_ax s_\ x }

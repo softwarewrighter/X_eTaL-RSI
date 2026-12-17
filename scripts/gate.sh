@@ -3,7 +3,8 @@
 # every library (baselines, doc examples) and experiment (baselines),
 # the pages' shell and web apps (native tests, wasm32; just pages and
 # just browser-check put them in a real browser, as just publish does),
-# the recording harness's tests (tools/propose),
+# the recording harnesses (tools/propose; tools/coder, with every
+# recorded program of experiment 28 run again by the pinned X_eTaL),
 # spelling (American), ASCII-only markdown. With --fast (just check,
 # before each commit) the slow experiments (scripts/slow-experiments.txt)
 # are skipped; the full gate runs after each push (just push).
@@ -38,6 +39,11 @@ done
 step "the tools: tools/propose (the recording harness of experiment 10: its parser and prompt)"
 (cd tools/propose && cargo test -q >/dev/null 2>&1) || { (cd tools/propose && cargo test -q); echo "FAIL: tools/propose"; exit 1; }
 echo "ok: tools/propose"
+step "the tools: tools/coder (experiment 28's harness: its tests, the tasks' references, every recorded program run again)"
+(cd tools/coder && cargo test -q >/dev/null 2>&1 && cargo build -q --release) || { (cd tools/coder && cargo test -q); echo "FAIL: tools/coder"; exit 1; }
+target/release/coder suite --tasks experiments/28-xetal-coding/tasks.txt
+recs=(experiments/28-xetal-coding/rec/*.jsonl)
+[ -e "${recs[0]}" ] && target/release/coder check --tasks experiments/28-xetal-coding/tasks.txt "${recs[@]}"
 step "spelling"
 scripts/py scripts/check-spelling.py --self-test
 scripts/py scripts/check-spelling.py
