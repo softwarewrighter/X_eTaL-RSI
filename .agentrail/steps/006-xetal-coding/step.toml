@@ -1,8 +1,9 @@
 number = 6
 slug = "xetal-coding"
-status = "in-progress"
+status = "completed"
 description = "Saga 7 step 6: X_eTaL coding, the first real domain: a learner writing X_eTaL..."
 role = "production"
 context_files = []
 created_at = "2026-12-11T16:49:13"
-commits = []
+completed_at = "2026-12-17T08:25:26"
+commits = ["17c66ef60e69fb9606d42c480bdf719c26f0b183"]
