@@ -1,0 +1,46 @@
+# What each X_eTaL error the model met in training means, as a rule
+# with a wrong and a right example: the compiled arm's lessons
+# (coder record --mode compiled gives the rules for the error kinds of
+# a recording's training phase, in the order first met). The gate
+# checks every rule (coder rules): its wrong example fails with its
+# kind, its right example runs.
+#
+# rule KIND
+# text: the lesson
+# wrong: X_eTaL with the mistake
+# right: the same, corrected
+
+rule unexpected-char
+text: X_eTaL has no `c ? a : b`, no `%`, no `==`, no `[1, 2]` and no `.`: compare with `=` and `<`, keep items with a mask and r_eplicate, take a remainder with m_od.
+wrong: 3 0 5 > 0 ? 1 : 0
+right: (3 0 5 > 0) r_eplicate 3 0 5
+
+rule bad-lambda
+text: A function's parameters are separated by spaces, not commas: `{ a b -> a * b }`. A function given to r_/ or s_\ is quoted, never wrapped in braces: `'* r_/ x`.
+wrong: { a, b -> a * b }
+right: { a b -> a * b }
+
+rule bad-train
+text: There is no `x[i]` indexing and no `f(x)` call syntax: index with `i s_elect x` (from 1), call with `f x`.
+wrong: (4 5 6) [ 2 ]
+right: 2 s_elect 4 5 6
+
+rule missing-argument
+text: Every built-in takes its argument on its right; a reduction is a quoted function, r_/ and the array: the largest is `'m_ax r_/ x`, the product `'* r_/ x`, not `x m_ax` or `x r_/ *`.
+wrong: 3 9 2 m_ax
+right: 'm_ax r_/ 3 9 2
+
+rule symbol-needs-left
+text: A symbol (+ - * and the rest) on its own needs a left argument: to sum, quote it and reduce, `'+ r_/ x`; to negate, `n_eg x`.
+wrong: + 1 2 3
+right: '+ r_/ 1 2 3
+
+rule type-mismatch
+text: The function comes first and its argument after it: `r_ev x`, `f_irst r_ev x`; a dyadic built-in has a value on each side, `2 s_elect x`, and r_/ takes a quoted function on its left, not a number.
+wrong: 1 2 3 r_ev 1
+right: f_irst r_ev 1 2 3
+
+rule adjacent-values
+text: X_eTaL has no method words like `filter` or `map`: two names or values side by side are an error. Use built-ins: the even items of x are `(0 = x m_od 2) r_eplicate x`.
+wrong: (1 2 3 4) filter 2
+right: (0 = 1 2 3 4 m_od 2) r_eplicate 1 2 3 4

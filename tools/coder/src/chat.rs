@@ -29,6 +29,20 @@ pub fn feedback(text: &str) -> String {
 /// The request for a lesson after a task with a failed attempt.
 pub const LESSON: &str = "Write one lesson for your future self, on one line beginning LESSON:, that would have avoided the mistake you made on this task. Make it a general rule about X_eTaL, not about this task.";
 
+/// The request for a lesson the compiler can check: a rule with a
+/// wrong and a right example.
+pub const CHECKED_LESSON: &str = "Write one lesson for your future self that would have avoided the mistake you made on this task: a general rule about X_eTaL, not about this task. Answer with exactly three lines:\nLESSON: the rule, in one sentence\nWRONG: a short X_eTaL expression that makes the mistake (it must fail with the error you met)\nRIGHT: the same expression, corrected (it must run)";
+
+/// What the model is told when its lesson fails the check.
+pub fn recheck(why: &str) -> String {
+    format!("That lesson failed its check: {why}\nWrite the three lines again: LESSON:, WRONG:, RIGHT:.")
+}
+
+/// A checked lesson as the prompts show it (a rule of rules.txt too).
+pub fn shown(text: &str, wrong: &str, right: &str) -> String {
+    format!("{text} Wrong: `{wrong}`. Right: `{right}`.")
+}
+
 /// The reply without a thinking block (`<think>...</think>`).
 pub fn strip_thinking(reply: &str) -> &str {
     match reply.rfind("</think>") {
@@ -64,10 +78,22 @@ pub fn code(reply: &str) -> Option<String> {
 /// The lesson in a reply: the text after its last `LESSON:`, on that
 /// line, without markdown emphasis; at most 300 characters.
 pub fn lesson(reply: &str) -> Option<String> {
-    let r = strip_thinking(reply);
-    let i = r.rfind("LESSON:")?;
-    let line = r[i + 7..].lines().next().unwrap_or("");
-    let l: String = line.replace("**", "").trim().chars().take(300).collect();
+    field(reply, "LESSON:")
+}
+
+/// The text after a reply's last key (`LESSON:`, `WRONG:`, `RIGHT:`),
+/// on that line, without markdown emphasis, at most 300 characters;
+/// a WRONG or RIGHT example without the backticks around it.
+pub fn field(reply: &str, key: &str) -> Option<String> {
+    let r = strip_thinking(reply).replace("**", "");
+    let i = r.rfind(key)?;
+    let line = r[i + key.len()..].lines().next().unwrap_or("").trim();
+    let line = if key == "LESSON:" {
+        line
+    } else {
+        line.trim_matches('`').trim()
+    };
+    let l: String = line.chars().take(300).collect();
     (!l.is_empty()).then_some(l)
 }
 
@@ -109,5 +135,17 @@ mod tests {
             Some("Quote r_/'s function.")
         );
         assert_eq!(lesson("none"), None);
+    }
+
+    #[test]
+    fn reads_a_checked_lesson() {
+        let r = "<think>WRONG: no</think>LESSON: Use spaces.\n**WRONG:** `{ a, b -> a }`\nRIGHT: { a b -> a }\n";
+        assert_eq!(field(r, "LESSON:").as_deref(), Some("Use spaces."));
+        assert_eq!(field(r, "WRONG:").as_deref(), Some("{ a, b -> a }"));
+        assert_eq!(field(r, "RIGHT:").as_deref(), Some("{ a b -> a }"));
+        assert_eq!(
+            shown("Use spaces.", "{ a, b -> a }", "{ a b -> a }"),
+            "Use spaces. Wrong: `{ a, b -> a }`. Right: `{ a b -> a }`."
+        );
     }
 }

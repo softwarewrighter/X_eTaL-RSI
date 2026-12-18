@@ -75,11 +75,10 @@ pub fn check(xetal: &Path, dir: &Path, code: Option<&str>, task: &Task, secs: u6
                     .into(),
         };
     };
-    let file = dir.join("attempt.xtl");
-    if let Err(e) = fs::write(&file, program(code, task)) {
+    if let Err(e) = fs::write(dir.join("attempt.xtl"), program(code, task)) {
         return fail(9, "io", &e.to_string());
     }
-    let (out, err, timed_out) = match run(xetal, &file, secs) {
+    let (out, err, timed_out) = match run(xetal, dir, "attempt.xtl", secs) {
         Ok(r) => r,
         Err(e) => return fail(9, "io", &e),
     };
@@ -130,10 +129,24 @@ fn fail(class: usize, kind: &str, feedback: &str) -> Outcome {
     }
 }
 
-/// Runs xetal on a file: (stdout, stderr, timed out).
-fn run(xetal: &Path, file: &Path, secs: u64) -> Result<(String, String, bool), String> {
+/// Runs a snippet of X_eTaL on its own: the kind of its first error
+/// (`timeout` if it ran longer than secs), or None if it ran.
+pub fn snippet(xetal: &Path, dir: &Path, code: &str, secs: u64) -> Result<Option<String>, String> {
+    fs::write(dir.join("snippet.xtl"), format!("{code}\n")).map_err(|e| e.to_string())?;
+    let (_, err, timed_out) = run(xetal, dir, "snippet.xtl", secs)?;
+    Ok(if timed_out {
+        Some("timeout".into())
+    } else {
+        error_kind(&err)
+    })
+}
+
+/// Runs xetal on a file in directory dir, named relative to it, so that
+/// its errors name the file alone: (stdout, stderr, timed out).
+fn run(xetal: &Path, dir: &Path, file: &str, secs: u64) -> Result<(String, String, bool), String> {
     let mut child = Command::new(xetal)
         .arg(file)
+        .current_dir(dir)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

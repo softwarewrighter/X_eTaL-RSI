@@ -4,20 +4,31 @@
 //! and replayed by experiment 28 without a model.
 //!
 //!   coder record --tasks FILE --primer FILE --label NAME --out DIR
+//!                [--mode self|checked|compiled] [--rules FILE --from RECORD.jsonl]
 //!                [--url URL] [--xetal BIN] [--attempts N] [--max-tokens N]
-//!   coder check --tasks FILE [--xetal BIN] RECORD.jsonl
+//!   coder check --tasks FILE [--xetal BIN] RECORD.jsonl...
 //!   coder suite --tasks FILE [--xetal BIN]
+//!   coder rules --rules FILE [--xetal BIN]
 //!   coder table RECORD.jsonl
 //!
-//! `record` runs three phases: training (the training tasks in order,
-//! each up to N attempts with feedback; after a task with a failed
-//! attempt the model writes a lesson, and later prompts carry every
-//! lesson so far), then the held-out tasks without lessons (`none`),
-//! then with the lessons learned (`learned`). `check` runs every
-//! recorded program again and fails if an outcome differs; `suite`
-//! checks the tasks' references; `table` prints the replay table.
+//! `record --mode self` (the default) runs three phases: training (the
+//! training tasks in order, each up to N attempts with feedback; after
+//! a task with a failed attempt the model writes a lesson, and later
+//! prompts carry every lesson so far), then the held-out tasks without
+//! lessons (`none`), then with the lessons learned (`learned`).
+//! `--mode checked` trains the same way, but a lesson is a rule with a
+//! wrong and a right example, kept only if the wrong one fails with an
+//! error met on the task and the right one runs (one second try after a
+//! failed check); then the held-out tasks with the lessons kept
+//! (`checked`). `--mode compiled` asks no lesson of the model: the
+//! held-out tasks (`compiled`) carry the rules (`--rules`) for the
+//! errors met in another recording's training (`--from`). `check` runs
+//! every recorded program and lesson check again and fails if an
+//! outcome differs; `suite` checks the tasks' references; `rules`
+//! checks the rules' examples; `table` prints the replay table.
 
 mod chat;
+mod rules;
 mod run;
 mod tasks;
 
@@ -50,14 +61,32 @@ struct Record {
     class: usize,
     kind: String,
     feedback: String,
+    /// The lesson kept (shown in later prompts).
     lesson: Option<String>,
+    /// A checked lesson's examples, and its check: empty if unchecked,
+    /// `kept` if it passed, else why it failed.
+    #[serde(default)]
+    wrong: Option<String>,
+    #[serde(default)]
+    right: Option<String>,
+    #[serde(default)]
+    verdict: String,
 }
 
-const PHASES: [&str; 3] = ["train", "none", "learned"];
+const PHASES: [&str; 5] = ["train", "none", "learned", "checked", "compiled"];
+
+/// How lessons are made.
+#[derive(Clone, Copy, PartialEq)]
+enum Mode {
+    /// The model writes a line.
+    Own,
+    /// The model writes a rule with examples, checked by the compiler.
+    Checked,
+}
 
 fn usage() -> ExitCode {
     eprintln!(
-        "usage: coder record --tasks FILE --primer FILE --label NAME --out DIR [--url URL] [--xetal BIN] [--attempts N] [--max-tokens N]\n       coder check --tasks FILE [--xetal BIN] RECORD.jsonl\n       coder suite --tasks FILE [--xetal BIN]\n       coder table RECORD.jsonl"
+        "usage: coder record --tasks FILE --primer FILE --label NAME --out DIR [--mode self|checked|compiled] [--rules FILE --from RECORD.jsonl] [--url URL] [--xetal BIN] [--attempts N] [--max-tokens N]\n       coder check --tasks FILE [--xetal BIN] RECORD.jsonl...\n       coder suite --tasks FILE [--xetal BIN]\n       coder rules --rules FILE [--xetal BIN]\n       coder table RECORD.jsonl"
     );
     ExitCode::from(2)
 }
@@ -68,6 +97,7 @@ fn main() -> ExitCode {
         Some("record") => record(&args[1..]),
         Some("check") => check(&args[1..]),
         Some("suite") => suite(&args[1..]),
+        Some("rules") => check_rules(&args[1..]),
         Some("table") if args.len() == 2 => table(Path::new(&args[1])).map(|t| print!("{t}")),
         _ => return usage(),
     };
@@ -112,8 +142,16 @@ fn read_tasks(o: &BTreeMap<String, String>) -> Result<Vec<Task>, String> {
     tasks::read(&fs::read_to_string(&f).map_err(|e| format!("{f}: {e}"))?)
 }
 
+/// The X_eTaL binary, made absolute: programs run in a scratch
+/// directory.
 fn xetal(o: &BTreeMap<String, String>) -> PathBuf {
-    PathBuf::from(o.get("xetal").cloned().unwrap_or("bin/xetal".into()))
+    let p = PathBuf::from(o.get("xetal").cloned().unwrap_or("bin/xetal".into()));
+    fs::canonicalize(&p).unwrap_or(p)
+}
+
+fn read_rules(o: &BTreeMap<String, String>) -> Result<Vec<rules::Rule>, String> {
+    let f = need(o, "rules")?;
+    rules::read(&fs::read_to_string(&f).map_err(|e| format!("{f}: {e}"))?)
 }
 
 /// A scratch directory for the programs run.
@@ -138,6 +176,7 @@ struct Ctx {
     dir: PathBuf,
     primer: String,
     attempts: usize,
+    mode: Mode,
 }
 
 /// One call: (reply, reasoning, finish reason, prompt tokens, completion
@@ -196,6 +235,13 @@ fn record(args: &[String]) -> Result<(), String> {
         model,
     };
     let attempts = number(&o, "attempts", 3)? as usize;
+    let mode = o.get("mode").map_or("self", String::as_str);
+    let (phases, given): (&[&str], Vec<String>) = match mode {
+        "self" => (&PHASES[..3], Vec::new()),
+        "checked" => (&[PHASES[0], PHASES[3]], Vec::new()),
+        "compiled" => (&PHASES[4..], compiled(&o)?),
+        m => return Err(format!("--mode {m}: self, checked or compiled")),
+    };
     let (x, dir) = (xetal(&o), scratch()?);
     fs::create_dir_all(&out).map_err(|e| e.to_string())?;
     let jsonl = out.join(format!("{}.jsonl", s.label));
@@ -206,12 +252,17 @@ fn record(args: &[String]) -> Result<(), String> {
         dir,
         primer,
         attempts,
+        mode: if mode == "checked" {
+            Mode::Checked
+        } else {
+            Mode::Own
+        },
     };
     let mut recs = Vec::new();
-    let mut lessons: Vec<String> = Vec::new();
-    for phase in PHASES {
+    let mut lessons: Vec<String> = given;
+    for &phase in phases {
         let tasks = all.iter().filter(|t| t.train == (phase == "train"));
-        let given: Vec<String> = if phase == "none" {
+        let held: Vec<String> = if phase == "none" {
             Vec::new()
         } else {
             lessons.clone()
@@ -220,7 +271,7 @@ fn record(args: &[String]) -> Result<(), String> {
             let shown = if phase == "train" {
                 lessons.clone()
             } else {
-                given.clone()
+                held.clone()
             };
             let r = task(&c, phase, t, &shown)?;
             for rec in &r {
@@ -288,6 +339,9 @@ fn task(c: &Ctx, phase: &str, t: &Task, lessons: &[String]) -> Result<Vec<Record
             kind: oc.kind.clone(),
             feedback: oc.feedback.clone(),
             lesson: None,
+            wrong: None,
+            right: None,
+            verdict: String::new(),
         });
         if oc.class == 0 {
             break;
@@ -303,32 +357,164 @@ fn task(c: &Ctx, phase: &str, t: &Task, lessons: &[String]) -> Result<Vec<Record
         } else {
             messages.pop();
         }
-        messages.push(serde_json::json!({"role": "user", "content": chat::LESSON}));
-        let (reply, reasoning, finish, pt, ct, secs) = ask(s, &messages)?;
-        let lesson = chat::lesson(&reply);
-        eprintln!("{} lesson after {}: {:?}", s.label, t.name, lesson);
-        recs.push(Record {
-            label: s.label.clone(),
-            model: s.model.clone(),
-            phase: phase.into(),
-            task: t.name.clone(),
-            attempt: 0,
-            lessons: lessons.len(),
-            prompt: chat::LESSON.into(),
-            reply,
-            reasoning,
-            finish_reason: finish,
-            prompt_tokens: pt,
-            completion_tokens: ct,
-            seconds: secs,
-            code: None,
-            class: 0,
-            kind: String::new(),
-            feedback: String::new(),
-            lesson,
-        });
+        let kinds: Vec<String> = recs
+            .iter()
+            .filter(|r| !r.kind.is_empty())
+            .map(|r| r.kind.clone())
+            .collect();
+        if c.mode == Mode::Checked && kinds.is_empty() {
+            eprintln!(
+                "{} no lesson after {}: no error to check one against",
+                s.label, t.name
+            );
+            return Ok(recs);
+        }
+        let (request, tries) = match c.mode {
+            Mode::Own => (chat::LESSON.to_string(), 1),
+            Mode::Checked => (chat::CHECKED_LESSON.to_string(), 2),
+        };
+        let mut said = request;
+        for _ in 0..tries {
+            messages.push(serde_json::json!({"role": "user", "content": said}));
+            let (reply, reasoning, finish, pt, ct, secs) = ask(s, &messages)?;
+            let text = chat::lesson(&reply);
+            let (wrong, right) = (chat::field(&reply, "WRONG:"), chat::field(&reply, "RIGHT:"));
+            let (lesson, verdict) = match c.mode {
+                Mode::Own => (text, String::new()),
+                Mode::Checked => {
+                    let why = verdict(
+                        x,
+                        dir,
+                        text.as_deref(),
+                        wrong.as_deref(),
+                        right.as_deref(),
+                        &kinds,
+                    )?;
+                    match (&text, &wrong, &right) {
+                        (Some(l), Some(w), Some(r)) if why.is_empty() => {
+                            (Some(chat::shown(l, w, r)), "kept".to_string())
+                        }
+                        _ => (None, why),
+                    }
+                }
+            };
+            eprintln!(
+                "{} lesson after {}: {:?} {verdict}",
+                s.label, t.name, lesson
+            );
+            let done = c.mode == Mode::Own || lesson.is_some();
+            messages.push(
+                serde_json::json!({"role": "assistant", "content": chat::strip_thinking(&reply)}),
+            );
+            recs.push(Record {
+                label: s.label.clone(),
+                model: s.model.clone(),
+                phase: phase.into(),
+                task: t.name.clone(),
+                attempt: 0,
+                lessons: lessons.len(),
+                prompt: said.clone(),
+                reply,
+                reasoning,
+                finish_reason: finish,
+                prompt_tokens: pt,
+                completion_tokens: ct,
+                seconds: secs,
+                code: None,
+                class: 0,
+                kind: String::new(),
+                feedback: String::new(),
+                lesson,
+                wrong,
+                right,
+                verdict: verdict.clone(),
+            });
+            if done {
+                break;
+            }
+            said = chat::recheck(&verdict);
+        }
     }
     Ok(recs)
+}
+
+/// A checked lesson's check: empty if it passes (its WRONG example
+/// fails with an error met on the task, its RIGHT example runs), else
+/// why not.
+fn verdict(
+    x: &Path,
+    dir: &Path,
+    text: Option<&str>,
+    wrong: Option<&str>,
+    right: Option<&str>,
+    kinds: &[String],
+) -> Result<String, String> {
+    let (Some(_), Some(w), Some(r)) = (text, wrong, right) else {
+        return Ok("the answer needs a LESSON:, a WRONG: and a RIGHT: line".into());
+    };
+    if let Some(k) = run::snippet(x, dir, r, 10)? {
+        return Ok(format!("the RIGHT example fails with error[{k}]"));
+    }
+    Ok(match run::snippet(x, dir, w, 10)? {
+        None => "the WRONG example runs without an error".into(),
+        Some(k) if !kinds.contains(&k) => format!(
+            "the WRONG example fails with error[{k}], not with an error met on this task ({})",
+            kinds.join(", ")
+        ),
+        Some(_) => String::new(),
+    })
+}
+
+/// The compiled lessons: the rules (--rules) for the error kinds of
+/// another recording's training (--from), in the order first met.
+fn compiled(o: &BTreeMap<String, String>) -> Result<Vec<String>, String> {
+    let rules = read_rules(o)?;
+    let mut kinds: Vec<String> = Vec::new();
+    for r in read_records(Path::new(&need(o, "from")?))? {
+        if r.phase == "train" && r.attempt > 0 && !r.kind.is_empty() && !kinds.contains(&r.kind) {
+            kinds.push(r.kind);
+        }
+    }
+    let mut lessons = Vec::new();
+    for k in &kinds {
+        match rules.iter().find(|r| r.kind == *k) {
+            Some(r) => lessons.push(chat::shown(&r.text, &r.wrong, &r.right)),
+            None => eprintln!("coder: no rule for error[{k}]"),
+        }
+    }
+    Ok(lessons)
+}
+
+/// Every rule's examples: the wrong one fails with the rule's kind, the
+/// right one runs.
+fn check_rules(args: &[String]) -> Result<(), String> {
+    let (o, _) = options(args)?;
+    let rules = read_rules(&o)?;
+    let (x, dir) = (xetal(&o), scratch()?);
+    let mut bad = Vec::new();
+    for r in &rules {
+        let kinds = [r.kind.clone()];
+        let why = verdict(
+            &x,
+            &dir,
+            Some(&r.text),
+            Some(&r.wrong),
+            Some(&r.right),
+            &kinds,
+        )?;
+        if !why.is_empty() {
+            bad.push(format!("{}: {why}", r.kind));
+        }
+    }
+    let _ = fs::remove_dir_all(&dir);
+    if !bad.is_empty() {
+        return Err(bad.join("; "));
+    }
+    println!(
+        "coder rules: {} rules, every example as it says",
+        rules.len()
+    );
+    Ok(())
 }
 
 fn read_records(path: &Path) -> Result<Vec<Record>, String> {
@@ -348,10 +534,33 @@ fn check(args: &[String]) -> Result<(), String> {
     let mut bad = 0;
     let mut n = 0;
     for path in &rest {
-        for r in read_records(Path::new(path))?
-            .iter()
-            .filter(|r| r.attempt > 0)
-        {
+        let recs = read_records(Path::new(path))?;
+        for r in recs.iter().filter(|r| r.attempt == 0 && r.wrong.is_some()) {
+            let kinds: Vec<String> = recs
+                .iter()
+                .filter(|q| {
+                    q.phase == r.phase && q.task == r.task && q.attempt > 0 && !q.kind.is_empty()
+                })
+                .map(|q| q.kind.clone())
+                .collect();
+            let why = verdict(
+                &x,
+                &dir,
+                chat::lesson(&r.reply).as_deref(),
+                r.wrong.as_deref(),
+                r.right.as_deref(),
+                &kinds,
+            )?;
+            n += 1;
+            if why != r.verdict && !(why.is_empty() && r.verdict == "kept") {
+                bad += 1;
+                eprintln!(
+                    "{path}: {} lesson check: recorded {:?}, now {why:?}",
+                    r.task, r.verdict
+                );
+            }
+        }
+        for r in recs.iter().filter(|r| r.attempt > 0) {
             let t = all
                 .iter()
                 .find(|t| t.name == r.task)
@@ -375,9 +584,11 @@ fn check(args: &[String]) -> Result<(), String> {
     }
     let _ = fs::remove_dir_all(&dir);
     if bad > 0 {
-        return Err(format!("{bad} of {n} attempts changed outcome"));
+        return Err(format!(
+            "{bad} of {n} attempts and lesson checks changed outcome"
+        ));
     }
-    println!("coder check: {n} attempts, every outcome as recorded");
+    println!("coder check: {n} attempts and lesson checks, every outcome as recorded");
     Ok(())
 }
 
@@ -400,9 +611,10 @@ fn suite(args: &[String]) -> Result<(), String> {
 }
 
 /// The replay table: a row per exchange, in order: phase (1 train, 2
-/// held-out without lessons, 3 with the lessons learned), task (its
+/// held-out without lessons, 3 with the lessons learned, 4 with
+/// the checked lessons, 5 with the compiled ones), task (its
 /// number within its phase), attempt (0 a lesson), class (a lesson: 1
-/// if one was written), lessons in the prompt, prompt tokens,
+/// if one was kept, 2 if one failed its check), lessons in the prompt, prompt tokens,
 /// completion tokens, tenths of a second.
 fn table(jsonl: &Path) -> Result<String, String> {
     let recs = read_records(jsonl)?;
@@ -424,7 +636,11 @@ fn table(jsonl: &Path) -> Result<String, String> {
             .unwrap_or(0)
             + 1;
         let class = if r.attempt == 0 {
-            usize::from(r.lesson.is_some())
+            match (&r.lesson, r.verdict.is_empty()) {
+                (Some(_), _) => 1,
+                (None, false) => 2,
+                (None, true) => 0,
+            }
         } else {
             r.class
         };

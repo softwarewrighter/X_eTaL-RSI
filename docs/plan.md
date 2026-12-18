@@ -504,6 +504,22 @@ gate grew slow (experiments 23 and 24 take about 3.5 minutes). Steps:
    spend all 8192 tokens thinking. coder check, in the gate, reruns
    every recorded program. Not tried: lessons compiled from the error
    classes (experiments 27, 40, 41) given to the model.
+4a. grounded lessons [DONE] (the user asked how to fix the vague and
+   wrong lessons): experiment 28 gains two arms, each its own
+   recording. checked: the model writes a lesson as a rule with a
+   WRONG and a RIGHT example, kept only if the compiler agrees (WRONG
+   fails with an error the task met, RIGHT runs), one second try. The
+   compiler keeps none of 14: 13 RIGHT examples fail, and on 5 of 7
+   tasks RIGHT is WRONG unchanged (the model cannot say what its
+   mistake was); held out with no lessons, its first attempts are the
+   none arm's exactly. compiled: no model lesson; rules.txt, a rule
+   with checked examples for each error kind met in training (coder
+   rules, in the gate). Syntax errors fall from 15 to 1, held-out
+   passes within 3 attempts from 4 to 6, retries repeating their class
+   from 15 of 17 to 4 of 15, for 45% longer prompts; the failures left
+   are wrong answers and no program. The feedback no longer names the
+   temporary directory. Open: a model writing such rules from the
+   record, checked.
 5. page and report.
 
 ## Open questions

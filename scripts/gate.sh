@@ -39,9 +39,10 @@ done
 step "the tools: tools/propose (the recording harness of experiment 10: its parser and prompt)"
 (cd tools/propose && cargo test -q >/dev/null 2>&1) || { (cd tools/propose && cargo test -q); echo "FAIL: tools/propose"; exit 1; }
 echo "ok: tools/propose"
-step "the tools: tools/coder (experiment 28's harness: its tests, the tasks' references, every recorded program run again)"
+step "the tools: tools/coder (experiment 28's harness: its tests, the tasks' references, the rules' examples, every recorded program and lesson check run again)"
 (cd tools/coder && cargo test -q >/dev/null 2>&1 && cargo build -q --release) || { (cd tools/coder && cargo test -q); echo "FAIL: tools/coder"; exit 1; }
 target/release/coder suite --tasks experiments/28-xetal-coding/tasks.txt
+target/release/coder rules --rules experiments/28-xetal-coding/rules.txt
 recs=(experiments/28-xetal-coding/rec/*.jsonl)
 [ -e "${recs[0]}" ] && target/release/coder check --tasks experiments/28-xetal-coding/tasks.txt "${recs[@]}"
 step "spelling"
